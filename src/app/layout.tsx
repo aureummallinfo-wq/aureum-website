@@ -7,6 +7,8 @@ import { SITE } from '@/lib/site';
 import { SiteSchema } from '@/features/content-seo/components/SiteSchema';
 import { AnalyticsScripts } from '@/components/AnalyticsScripts';
 import { AnimationToggle } from '@/components/ui/AnimationToggle';
+import { SmoothScroll } from '@/lib/smooth-scroll';
+import { ScrollAnimations } from '@/lib/scroll-animations';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -39,6 +41,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main id="main-content">{children}</main>
         <SiteFooter />
         <ContactActions />
+        <SmoothScroll />
+        <ScrollAnimations />
         <AnimationToggle />
       </body>
     </html>

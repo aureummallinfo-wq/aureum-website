@@ -1,9 +1,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { CinemaRotation } from '@/components/ui/CinemaRotation';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { createRouteMetadata } from '@/features/content-seo/metadata';
 import { PageSchemas } from '@/features/content-seo/components/PageSchemas';
-import { APARTMENTS_FAQS } from '@/features/content-seo/faqs';
 import { BrochureDownloads } from '@/features/project-showcase/components/BrochureDownloads';
 import { ApartmentTypesSection, ShowcaseFigure } from '@/features/project-showcase/components/ProjectShowcase';
 import { ResidenceWalkthrough } from '@/features/project-showcase/components/ResidenceWalkthrough';
@@ -41,7 +41,7 @@ export default function Page() {
   const journal = [RESIDENCE_IMAGES[0], RESIDENCE_IMAGES[4], RESIDENCE_IMAGES[5], EXTERIOR_NIGHT_WIDE];
   return (
     <div className={styles.residences}>
-      <PageSchemas route="/apartments" tableIds={['apartments']} faqs={APARTMENTS_FAQS} />
+      <PageSchemas route="/apartments" tableIds={['apartments']} />
       <section className={styles.hero} data-blended-navigation aria-labelledby="residence-title">
         <figure className={styles.heroFigure}>
           <div className={styles.heroImage}>
@@ -123,17 +123,15 @@ export default function Page() {
         </div>
       </section>
 
-      <section className={`container ${styles.gallery}`} aria-labelledby="residence-gallery">
-        <div className={styles.sectionIntro}>
-          <h2 id="residence-gallery">The residences in pictures.</h2>
-          <Link href="/gallery#residences">View the full gallery <span aria-hidden="true">→</span></Link>
-        </div>
-        <div className={styles.galleryGrid}>
-          {[...RESIDENCE_IMAGES.slice(4), ...CUTAWAY_IMAGES].map((image) => (
-            <ShowcaseFigure key={image.src} image={image} zoomable sizes="(max-width: 760px) 94vw, 46vw" />
-          ))}
-        </div>
-      </section>
+      <CinemaRotation
+        id="residence-gallery"
+        eyebrow="Aureum Residences"
+        heading="The residences in pictures."
+        labels={[...RESIDENCE_IMAGES.slice(4), ...CUTAWAY_IMAGES].map((img) => img.label!)}
+        slides={[...RESIDENCE_IMAGES.slice(4), ...CUTAWAY_IMAGES].map((image) => (
+          <ShowcaseFigure key={image.src} image={image} sizes="(max-width: 760px) 94vw, 88vw" />
+        ))}
+      />
 
       <BrochureDownloads only={['residential']} />
       <PropertyEnquiry interest="apartment" registerLabel="Apartment enquiry" />

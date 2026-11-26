@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ButtonLink } from '@/components/ui/ButtonLink';
+import { CinemaRotation } from '@/components/ui/CinemaRotation';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { BuildingExplorer } from '@/features/building-explorer/components/BuildingExplorer';
@@ -29,9 +30,9 @@ export function WordPressHomeExperience() {
     <>
       <section className={styles.editorial} aria-labelledby="wp-inside-heading">
         <div className="container">
-          <header className={`${styles.editorialHeading} textReveal`}>
+          <header className={`${styles.editorialHeading} gsap-reveal`}>
             <Eyebrow>Inside Aureum</Eyebrow>
-            <h2 id="wp-inside-heading">One address. Many ways to spend the day.</h2>
+            <h2 id="wp-inside-heading" className="gsap-text-reveal">One address. Many ways to spend the day.</h2>
             <p>At the Bahria Town Ring Road Interchange, shops and dining gather around the atrium, with workplaces and homes above.</p>
           </header>
           <div className={styles.collage}>
@@ -45,7 +46,7 @@ export function WordPressHomeExperience() {
             <ShowcaseFigure image={RESIDENCE_IMAGES[2]} sizes="(max-width: 780px) 44vw, 23vw" />
           </div>
           <p className={styles.imageNote}>Brand signage is illustrative and does not indicate confirmed tenants.</p>
-          <nav className={styles.spaceLinks} aria-label="Explore Aureum spaces">
+          <nav className={`${styles.spaceLinks} gsap-stagger`} aria-label="Explore Aureum spaces">
             <ButtonLink href="#architecture" variant="dark">Explore the architecture</ButtonLink>
             <ButtonLink href="/apartments" variant="dark">Residences</ButtonLink>
             <ButtonLink href="/commercial-shops" variant="dark">Commercial Shops</ButtonLink>
@@ -59,7 +60,7 @@ export function WordPressHomeExperience() {
       <section className={styles.gateway} id="architecture" aria-labelledby="architecture-heading">
         <div className={styles.gatewayStage}>
           <p className={styles.gatewayWord} aria-hidden="true">Aureum</p>
-          <figure className={styles.gatewayImage}>
+          <figure className={`${styles.gatewayImage} gsap-parallax`}>
             <Image src={EXTERIOR_NIGHT_WIDE.src} alt={EXTERIOR_NIGHT_WIDE.alt} fill sizes="100vw" />
           </figure>
           <div className={`container ${styles.gatewayCaption}`}>
@@ -83,27 +84,24 @@ export function WordPressHomeExperience() {
         </div>
       </section>
 
-      <section className={styles.lifestyle} aria-labelledby="lifestyle-heading">
-        <div className="container">
-          <header className={`${styles.lifestyleHeading} textReveal`}>
-            <Eyebrow>The destination</Eyebrow>
-            <h2 id="lifestyle-heading">Every angle tells a story.</h2>
-            <p>From Ring Road to the glass atrium entrance, Aureum is designed to be recognised from every approach.</p>
-          </header>
-          <div className={styles.lifestyleGrid}>
-            <div className={styles.lifestyleCard}><ShowcaseFigure image={RING_ROAD_SUNSET} sizes="(max-width: 760px) 94vw, 33vw" /></div>
-            <div className={styles.lifestyleCard}><ShowcaseFigure image={GLASS_ATRIUM_AERIAL} sizes="(max-width: 760px) 94vw, 33vw" /></div>
-            <div className={styles.lifestyleCard}><ShowcaseFigure image={MAIN_ROAD_VIEW} sizes="(max-width: 760px) 94vw, 33vw" /></div>
-          </div>
-        </div>
-      </section>
+      <CinemaRotation
+        id="cinema-views"
+        eyebrow="The destination"
+        heading="Every angle tells a story."
+        labels={[RING_ROAD_SUNSET.label!, GLASS_ATRIUM_AERIAL.label!, MAIN_ROAD_VIEW.label!]}
+        slides={[
+          <ShowcaseFigure key="ring" image={RING_ROAD_SUNSET} sizes="(max-width: 760px) 94vw, 88vw" />,
+          <ShowcaseFigure key="atrium" image={GLASS_ATRIUM_AERIAL} sizes="(max-width: 760px) 94vw, 88vw" />,
+          <ShowcaseFigure key="main" image={MAIN_ROAD_VIEW} sizes="(max-width: 760px) 94vw, 88vw" />,
+        ]}
+      />
 
       <section className={styles.residences} aria-labelledby="home-residences-heading">
         <div className={`container ${styles.residencesGrid}`}>
-          <ShowcaseFigure image={RESIDENCE_IMAGES[0]} sizes="(max-width: 760px) 94vw, (max-width: 1280px) 58vw, 760px" />
-          <div className="textReveal">
+          <div className="gsap-parallax"><ShowcaseFigure image={RESIDENCE_IMAGES[0]} sizes="(max-width: 760px) 94vw, (max-width: 1280px) 58vw, 760px" /></div>
+          <div className="gsap-reveal">
             <Eyebrow>Aureum Residences</Eyebrow>
-            <h2 id="home-residences-heading">A home above the city.</h2>
+            <h2 id="home-residences-heading" className="gsap-text-reveal">A home above the city.</h2>
             <p>Come inside the residences, from the private arrival to the living spaces, and explore Studio, 1 Bed and 2 Bed layouts.</p>
             <ButtonLink href="/apartments" variant="dark">Experience the residences <span aria-hidden="true">→</span></ButtonLink>
           </div>
@@ -112,9 +110,9 @@ export function WordPressHomeExperience() {
 
       <section className="wpIntroSection section">
         <div className="container wpIntroGrid">
-          <div className="wpIntroCopy textReveal">
+          <div className="wpIntroCopy gsap-reveal">
             <Eyebrow>The development</Eyebrow>
-            <h2>Aureum at a glance.</h2>
+            <h2 className="gsap-text-reveal">Aureum at a glance.</h2>
             <p>Three retail levels, a food court and family entertainment, a luxury hotel, full-glass corporate offices and residences. Developed by {DEVELOPER.name} ({DEVELOPER.shortName}).</p>
             <ButtonLink href="/about" variant="dark">About the project</ButtonLink>
           </div>
@@ -156,13 +154,13 @@ export function WordPressHomeExperience() {
 
       <section className="wpAmenitiesSection section" aria-labelledby="wp-amenities-heading">
         <div className="container wpAmenitiesGrid">
-          <div className="textReveal">
+          <div className="gsap-reveal">
             <Eyebrow>Amenities</Eyebrow>
-            <h2 id="wp-amenities-heading">Everything you need, under one roof.</h2>
+            <h2 id="wp-amenities-heading" className="gsap-text-reveal">Everything you need, under one roof.</h2>
             <p>Twenty planned amenities for residents, office users and visitors, from a swimming pool and gym to a cinema, masjid and rooftop restaurant.</p>
             <ButtonLink href="/amenities">See all amenities</ButtonLink>
           </div>
-          <ul className="wpAmenitiesList">
+          <ul className="wpAmenitiesList gsap-stagger">
             {AMENITIES.map((amenity, index) => <li key={amenity}><span>{String(index + 1).padStart(2, '0')}</span>{amenity}</li>)}
           </ul>
         </div>
@@ -170,15 +168,15 @@ export function WordPressHomeExperience() {
 
       <section className="wpLocationSection section" aria-labelledby="wp-location-heading">
         <div className="container wpLocationGrid">
-          <figure className="wpLocationVisual wpLocationMapCard">
+          <figure className="wpLocationVisual wpLocationMapCard gsap-parallax">
             <a href={LOCATION_MAP.src} target="_blank" rel="noopener" aria-label="Open the full-size Aureum location map">
               <Image src={LOCATION_MAP.src} alt={LOCATION_MAP.alt} width={1448} height={1086} sizes="(max-width: 900px) 94vw, 56vw" />
             </a>
             <figcaption>{LOCATION_MAP.note}</figcaption>
           </figure>
-          <div className="textReveal">
+          <div className="gsap-reveal">
             <Eyebrow>Location / Ring Road Interchange</Eyebrow>
-            <h2 id="wp-location-heading">At the gateway to Bahria Town.</h2>
+            <h2 id="wp-location-heading" className="gsap-text-reveal">At the gateway to Bahria Town.</h2>
             <p>On the Ring Road Interchange, 0 minutes from Bahria Town and about 15 minutes from Lahore airport.</p>
             <ButtonLink href="/location">Explore the location</ButtonLink>
             <ul className="nearbyLandmarks">

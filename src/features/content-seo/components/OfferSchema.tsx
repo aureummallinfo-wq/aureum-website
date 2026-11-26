@@ -15,7 +15,6 @@ function tableOffers(table: SourcePaymentTable) {
       priceCurrency: 'PKR',
       unitText: 'sq ft',
     },
-    availability: 'https://schema.org/InStock',
     seller: { '@id': `${SITE.url}#organization` },
   }));
 }

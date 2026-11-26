@@ -3,7 +3,7 @@
 ## Recommended architecture
 
 ```text
-Visitor -> HTTPS / Nginx -> Docker container (Next.js on 127.0.0.1:3000)
+Visitor -> HTTPS / Nginx -> Docker container (Next.js published on 127.0.0.1:3010)
                          |- immutable Next assets cached for one year
                          |- public media cached for seven days
                          `- pages and lead APIs rendered through Next.js

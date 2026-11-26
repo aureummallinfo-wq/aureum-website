@@ -1,7 +1,6 @@
 import { WordPressPropertyPage } from '@/features/wordpress-conversion/components/WordPressPageLayouts';
 import { createRouteMetadata } from '@/features/content-seo/metadata';
 import { PageSchemas } from '@/features/content-seo/components/PageSchemas';
-import { COMMERCIAL_SHOPS_FAQS } from '@/features/content-seo/faqs';
 import { ShowcaseGallery } from '@/features/project-showcase/components/ProjectShowcase';
 import { BrochureDownloads } from '@/features/project-showcase/components/BrochureDownloads';
 import { FOOD_COURT_IMAGE, LEISURE_IMAGES, MALL_IMAGES } from '@/features/project-showcase/images';
@@ -12,7 +11,7 @@ export const metadata = createRouteMetadata('/commercial-shops');
 export default function Page() {
   return (
     <>
-    <PageSchemas route="/commercial-shops" tableIds={['first-floor-shops', 'second-floor-shops']} faqs={COMMERCIAL_SHOPS_FAQS} />
+    <PageSchemas route="/commercial-shops" tableIds={['first-floor-shops', 'second-floor-shops']} />
     <WordPressPropertyPage
       eyebrow="Shops for sale in Bahria Town Lahore"
       title="Room to make an impression."

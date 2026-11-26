@@ -1,7 +1,6 @@
 import { WordPressPropertyPage } from '@/features/wordpress-conversion/components/WordPressPageLayouts';
 import { createRouteMetadata } from '@/features/content-seo/metadata';
 import { PageSchemas } from '@/features/content-seo/components/PageSchemas';
-import { CORPORATE_OFFICES_FAQS } from '@/features/content-seo/faqs';
 import { AccessSection, AmenitiesSection, ShowcaseGallery } from '@/features/project-showcase/components/ProjectShowcase';
 import { BrochureDownloads } from '@/features/project-showcase/components/BrochureDownloads';
 import { EXTERIOR_NIGHT, OFFICE_IMAGES } from '@/features/project-showcase/images';
@@ -12,7 +11,7 @@ export const metadata = createRouteMetadata('/corporate-offices');
 export default function Page() {
   return (
     <>
-    <PageSchemas route="/corporate-offices" tableIds={['offices']} faqs={CORPORATE_OFFICES_FAQS} />
+    <PageSchemas route="/corporate-offices" tableIds={['offices']} />
     <WordPressPropertyPage
       eyebrow="Corporate offices for sale, Bahria Town Lahore"
       title="Full glass. Ring Road views."

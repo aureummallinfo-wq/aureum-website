@@ -9392,6 +9392,136 @@ video {
   }
 }
 
+/* ── Cinema rotation (scroll-driven 3D gallery) ── */
+.cinemaRotation {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #0a0a0a;
+  overflow: hidden;
+  padding: 0;
+}
+
+.cinemaHeader {
+  position: absolute;
+  top: clamp(24px, 5vh, 56px);
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 3;
+  width: 100%;
+}
+
+.cinemaEyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 10px;
+}
+
+.cinemaHeading {
+  font-size: clamp(24px, 3vw, 42px);
+  font-weight: 300;
+  color: #fff;
+  letter-spacing: -0.01em;
+}
+
+.cinemaViewport {
+  position: relative;
+  width: min(88vw, 1100px);
+  aspect-ratio: 16 / 10;
+  transform-style: preserve-3d;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-sm, 6px);
+}
+
+.cinemaSlide {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  border-radius: var(--radius-sm, 6px);
+  overflow: hidden;
+  box-shadow: 0 8px 60px rgba(0, 0, 0, 0.6), 0 0 80px rgba(255, 255, 255, 0.03);
+}
+
+.cinemaSlide figure {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cinemaSlide .showcaseFigureImage {
+  aspect-ratio: unset;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+.cinemaControls {
+  position: absolute;
+  bottom: clamp(16px, 3vh, 40px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  z-index: 3;
+}
+
+.cinemaCounter {
+  font-family: var(--font-body, sans-serif);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.7);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cinemaCountSep { margin: 0 3px; color: rgba(255, 255, 255, 0.3); }
+
+.cinemaLabel {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+  font-style: italic;
+}
+
+.cinemaProgressTrack {
+  flex: 1;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.cinemaProgress {
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.6);
+  transform: scaleX(0);
+  transform-origin: left;
+  will-change: transform;
+}
+
+@media (max-width: 760px) {
+  .cinemaViewport { width: 94vw; }
+  .cinemaControls { gap: 12px; }
+  .cinemaLabel { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

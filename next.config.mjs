@@ -46,8 +46,8 @@ const nextConfig = {
   experimental: {
     agentUpgrade: false,
   },
-  // Let the authored redirect map control legacy trailing-slash URLs so they return 301.
-  skipTrailingSlashRedirect: true,
+  // Keep one crawlable URL shape across every static and dynamic route.
+  trailingSlash: false,
   allowedDevOrigins: ['127.0.0.1'],
   async headers() {
     return [
@@ -63,6 +63,12 @@ const nextConfig = {
     ];
   },
   async redirects() {
+    const canonicalHostRule = {
+      source: '/:path*',
+      has: [{ type: 'host', value: 'www.aureummall.info' }],
+      destination: 'https://aureummall.info/:path*',
+      statusCode: 301,
+    };
     // The launch plan calls for explicit 301 redirects. Next's `permanent: true`
     // emits 308, so translate the authored redirect map to the required status.
     const rules = WORDPRESS_REDIRECTS.map(({ permanent, ...rule }) => ({
@@ -72,9 +78,7 @@ const nextConfig = {
     const slashRules = rules
       .filter((rule) => !rule.source.includes(':') && !rule.source.endsWith('/'))
       .map((rule) => ({ ...rule, source: `${rule.source}/` }));
-    const legacyPageSlashRules = ['/about', '/payment-plans', '/gallery', '/news', '/contact']
-      .map((path) => ({ source: `${path}/`, destination: path, statusCode: 301 }));
-    return [...rules, ...slashRules, ...legacyPageSlashRules];
+    return [canonicalHostRule, ...rules, ...slashRules];
   }
 };
 

@@ -40,7 +40,30 @@ export function postImage(post: NewsPost) {
   return name ? `/assets/aureum/approved/blog/${name}.webp` : undefined;
 }
 
-const POSTS = (postsData as NewsPost[]).slice().sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+const LEGACY_PROJECT_NAME = 'Aureum Mall & Residency';
+
+function normalizeProjectName(value: string) {
+  return value.replaceAll(LEGACY_PROJECT_NAME, 'Aureum Mall & Residences');
+}
+
+function normalizePost(post: NewsPost): NewsPost {
+  return {
+    ...post,
+    title: normalizeProjectName(post.title),
+    seoTitle: post.seoTitle ? normalizeProjectName(post.seoTitle) : undefined,
+    description: normalizeProjectName(post.description),
+    summary: normalizeProjectName(post.summary),
+    faqs: post.faqs.map((faq) => ({
+      question: normalizeProjectName(faq.question),
+      answer: normalizeProjectName(faq.answer),
+    })),
+    html: normalizeProjectName(post.html),
+  };
+}
+
+const POSTS = (postsData as NewsPost[])
+  .map(normalizePost)
+  .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 
 export function getAllPosts(): readonly NewsPost[] {
   return POSTS;

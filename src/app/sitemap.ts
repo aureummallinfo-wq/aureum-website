@@ -6,7 +6,6 @@ import { getAllPosts, publishedIso } from '@/features/news/posts';
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: MetadataRoute.Sitemap = SEO_ROUTE_CONTRACTS.filter((contract) => contract.indexable).map((contract) => ({
     url: `${SITE.url}${contract.canonical === '/' ? '' : contract.canonical}`,
-    lastModified: new Date(),
     changeFrequency: contract.changeFrequency,
     priority: contract.priority,
   }));
