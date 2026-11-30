@@ -56,11 +56,7 @@ export function AureumRouteAnimation() {
   const [progress, setProgress] = useState(0);
   const [activeIdx, setActiveIdx] = useState(0);
 
-  const targetRef = useRef(0);
-  const currentRef = useRef(0);
-
   const jumpTo = useCallback((idx: number) => {
-    targetRef.current = WAYPOINTS[idx].progress;
     if (sectionRef.current) {
       const rect = sectionRef.current.getBoundingClientRect();
       const top = window.scrollY + rect.top;
@@ -70,35 +66,47 @@ export function AureumRouteAnimation() {
   }, []);
 
   useEffect(() => {
-    let raf: number;
+    let frame = 0;
+    let lastProgress = -1;
+    let lastActiveIdx = -1;
 
     const onScroll = () => {
-      if (!sectionRef.current) return;
-      const rect = sectionRef.current.getBoundingClientRect();
-      const dist = rect.height - window.innerHeight;
-      if (dist <= 0) return;
-      targetRef.current = Math.max(0, Math.min(1, -rect.top / dist));
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        if (!sectionRef.current) return;
+        const rect = sectionRef.current.getBoundingClientRect();
+        const dist = rect.height - window.innerHeight;
+        if (dist <= 0) return;
+
+        // Lenis already interpolates the page scroll. Applying another
+        // interpolation here made this section visibly lag behind the page.
+        const nextProgress = Math.max(0, Math.min(1, -rect.top / dist));
+        if (Math.abs(nextProgress - lastProgress) > 0.001) {
+          lastProgress = nextProgress;
+          setProgress(nextProgress);
+        }
+
+        let nextActiveIdx = 0;
+        for (let i = WAYPOINTS.length - 1; i >= 0; i--) {
+          if (nextProgress >= WAYPOINTS[i].progress - 0.08) {
+            nextActiveIdx = i;
+            break;
+          }
+        }
+        if (nextActiveIdx !== lastActiveIdx) {
+          lastActiveIdx = nextActiveIdx;
+          setActiveIdx(nextActiveIdx);
+        }
+      });
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
-
-    const loop = () => {
-      currentRef.current += (targetRef.current - currentRef.current) * 0.06;
-      const p = Math.max(0, Math.min(1, currentRef.current));
-      setProgress(p);
-
-      let idx = 0;
-      for (let i = WAYPOINTS.length - 1; i >= 0; i--) {
-        if (p >= WAYPOINTS[i].progress - 0.08) { idx = i; break; }
-      }
-      setActiveIdx(idx);
-
-      raf = requestAnimationFrame(loop);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (frame) cancelAnimationFrame(frame);
     };
-
-    raf = requestAnimationFrame(loop);
-    return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); };
   }, []);
 
   const wp = WAYPOINTS[activeIdx];
@@ -112,7 +120,7 @@ export function AureumRouteAnimation() {
       aria-label="Route from Lahore Airport to Aureum Mall"
     >
       <div className={styles.sticky}>
-        {/* Satellite image layers — crossfade on scroll */}
+        {/* Satellite image layers - crossfade on scroll */}
         <div className={styles.bg}>
           {WAYPOINTS.map((w, i) => (
             <Image
@@ -131,14 +139,14 @@ export function AureumRouteAnimation() {
         {/* Skip link */}
         <a href="#trust-location-workspace" className={styles.skip}>SKIP THE DRIVE</a>
 
-        {/* Intro text — only at the very start */}
+        {/* Intro text - only at the very start */}
         <div className={`${styles.intro} ${progress > 0.06 ? styles.introHidden : ''}`}>
           <h2 className={styles.introTitle}>15 MINUTES FROM<br />LAHORE AIRPORT</h2>
           <p className={styles.introSub}>Along Ring Road, to the gates of Bahria Town.</p>
           <span className={styles.scrollHint}>SCROLL</span>
         </div>
 
-        {/* Active waypoint text — Harsukh style large serif text */}
+        {/* Active waypoint text - Harsukh style large serif text */}
         <div className={`${styles.waypointText} ${progress < 0.06 ? styles.waypointHidden : ''}`}>
           <span className={styles.waypointNum}>{String(activeIdx + 1).padStart(2, '0')}</span>
           <h3 className={styles.waypointTitle}>
@@ -149,7 +157,7 @@ export function AureumRouteAnimation() {
           <p className={styles.waypointSub}>{wp.subtitle}</p>
         </div>
 
-        {/* Bottom nav — Harsukh style: simple labels with progress dots */}
+        {/* Bottom nav - Harsukh style: simple labels with progress dots */}
         <nav className={styles.bottomNav} aria-label="Route waypoints">
           <div className={styles.navTrack}>
             {WAYPOINTS.map((w, i) => {
@@ -181,3 +189,4 @@ export function AureumRouteAnimation() {
     </section>
   );
 }
+
