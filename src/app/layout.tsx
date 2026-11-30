@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import './globals.css';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SmoothScroll />
         <ScrollAnimations />
         <AnimationToggle />
+        <Script src="/aureum-popup/popup.js?v=20261130-2" strategy="afterInteractive" />
       </body>
     </html>
   );

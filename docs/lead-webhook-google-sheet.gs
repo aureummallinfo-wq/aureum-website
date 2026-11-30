@@ -38,6 +38,11 @@ const COLUMNS = [
   ['referrer', 'Referrer'],
   ['ip', 'IP'],
   ['userAgent', 'Browser'],
+  ['leadId', 'Lead ID'],
+  ['city', 'City'],
+  ['budget', 'Budget range'],
+  ['source', 'Source URL'],
+  ['clientTimestamp', 'Client timestamp'],
 ];
 
 function doPost(e) {
@@ -83,11 +88,15 @@ function getSheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sheet = ss.getSheetByName(SHEET_NAME);
   if (!sheet) sheet = ss.insertSheet(SHEET_NAME);
+  const headers = COLUMNS.map(([, label]) => label);
   if (sheet.getLastRow() === 0) {
-    sheet.appendRow(COLUMNS.map(([, label]) => label));
-    sheet.setFrozenRows(1);
-    sheet.getRange(1, 1, 1, COLUMNS.length).setFontWeight('bold');
+    sheet.appendRow(headers);
+  } else {
+    // Existing sheets keep their rows; new popup columns are appended to the header.
+    sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
   }
+  sheet.setFrozenRows(1);
+  sheet.getRange(1, 1, 1, headers.length).setFontWeight('bold');
   return sheet;
 }
 
