@@ -1304,77 +1304,7 @@ textarea:focus-visible {
   margin: 28px 0 22px;
 }
 
-.trustHero {
-  position: relative;
-  overflow: hidden;
-  background: var(--brown);
-  color: var(--surface);
-}
-
-.trustHero::after {
-  position: absolute;
-  width: 560px;
-  height: 560px;
-  right: -190px;
-  top: -250px;
-  content: '';
-  border: 1px solid rgba(226, 198, 122, 0.24);
-  border-radius: 50%;
-}
-
-.trustHeroGrid {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(240px, 0.45fr);
-  gap: 48px;
-  align-items: end;
-}
-
-.trustHero h1 {
-  max-width: 760px;
-  margin: 20px 0;
-  font-family: var(--font-display);
-  font-size: clamp(48px, 7vw, 92px);
-  font-weight: 400;
-  letter-spacing: -0.055em;
-  line-height: 0.98;
-}
-
-.trustHero p:not(.eyebrow) {
-  max-width: 600px;
-  margin: 0 0 30px;
-  color: rgba(255, 253, 248, 0.7);
-  font-size: 18px;
-}
-
-.trustHeroStamp {
-  display: grid;
-  min-height: 250px;
-  align-content: space-between;
-  justify-items: end;
-  padding: 24px 0;
-  color: var(--accent-soft);
-  text-align: right;
-}
-
-.trustHeroStamp span {
-  max-width: 180px;
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-
-.trustHeroStamp strong {
-  font-family: var(--font-display);
-  font-size: 76px;
-  font-weight: 400;
-  letter-spacing: -0.08em;
-}
-
 .trustLocationSection,
-.trustUpdatesSection,
 .trustFaqSection {
   background: var(--page);
 }
@@ -1545,9 +1475,6 @@ textarea:focus-visible {
   line-height: 1.02;
 }
 
-.trustUpdatesSection {
-  background: var(--soft);
-}
 
 .trustTimeline {
   display: grid;
@@ -6014,161 +5941,6 @@ h2:not(.srOnly) {
     gap: 28px;
   }
 }
-/* ---------- Site progress videos ---------- */
-.siteUpdates {
-  display: grid;
-  gap: 40px;
-  margin-top: 8px;
-}
-
-.siteUpdateFeatured {
-  display: grid;
-  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(28px, 5vw, 64px);
-}
-
-.siteUpdateVideo {
-  position: relative;
-  aspect-ratio: 9 / 16;
-  overflow: hidden;
-  border-radius: var(--radius-sm);
-  background: var(--navy-deep);
-}
-
-.siteUpdateVideo video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  background: var(--navy-deep);
-}
-
-.siteUpdateBadge {
-  margin: 0;
-  color: var(--accent);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
-
-.siteUpdateFeaturedCopy time {
-  display: block;
-  margin: 10px 0 6px;
-  color: var(--indigo);
-  font-family: var(--font-serif);
-  font-size: clamp(32px, 3.6vw, 46px);
-  font-weight: 600;
-  line-height: 1.08;
-}
-
-.siteUpdateFeaturedCopy h3 {
-  margin: 0 0 10px;
-  color: var(--ink);
-  font-size: 20px;
-}
-
-.siteUpdateFeaturedCopy p {
-  max-width: 520px;
-  margin: 0;
-  color: var(--muted);
-}
-
-.siteUpdateFeaturedCopy .siteUpdateCount {
-  margin-top: 22px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
-  font-size: 13px;
-}
-
-.siteUpdateGrid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.siteUpdateCard time {
-  display: block;
-  margin-top: 14px;
-  color: var(--accent);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.siteUpdateCard h3 {
-  margin: 4px 0;
-  color: var(--indigo);
-  font-size: 16px;
-}
-
-.siteUpdateCard p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.siteMilestone {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 28px;
-  padding: 22px 24px;
-  border-left: 3px solid var(--accent);
-  background: var(--surface);
-}
-
-.siteMilestone time {
-  min-width: 150px;
-  color: var(--accent);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.siteMilestone h3 {
-  margin: 0 0 4px;
-  color: var(--indigo);
-  font-size: 17px;
-}
-
-.siteMilestone p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.trustUpdatesSection .actions,
-.trustUpdatesSection .container > .button {
-  margin-top: 32px;
-}
-
-@media (max-width: 900px) {
-  .siteUpdateFeatured {
-    grid-template-columns: 1fr;
-  }
-
-  .siteUpdateFeatured .siteUpdateVideo {
-    width: min(100%, 320px);
-  }
-
-  /* Earlier updates become a swipeable row. */
-  .siteUpdateGrid {
-    grid-auto-columns: minmax(200px, 58%);
-    grid-auto-flow: column;
-    grid-template-columns: none;
-    overflow-x: auto;
-    padding-bottom: 8px;
-    scroll-snap-type: x mandatory;
-  }
-
-  .siteUpdateCard {
-    scroll-snap-align: start;
-  }
-}
 /* Simple page heroes share the page's left edge; the heading and paragraph keep their own reading widths. */
 .container.wpSimpleHero {
   max-width: none;
@@ -6176,7 +5948,6 @@ h2:not(.srOnly) {
 
 .explorerHeroStamp span,
 .paymentHeroStamp span,
-.trustHeroStamp span,
 .mediaHeroStamp span,
 .finderHeroStamp span {
   font-size: 11px;

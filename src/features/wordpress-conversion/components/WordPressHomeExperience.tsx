@@ -6,7 +6,6 @@ import { Eyebrow } from '@/components/ui/Eyebrow';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { BuildingExplorer } from '@/features/building-explorer/components/BuildingExplorer';
 import { VirtualTourEmbed } from '@/features/immersive-media/components/VirtualTourEmbed';
-import { SiteUpdates } from '@/features/trust-location/components/SiteUpdates';
 import { AMENITIES, DEVELOPER, PROJECT_STATS } from '@/lib/project-facts';
 import { ShowcaseFigure } from '@/features/project-showcase/components/ProjectShowcase';
 import { EXTERIOR_NIGHT_WIDE, FOOD_COURT_IMAGE, GLASS_ATRIUM_AERIAL, GLASS_ATRIUM_CLOSE, LOCATION_MAP, MALL_IMAGES, MAIN_ROAD_VIEW, OFFICE_IMAGES, RESIDENCE_IMAGES, RING_ROAD_SUNSET } from '@/features/project-showcase/images';
@@ -131,13 +130,6 @@ export function WordPressHomeExperience() {
 
       <PaymentPlanRouter />
 
-      <section className="section trustUpdatesSection" aria-labelledby="wp-site-heading">
-        <div className="container">
-          <SectionHeading id="wp-site-heading" eyebrow="On site now" title="Construction is under way." description="Dated video from the site since the groundbreaking on 1 October 2026. Tap to watch with sound." />
-          <SiteUpdates limit={3} />
-          <ButtonLink href="/construction-updates" variant="dark">See every site update</ButtonLink>
-        </div>
-      </section>
 
       <section className="wpTourSection section" aria-labelledby="wp-tour-heading">
         <div className="container wpTourGrid">

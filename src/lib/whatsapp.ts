@@ -8,7 +8,6 @@ const INTEREST_BY_PATH: ReadonlyArray<readonly [string, string]> = [
   ['/corporate-offices', 'a corporate office'],
   ['/payment-plans', 'the payment plan'],
   ['/location', 'a site visit'],
-  ['/construction-updates', 'the construction progress'],
 ];
 
 export function interestForPath(pathname: string | null | undefined) {

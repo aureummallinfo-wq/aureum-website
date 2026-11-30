@@ -4,7 +4,6 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 
 const EVIDENCE_LINKS = [
   { eyebrow: 'Location', title: 'See the setting clearly.', description: 'Open the location pathway for the approved map, approach information and source-backed context.', href: '/location', label: 'View location' },
-  { eyebrow: 'Construction', title: 'Follow the project as it moves.', description: 'Publish dated progress updates with real project media and a clear stage history.', href: '/construction-updates', label: 'View updates' },
   { eyebrow: 'Trust', title: 'Keep project information close.', description: 'Make company facts and approved documents easy to find when they are ready to publish.', href: '/contact', label: 'Request information' },
 ] as const;
 
@@ -17,7 +16,7 @@ export function ProjectEvidence() {
           className="sectionIntro"
           eyebrow="Proof, not noise"
           title="A premium experience still has to answer serious questions."
-          description="Location, progress and trust information are part of the showroom—not hidden after the sales pitch."
+          description="Location and trust information are part of the showroom—not hidden after the sales pitch."
         />
         <div className="evidenceGrid">
           {EVIDENCE_LINKS.map((item) => (

@@ -4,7 +4,7 @@ Owns exact location information, verified travel-time context, construction time
 
 ## Current implementation
 
-- `/location` is the full Trust & Location experience; `/construction-updates` uses its dated progress register.
+- `/location` is the full Trust & Location experience.
 - `data.ts` is the source register. Current location identity is labelled with its owner; maps, travel times, construction updates, approvals and developer details remain empty until their source and approval are supplied.
 - Map and timeline surfaces are useful empty states rather than invented project claims.
 - Each published fact carries a source note and optional effective date.
