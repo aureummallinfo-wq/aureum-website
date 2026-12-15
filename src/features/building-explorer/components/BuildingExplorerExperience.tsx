@@ -6,6 +6,7 @@ import { BuildingExplorer } from './BuildingExplorer';
 export function BuildingExplorerExperience() {
   return (
     <>
+      <h1 style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0,0,0,0)', whiteSpace: 'nowrap' }}>Building Explorer</h1>
       <BuildingExplorer />
       <section className="section calcSection" aria-labelledby="explorer-prices-heading">
         <div className="container">

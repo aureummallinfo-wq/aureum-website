@@ -49,6 +49,7 @@ const POST_REDIRECTS = [
 /** Removed pages that may still be indexed. */
 const REMOVED_PAGE_REDIRECTS = [
   { source: '/construction-updates', destination: '/news', permanent: true },
+  { source: '/360-tour', destination: '/immersive-media', permanent: true },
 ];
 
 /** WordPress archive and system URLs. */

@@ -29,7 +29,7 @@ export const BuildingStage = forwardRef<HTMLDivElement, BuildingStageProps>(func
 
       <div className={styles.buildingIntro}>
         <p className={styles.kicker}>Interactive residences</p>
-        <h1>Choose a level.<br />Step inside.</h1>
+        <h2>Choose a level.<br />Step inside.</h2>
         <p>Move across the residential tower, select a floor and explore representative Aureum homes room by room.</p>
       </div>
 

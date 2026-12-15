@@ -29,5 +29,9 @@ export function createRouteMetadata(route: string): Metadata {
       url: `${SITE.url}${contract.canonical}`,
       type: 'website',
     },
+    twitter: {
+      title: contract.title,
+      description: contract.description,
+    },
   };
 }
