@@ -1,13 +1,18 @@
 import { PROPERTY_INTEREST_LABELS, toE164, type LeadInput } from '@/lib/lead-schema';
 
 export type LeadRecord = {
+  leadId?: string;
   submittedAt: string;
+  clientTimestamp?: string;
   fullName: string;
   phone: string;
   email: string;
+  city?: string;
   propertyInterest: string;
+  budget?: string;
   intent: string;
   message: string;
+  source?: string;
   pageUrl: string;
   landingPage: string;
   referrer: string;

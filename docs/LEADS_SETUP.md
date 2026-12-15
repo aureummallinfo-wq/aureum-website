@@ -10,6 +10,10 @@ field + a minimum fill time), then sends the lead as JSON to **one webhook URL**
 
 Changing to a CRM later only means changing `LEAD_WEBHOOK_URL`; no code changes.
 
+The site-wide consultation popup posts to `/api/leads`. It uses the same webhook but adds a lead ID,
+city, budget, source URL and client timestamp. The endpoint accepts Pakistani mobile numbers only and
+blocks a repeated phone number for one hour in the current single-container deployment.
+
 If the webhook is missing or fails (after one retry), the visitor sees a message asking them to call or
 WhatsApp, with both links — the lead is never silently "accepted" and lost. In local development
 (`npm run dev`) without a webhook, leads are printed in the terminal instead.
@@ -30,6 +34,10 @@ WhatsApp, with both links — the lead is never silently "accepted" and lost. In
 Name, phone in international format (e.g. `+923001234567`), email, interest, request type
 (`enquiry` / `site_visit` / `payment_plan`), message, the page the form was sent from, the first landing
 page, referrer, UTM source/medium/campaign/content/term, Google/Facebook click IDs, IP and browser.
+Popup enquiries also contain lead ID, city, budget range, source URL and the browser submission timestamp.
+
+For a popup embedded on another domain, set `LEAD_ALLOWED_ORIGINS` to a comma-separated list of the
+approved HTTPS origins. The main Aureum website origin is accepted automatically.
 
 ## Analytics events fired
 

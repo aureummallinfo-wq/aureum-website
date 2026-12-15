@@ -4,8 +4,6 @@ import { ButtonLink } from '@/components/ui/ButtonLink';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { calcHref, formatPKR, formatSqFt, unitsForTables } from '@/features/payment-plans/units';
 import { PageSchemas } from '@/features/content-seo/components/PageSchemas';
-import { STUDIO_FAQS, ONE_BED_FAQS, TWO_BED_FAQS } from '@/features/content-seo/faqs';
-import type { FaqItem } from '@/features/content-seo/components/FaqSchema';
 import { ShowcaseFigure, ShowcaseGallery, type ShowcaseImage } from '@/features/project-showcase/components/ProjectShowcase';
 import { CUTAWAY_IMAGES, ONE_BEDROOM_VIRTUAL_TOUR, RESIDENCE_IMAGES, STUDIO_VIRTUAL_TOUR } from '@/features/project-showcase/images';
 import styles from './apartment-detail.module.css';
@@ -19,7 +17,6 @@ const layouts = {
     plan: CUTAWAY_IMAGES[0],
     images: [RESIDENCE_IMAGES[3], RESIDENCE_IMAGES[2]],
     types: ['Studio'],
-    faqs: STUDIO_FAQS,
   },
   '1-bed': {
     name: '1 Bed',
@@ -34,7 +31,6 @@ const layouts = {
     },
     images: [RESIDENCE_IMAGES[4], RESIDENCE_IMAGES[0]],
     types: ['1 Bedroom'],
-    faqs: ONE_BED_FAQS,
   },
   '2-bed': {
     name: '2 Bed',
@@ -44,7 +40,6 @@ const layouts = {
     plan: CUTAWAY_IMAGES[1],
     images: [RESIDENCE_IMAGES[1], RESIDENCE_IMAGES[5]],
     types: ['2 Bedrooms', '2 Bedrooms + Servant Quarter'],
-    faqs: TWO_BED_FAQS,
   },
 } satisfies Record<string, {
   name: string;
@@ -54,7 +49,6 @@ const layouts = {
   plan: ShowcaseImage;
   images: readonly ShowcaseImage[];
   types: readonly string[];
-  faqs: readonly FaqItem[];
 }>;
 
 export function ApartmentDetail({ type }: { type: keyof typeof layouts }) {
@@ -64,7 +58,7 @@ export function ApartmentDetail({ type }: { type: keyof typeof layouts }) {
 
   return (
     <div className={styles.detail}>
-      <PageSchemas route={`/apartments/${type}`} tableIds={['apartments']} faqs={layout.faqs} />
+      <PageSchemas route={`/apartments/${type}`} tableIds={['apartments']} />
       <section className={styles.hero} aria-labelledby="unit-title">
         <div className={`container ${styles.split}`}>
           <div>

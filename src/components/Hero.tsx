@@ -7,7 +7,7 @@ const HERO_IMAGE = '/assets/aureum/approved/renders/aureum-exterior-evening.jpg'
 export function Hero() {
   return (
     <section className={`heroCinema ${styles.editorial}`} data-blended-navigation aria-labelledby="hero-title">
-      <Image className="heroCinemaImage" src={HERO_IMAGE} alt="Aureum Mall and Residences in the evening, showing the glass atrium entrance and residences tower" fill preload sizes="100vw" />
+      <Image className="heroCinemaImage" src={HERO_IMAGE} alt="Aureum Mall and Residences in the evening, showing the glass atrium entrance and residences tower" fill preload sizes="100vw" style={{ left: '0px', top: '0px' }} />
       <video
         className="heroCinemaVideo"
         autoPlay

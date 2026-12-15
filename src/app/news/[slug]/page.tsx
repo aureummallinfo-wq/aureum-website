@@ -62,13 +62,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     url,
     inLanguage: 'en',
-    author: { '@type': 'Organization', name: SITE.name, url: SITE.url },
-    publisher: {
-      '@type': 'Organization',
-      name: SITE.name,
-      url: SITE.url,
-      logo: { '@type': 'ImageObject', url: `${SITE.url}/assets/aureum/Logo.png` },
-    },
+    ...(cover ? { image: { '@type': 'ImageObject', url: `${SITE.url}${cover}` } } : {}),
+    author: { '@id': `${SITE.url}#organization` },
+    publisher: { '@id': `${SITE.url}#organization` },
   };
 
   const breadcrumbSchema = {
@@ -117,6 +113,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             <time dateTime={publishedIso(post)}>{formatPostDate(post)}</time>
             <span aria-hidden="true"> · </span>
             {post.readingMinutes} min read
+            <span aria-hidden="true"> · </span>
+            <span>By <Link href="/about" rel="author">{SITE.name}</Link></span>
           </p>
         </div>
       </section>
@@ -126,7 +124,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           <div className="articleMain">
             {cover ? (
               <figure className="articleCover">
-                <Image src={cover} alt="" fill priority sizes="(max-width: 900px) 92vw, 820px" />
+                <Image src={cover} alt={post.title} fill priority sizes="(max-width: 900px) 92vw, 820px" />
               </figure>
             ) : null}
             <article className="articleBody" dangerouslySetInnerHTML={{ __html: post.html }} />

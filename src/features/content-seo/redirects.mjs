@@ -46,6 +46,11 @@ const POST_REDIRECTS = [
   { source: '/studio-one-bedroom-or-two-bedroom-choosing-the-right-apartment-for-you', destination: '/news/studio-one-bedroom-or-two-bedroom-choosing-the-right-apartment-for-you', permanent: true },
 ];
 
+/** Removed pages that may still be indexed. */
+const REMOVED_PAGE_REDIRECTS = [
+  { source: '/construction-updates', destination: '/news', permanent: true },
+];
+
 /** WordPress archive and system URLs. */
 const ARCHIVE_REDIRECTS = [
   { source: '/author/:path*', destination: '/news', permanent: true },
@@ -67,4 +72,4 @@ const FILE_REDIRECTS = [
   { source: '/brochures/aureum-commercial-brochure.pdf', destination: '/brochures/aureum-commercial-and-food-court-brochure.pdf', permanent: true },
 ];
 
-export const WORDPRESS_REDIRECTS = [...POST_REDIRECTS, ...ARCHIVE_REDIRECTS, ...FILE_REDIRECTS];
+export const WORDPRESS_REDIRECTS = [...POST_REDIRECTS, ...REMOVED_PAGE_REDIRECTS, ...ARCHIVE_REDIRECTS, ...FILE_REDIRECTS];

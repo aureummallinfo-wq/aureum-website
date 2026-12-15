@@ -56,11 +56,7 @@ export function AureumRouteAnimation() {
   const [progress, setProgress] = useState(0);
   const [activeIdx, setActiveIdx] = useState(0);
 
-  const targetRef = useRef(0);
-  const currentRef = useRef(0);
-
   const jumpTo = useCallback((idx: number) => {
-    targetRef.current = WAYPOINTS[idx].progress;
     if (sectionRef.current) {
       const rect = sectionRef.current.getBoundingClientRect();
       const top = window.scrollY + rect.top;
@@ -70,35 +66,47 @@ export function AureumRouteAnimation() {
   }, []);
 
   useEffect(() => {
-    let raf: number;
+    let frame = 0;
+    let lastProgress = -1;
+    let lastActiveIdx = -1;
 
     const onScroll = () => {
-      if (!sectionRef.current) return;
-      const rect = sectionRef.current.getBoundingClientRect();
-      const dist = rect.height - window.innerHeight;
-      if (dist <= 0) return;
-      targetRef.current = Math.max(0, Math.min(1, -rect.top / dist));
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        if (!sectionRef.current) return;
+        const rect = sectionRef.current.getBoundingClientRect();
+        const dist = rect.height - window.innerHeight;
+        if (dist <= 0) return;
+
+        // Lenis already interpolates the page scroll. Applying another
+        // interpolation here made this section visibly lag behind the page.
+        const nextProgress = Math.max(0, Math.min(1, -rect.top / dist));
+        if (Math.abs(nextProgress - lastProgress) > 0.001) {
+          lastProgress = nextProgress;
+          setProgress(nextProgress);
+        }
+
+        let nextActiveIdx = 0;
+        for (let i = WAYPOINTS.length - 1; i >= 0; i--) {
+          if (nextProgress >= WAYPOINTS[i].progress - 0.08) {
+            nextActiveIdx = i;
+            break;
+          }
+        }
+        if (nextActiveIdx !== lastActiveIdx) {
+          lastActiveIdx = nextActiveIdx;
+          setActiveIdx(nextActiveIdx);
+        }
+      });
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
-
-    const loop = () => {
-      currentRef.current += (targetRef.current - currentRef.current) * 0.06;
-      const p = Math.max(0, Math.min(1, currentRef.current));
-      setProgress(p);
-
-      let idx = 0;
-      for (let i = WAYPOINTS.length - 1; i >= 0; i--) {
-        if (p >= WAYPOINTS[i].progress - 0.08) { idx = i; break; }
-      }
-      setActiveIdx(idx);
-
-      raf = requestAnimationFrame(loop);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (frame) cancelAnimationFrame(frame);
     };
-
-    raf = requestAnimationFrame(loop);
-    return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); };
   }, []);
 
   const wp = WAYPOINTS[activeIdx];

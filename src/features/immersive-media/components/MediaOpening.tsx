@@ -13,7 +13,7 @@ type MediaOpeningProps = {
 export function MediaOpening({ eyebrow, title, image, links }: MediaOpeningProps) {
   return (
     <section className={styles.opening} data-blended-navigation aria-labelledby="media-opening-title">
-      <Image src={image.src} alt={image.alt} fill preload sizes="(max-width: 760px) 120vh, 100vw" />
+      <Image src={image.src} alt={image.alt} fill preload sizes="(max-width: 760px) 120vh, 100vw" style={{ left: '0px', top: '0px' }} />
       <div className={`container ${styles.openingCopy}`}>
         <Eyebrow>{eyebrow}</Eyebrow>
         <h1 id="media-opening-title">{title}</h1>

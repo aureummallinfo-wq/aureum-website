@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import './globals.css';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
@@ -6,7 +7,8 @@ import { ContactActions } from '@/components/ContactActions';
 import { SITE } from '@/lib/site';
 import { SiteSchema } from '@/features/content-seo/components/SiteSchema';
 import { AnalyticsScripts } from '@/components/AnalyticsScripts';
-import { AnimationToggle } from '@/components/ui/AnimationToggle';
+import { SmoothScroll } from '@/lib/smooth-scroll';
+import { ScrollAnimations } from '@/lib/scroll-animations';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -39,7 +41,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main id="main-content">{children}</main>
         <SiteFooter />
         <ContactActions />
-        <AnimationToggle />
+        <SmoothScroll />
+        <ScrollAnimations />
+        <Script src="/aureum-popup/popup.js?v=20261130-2" strategy="afterInteractive" />
       </body>
     </html>
   );

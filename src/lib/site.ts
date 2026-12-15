@@ -1,6 +1,6 @@
 export const SITE = {
   name: 'Aureum Mall & Residences',
-  tagline: 'The Perfect Blend of Serenity and Luxury',
+  tagline: 'Live, work, shop, dine, and unwind—everything comes together at Aureum Mall & Residences.',
   url: process.env.NEXT_PUBLIC_SITE_URL || 'https://aureummall.info',
   email: 'hello@aureummall.info',
   phoneDisplay: '(0322) 555 1121',
@@ -13,6 +13,12 @@ export const SITE = {
     addressLocality: 'Lahore',
     addressRegion: 'Punjab',
     addressCountry: 'PK',
+  },
+  salesOfficeHours: {
+    label: 'Saturday–Thursday, 11:00 AM–8:00 PM PKT; Friday closed',
+    days: ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'],
+    opens: '11:00',
+    closes: '20:00',
   },
   social: {
     facebook: 'https://www.facebook.com/aureummall',
@@ -39,6 +45,11 @@ export const EXPLORE_NAV = [
     href: '/apartments',
     label: 'Apartments',
     detail: 'Explore Studio, 1 Bed, 2 Bed and Signature Glass residences',
+  },
+  {
+    href: '/building-explorer',
+    label: 'Interactive Explorer',
+    detail: 'Select a residential floor and step inside representative layouts',
   },
   {
     href: '/corporate-offices',

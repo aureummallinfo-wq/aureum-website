@@ -34,6 +34,12 @@ const SITE_SCHEMA = {
       image: `${SITE.url}/assets/aureum/approved/og/og-default.jpg`,
       logo: `${SITE.url}/assets/aureum/Logo.png`,
       address: POSTAL_ADDRESS,
+      openingHoursSpecification: {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: SITE.salesOfficeHours.days,
+        opens: SITE.salesOfficeHours.opens,
+        closes: SITE.salesOfficeHours.closes,
+      },
       areaServed: { '@type': 'City', name: 'Lahore' },
       sameAs: Object.values(SITE.social),
       parentOrganization: { '@id': `${SITE.url}#organization` },

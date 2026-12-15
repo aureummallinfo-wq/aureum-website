@@ -1,7 +1,6 @@
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { createRouteMetadata } from '@/features/content-seo/metadata';
 import { PageSchemas } from '@/features/content-seo/components/PageSchemas';
-import { FOOD_COURT_FAQS } from '@/features/content-seo/faqs';
 import { WordPressPropertyPage } from '@/features/wordpress-conversion/components/WordPressPageLayouts';
 import { ShowcaseGallery } from '@/features/project-showcase/components/ProjectShowcase';
 import { FLOOR_PLAN_IMAGES, FOOD_COURT_IMAGE, LEISURE_IMAGES } from '@/features/project-showcase/images';
@@ -11,7 +10,7 @@ export const metadata = createRouteMetadata('/food-court');
 export default function Page() {
   return (
     <>
-    <PageSchemas route="/food-court" tableIds={['food-court']} faqs={FOOD_COURT_FAQS} />
+    <PageSchemas route="/food-court" tableIds={['food-court']} />
     <WordPressPropertyPage
       eyebrow="Food court units for sale in Lahore"
       title="Dine. Gather. Return."

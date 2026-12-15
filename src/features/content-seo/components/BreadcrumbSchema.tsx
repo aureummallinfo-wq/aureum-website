@@ -22,7 +22,6 @@ const BREADCRUMB_MAP: Record<string, Crumb[]> = {
   '/payment-plans/second-floor-shops': [{ name: 'Payment Plans', href: '/payment-plans' }, { name: 'Second Floor Shops', href: '/payment-plans/second-floor-shops' }],
   '/payment-plans/food-court': [{ name: 'Payment Plans', href: '/payment-plans' }, { name: 'Food Court', href: '/payment-plans/food-court' }],
   '/location': [{ name: 'Location', href: '/location' }],
-  '/construction-updates': [{ name: 'Construction Updates', href: '/construction-updates' }],
   '/gallery': [{ name: 'Gallery', href: '/gallery' }],
   '/immersive-media': [{ name: 'Project Media', href: '/immersive-media' }],
   '/building-explorer': [{ name: 'Building Explorer', href: '/building-explorer' }],
