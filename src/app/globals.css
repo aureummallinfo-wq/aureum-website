@@ -8758,6 +8758,8 @@ video {
 }
 
 .section {
+  position: relative;
+  z-index: 3;
   padding-block: clamp(72px, 9vw, 132px);
 }
 
@@ -9188,6 +9190,7 @@ video {
 /* ── Cinema rotation (scroll-driven 3D gallery) ── */
 .cinemaRotation {
   position: relative;
+  z-index: 2;
   width: 100%;
   min-height: 100vh;
   display: flex;

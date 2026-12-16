@@ -46,7 +46,7 @@ export function CinemaRotation({ slides, labels, id, eyebrow, heading }: CinemaR
           start: 'top top',
           end: () => `+=${total * 80}%`,
           pin: true,
-          scrub: 0.6,
+          scrub: 0.4,
           onUpdate(self) {
             const idx = Math.min(Math.floor(self.progress * total), total - 1);
             if (counter) counter.textContent = String(idx + 1).padStart(2, '0');

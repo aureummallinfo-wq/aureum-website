@@ -24,10 +24,10 @@ export function SmoothScroll() {
     if (reducedMotion) return;
 
     const lenis = new Lenis({
-      // A short, consistent lerp keeps wheel input responsive and avoids the
-      // long catch-up effect caused by the old 1.2s duration.
-      lerp: 0.12,
+      lerp: 0.08,
       smoothWheel: true,
+      wheelMultiplier: 1.2,
+      touchMultiplier: 1.8,
     });
 
     ref.current = lenis;
