@@ -72,8 +72,8 @@ export const ApartmentStage = forwardRef<HTMLDivElement, ApartmentStageProps>(fu
 
         <aside className={styles.unitPanel}>
           <p className={styles.cardIndex}>Selected residence</p>
-          <h2>{residence.title}</h2>
-          <p>{residence.detail}</p>
+          <h2 className={styles.swapIn} key={`${residence.id}-title`}>{residence.title}</h2>
+          <p className={styles.swapIn} key={`${residence.id}-copy`}>{residence.detail}</p>
           <dl className={styles.unitFacts}>
             <div><dt>Size</dt><dd>{new Intl.NumberFormat('en-PK').format(pricedUnit.row.sizeSqFt)} sq ft</dd></div>
             <div><dt>Category</dt><dd>{pricedUnit.row.unitCategory ?? 'Apartment'}</dd></div>

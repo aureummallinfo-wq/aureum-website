@@ -42,8 +42,8 @@ export const RoomStage = forwardRef<HTMLDivElement, RoomStageProps>(function Roo
 
       <div className={styles.roomCopy} aria-live="polite">
         <p className={styles.kicker}>Inside Aureum</p>
-        <h2>{room.label}</h2>
-        <p>{room.description}</p>
+        <h2 className={styles.swapIn} key={`${room.id}-title`}>{room.label}</h2>
+        <p className={styles.swapIn} key={`${room.id}-copy`}>{room.description}</p>
         <div className={styles.roomActions}>
           <Link className={styles.lightAction} href={`/payment-plans/apartments${calcHref(residence.priceUnitId)}`}>Payment plan</Link>
           <Link className={styles.lightAction} href="/book-site-visit">Book a site visit</Link>

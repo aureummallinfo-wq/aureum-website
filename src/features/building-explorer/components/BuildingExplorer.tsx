@@ -3,7 +3,7 @@
 import { gsap } from 'gsap';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { PRICED_UNITS } from '@/features/payment-plans/units';
-import { EXPLORER_FLOORS, EXPLORER_RESIDENCES, type ExplorerResidence } from '../experience-data';
+import { EXPLORER_RESIDENCES, type ExplorerResidence } from '../experience-data';
 import { ApartmentStage } from './ApartmentStage';
 import { BuildingStage } from './BuildingStage';
 import { RoomStage } from './RoomStage';
@@ -16,6 +16,19 @@ const STEP_LABELS: readonly { id: ExplorerView; label: string }[] = [
   { id: 'layout', label: 'Residence' },
   { id: 'room', label: 'Rooms' },
 ];
+
+/** Zoom towards the floor band the visitor picked, measured on screen so it matches the cropped image. */
+function floorOrigin(stage: HTMLElement, floor: number) {
+  const zone = stage.querySelector<HTMLElement>(`[data-floor="${floor}"]`);
+  const stageBox = stage.getBoundingClientRect();
+  const zoneBox = zone?.getBoundingClientRect();
+  // The mobile picker hides the bands, so fall back to the tower's usual position.
+  if (!zoneBox || zoneBox.width === 0 || stageBox.width === 0) return '31% 34%';
+  const x = ((zoneBox.left + zoneBox.width / 2 - stageBox.left) / stageBox.width) * 100;
+  // The band's level front face sits in the top half of its box; the sloped side face drops below it.
+  const y = ((zoneBox.top + zoneBox.height * 0.3 - stageBox.top) / stageBox.height) * 100;
+  return `${x.toFixed(1)}% ${y.toFixed(1)}%`;
+}
 
 /** Custom three-stage Aureum explorer: elevation, residence cutaway and interior rooms. */
 export function BuildingExplorer() {
@@ -72,10 +85,9 @@ export function BuildingExplorer() {
       return;
     }
 
-    const floor = EXPLORER_FLOORS.find((item) => item.number === selectedFloor);
     const movingForward = STEP_LABELS.findIndex((item) => item.id === next) > STEP_LABELS.findIndex((item) => item.id === view);
     const scale = movingForward ? (view === 'building' ? 1.34 : 1.16) : 0.94;
-    const transformOrigin = view === 'building' ? `31% ${(floor?.top ?? 28) + 3}%` : '50% 55%';
+    const transformOrigin = view === 'building' ? floorOrigin(stage, selectedFloor) : '50% 55%';
 
     setTransitioning(true);
     gsap.to(stage, {

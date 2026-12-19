@@ -26,18 +26,37 @@ export type ExplorerResidence = {
 };
 
 /**
- * Percentage positions follow the approved front elevation. Keeping the positions in data means
- * the visual can be recalibrated when a newer elevation render is supplied without changing UI code.
+ * Percentage positions are measured on the approved front elevation
+ * (`aureum-exterior-day-view.webp`, 1670 × 942) and are relative to the image itself, not the
+ * stage, so they stay aligned with the tower however the image is cropped. `top` is where the
+ * floor's slab meets the glass corner of the tower. Keeping the positions in data means the
+ * visual can be recalibrated when a newer elevation render is supplied without changing UI code.
  */
 export const EXPLORER_FLOORS: readonly ExplorerFloor[] = [
-  { number: 12, top: 10 },
-  { number: 11, top: 16 },
-  { number: 10, top: 22 },
-  { number: 9, top: 28 },
-  { number: 8, top: 34 },
-  { number: 7, top: 40 },
+  { number: 12, top: 14.9 },
+  { number: 11, top: 20.2 },
+  { number: 10, top: 25.3 },
+  { number: 9, top: 30.6 },
+  { number: 8, top: 35.9 },
+  { number: 7, top: 41 },
   { number: 6, top: 46 },
 ];
+
+/** Geometry of the residential tower on the same elevation image, in image percentages. */
+export const EXPLORER_TOWER = {
+  /** Intrinsic aspect ratio of the elevation image. */
+  aspectRatio: 1670 / 942,
+  /** Left edge of the glass wing. */
+  left: 19.3,
+  /** Right edge of the last stone fin. */
+  right: 39.6,
+  /** The glass corner where the side face turns towards the viewer. */
+  corner: 24.5,
+  /** Height of one storey. */
+  floorHeight: 5.15,
+  /** How far each slab drops from the corner to the far left edge, because of perspective. */
+  perspectiveDrop: 4.9,
+} as const;
 
 export const EXPLORER_RESIDENCES: readonly ExplorerResidence[] = [
   {
