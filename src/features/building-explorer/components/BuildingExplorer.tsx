@@ -27,8 +27,7 @@ function floorOrigin(stage: HTMLElement, floor: number) {
   // The bands are hidden on phones, so fall back to the tower's usual position.
   if (!zoneBox || zoneBox.width === 0 || stageBox.width === 0) return '31% 34%';
   const x = ((zoneBox.left + zoneBox.width / 2 - stageBox.left) / stageBox.width) * 100;
-  // The band's level front face sits in the top half of its box; the sloped side face drops below it.
-  const y = ((zoneBox.top + zoneBox.height * 0.3 - stageBox.top) / stageBox.height) * 100;
+  const y = ((zoneBox.top + zoneBox.height * 0.5 - stageBox.top) / stageBox.height) * 100;
   return `${x.toFixed(1)}% ${y.toFixed(1)}%`;
 }
 

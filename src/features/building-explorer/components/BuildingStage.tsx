@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { forwardRef, type CSSProperties } from 'react';
-import { EXPLORER_FLOORS, EXPLORER_TOWER } from '../experience-data';
+import { EXPLORER_FLOORS, EXPLORER_TOWER, type ExplorerFloor } from '../experience-data';
 import styles from './BuildingExplorer.module.css';
 
 type BuildingStageProps = {
@@ -11,28 +11,47 @@ type BuildingStageProps = {
   onFloorOpen: () => void;
 };
 
-const ZONE_HEIGHT = EXPLORER_TOWER.floorHeight + EXPLORER_TOWER.perspectiveDrop;
 const pct = (value: number) => `${Math.round(value * 100) / 100}%`;
+const T = EXPLORER_TOWER;
 
 /**
- * Each floor is a band that follows the tower's slabs: the glass side face slopes down to the left
- * in perspective, the front face (with the stone fins) runs level. The clip path also limits the
- * hit area, so neighbouring floors never overlap.
+ * Each floor is a band that follows its slab on the render: level across the glass corner column,
+ * then rising to the right with the facade's perspective. The clip path also limits the hit area,
+ * so neighbouring floors never overlap.
  */
-const TOWER_STYLE = {
-  '--tower-ratio': EXPLORER_TOWER.aspectRatio,
-  '--zone-left': pct(EXPLORER_TOWER.left),
-  '--zone-width': pct(EXPLORER_TOWER.right - EXPLORER_TOWER.left),
-  '--zone-height': pct(ZONE_HEIGHT),
-  '--zone-shape': `polygon(${[
-    `0 ${pct((EXPLORER_TOWER.perspectiveDrop / ZONE_HEIGHT) * 100)}`,
-    `${pct(((EXPLORER_TOWER.corner - EXPLORER_TOWER.left) / (EXPLORER_TOWER.right - EXPLORER_TOWER.left)) * 100)} 0`,
-    '100% 0',
-    `100% ${pct((EXPLORER_TOWER.floorHeight / ZONE_HEIGHT) * 100)}`,
-    `${pct(((EXPLORER_TOWER.corner - EXPLORER_TOWER.left) / (EXPLORER_TOWER.right - EXPLORER_TOWER.left)) * 100)} ${pct((EXPLORER_TOWER.floorHeight / ZONE_HEIGHT) * 100)}`,
-    '0 100%',
-  ].join(', ')})`,
-  '--label-top': pct((EXPLORER_TOWER.floorHeight / ZONE_HEIGHT) * 50),
+function floorStyle(floor: ExplorerFloor) {
+  const minY = floor.top - floor.rise;
+  const maxY = floor.top + T.floorHeight;
+  const width = T.right - T.left;
+  const height = maxY - minY;
+  const x = (value: number) => pct(((value - T.left) / width) * 100);
+  const y = (value: number) => pct(((value - minY) / height) * 100);
+  return {
+    '--zone-top': `${minY}%`,
+    '--zone-left': `${T.left}%`,
+    '--zone-width': `${width}%`,
+    '--zone-height': `${height}%`,
+    '--zone-shape': `polygon(${[
+      `${x(T.left)} ${y(floor.top)}`,
+      `${x(T.corner)} ${y(floor.top)}`,
+      `${x(T.right)} ${y(floor.top - floor.rise)}`,
+      `${x(T.right)} ${y(maxY - floor.bottomRise)}`,
+      `${x(T.corner)} ${y(maxY)}`,
+      `${x(T.left)} ${y(maxY)}`,
+    ].join(', ')})`,
+  } as CSSProperties;
+}
+
+/** The floating card sits beside the right end of the selected band, where the facade meets it. */
+function cardTop(floor: ExplorerFloor | undefined) {
+  if (!floor) return '30%';
+  return `${(floor.top - floor.rise + floor.top + T.floorHeight - floor.bottomRise) / 2}%`;
+}
+
+const CANVAS_STYLE = {
+  '--tower-ratio': T.aspectRatio,
+  '--tower-narrow-focus-x': T.narrowFocusX,
+  '--card-left': `${T.right + 2.2}%`,
 } as CSSProperties;
 
 export const BuildingStage = forwardRef<HTMLDivElement, BuildingStageProps>(function BuildingStage(
@@ -43,14 +62,14 @@ export const BuildingStage = forwardRef<HTMLDivElement, BuildingStageProps>(func
     <div className={`${styles.stage} ${styles.buildingStage}`} ref={ref} data-stage="building">
       {/* The image and floor bands share one box that is sized like `object-fit: cover`, so the bands stay on the tower at every viewport size. */}
       <div className={styles.towerFrame}>
-        <div className={styles.towerCanvas} style={TOWER_STYLE}>
+        <div className={styles.towerCanvas} style={CANVAS_STYLE}>
           <Image
             className={styles.buildingImage}
-            src="/assets/aureum/approved/renders/aureum-exterior-day-view.webp"
-            alt="Aureum Mall and Residences exterior with the residential tower above the mall"
+            src={T.image}
+            alt={T.imageAlt}
             fill
             priority
-            sizes="(max-width: 760px) 260vw, 100vw"
+            sizes="(max-width: 760px) 240vw, 100vw"
           />
           <div className={styles.floorZones} role="group" aria-label="Residential floors 6 to 12">
             {EXPLORER_FLOORS.map((floor) => (
@@ -60,7 +79,7 @@ export const BuildingStage = forwardRef<HTMLDivElement, BuildingStageProps>(func
                 data-selected={floor.number === selectedFloor || undefined}
                 key={floor.number}
                 type="button"
-                style={{ '--floor-top': `${floor.top}%` } as CSSProperties}
+                style={floorStyle(floor)}
                 aria-label={`Explore residential floor ${floor.number}`}
                 aria-pressed={floor.number === selectedFloor}
                 onMouseEnter={() => onFloorChange(floor.number)}
@@ -77,7 +96,7 @@ export const BuildingStage = forwardRef<HTMLDivElement, BuildingStageProps>(func
 
           <aside
             className={styles.floorCard}
-            style={{ '--card-top': `${(EXPLORER_FLOORS.find((floor) => floor.number === selectedFloor)?.top ?? 25) + EXPLORER_TOWER.floorHeight / 2}%` } as CSSProperties}
+            style={{ '--card-top': cardTop(EXPLORER_FLOORS.find((floor) => floor.number === selectedFloor)) } as CSSProperties}
             aria-live="polite"
           >
             <p className={styles.cardIndex}>Choose your floor</p>
