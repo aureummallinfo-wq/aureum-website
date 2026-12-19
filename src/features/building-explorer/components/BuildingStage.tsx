@@ -74,46 +74,34 @@ export const BuildingStage = forwardRef<HTMLDivElement, BuildingStageProps>(func
               </button>
             ))}
           </div>
+
+          <aside
+            className={styles.floorCard}
+            style={{ '--card-top': `${(EXPLORER_FLOORS.find((floor) => floor.number === selectedFloor)?.top ?? 25) + EXPLORER_TOWER.floorHeight / 2}%` } as CSSProperties}
+            aria-live="polite"
+          >
+            <p className={styles.cardIndex}>Choose your floor</p>
+            <div className={styles.floorCardTitle}>
+              <strong key={selectedFloor}>{selectedFloor}</strong>
+              <span>Residences &amp; offices</span>
+            </div>
+            <p className={styles.floorCardMeta}>Studio · 426 sq ft&ensp;·&ensp;2 Bed · 1,103 sq ft<br />Representative upper-level layout</p>
+            <button className={styles.floorCardAction} type="button" onClick={onFloorOpen}>
+              <i aria-hidden="true" />On request · Click to enter
+            </button>
+          </aside>
         </div>
         <div className={styles.buildingShade} aria-hidden="true" />
       </div>
 
-      <div className={styles.buildingIntro}>
-        <p className={styles.kicker}>Interactive residences</p>
-        <h2>Choose a level.<br />Step inside.</h2>
-        <p>Move across the residential tower, select a floor and explore representative Aureum homes room by room.</p>
-      </div>
+      <p className={styles.buildingHint} aria-hidden="true">Hover a floor · click to enter</p>
 
-      <aside className={styles.floorCard} aria-live="polite">
-        <div className={styles.floorCardHead}>
-          <p className={styles.cardIndex}>Residential level</p>
-          <div className={styles.floorNumber} key={selectedFloor} aria-label={`Floor ${selectedFloor}`}>{selectedFloor}</div>
-        </div>
-        <h2>Residences &amp; offices</h2>
-        <p>Studio, 1 Bed, 2 Bed and Signature Glass residences on the standard upper-level layout.</p>
-        <dl className={styles.floorFacts}>
-          <div><dt>Levels</dt><dd>6–12</dd></div>
-          <div><dt>Availability</dt><dd>Confirm</dd></div>
-        </dl>
-        <button className={styles.primaryAction} type="button" onClick={onFloorOpen}>Explore this level</button>
-      </aside>
-
-      <div className={styles.mobileFloorPicker}>
-        <p>Select a residential level</p>
+      <div className={styles.mobileFloorBar}>
         <div>
-          {EXPLORER_FLOORS.slice().reverse().map((floor) => (
-            <button
-              type="button"
-              key={floor.number}
-              data-selected={floor.number === selectedFloor || undefined}
-              aria-pressed={floor.number === selectedFloor}
-              onClick={() => onFloorChange(floor.number)}
-            >
-              {floor.number}
-            </button>
-          ))}
+          <small>Floor {selectedFloor}</small>
+          <strong>Residences &amp; offices</strong>
         </div>
-        <button className={styles.primaryAction} type="button" onClick={onFloorOpen}>Explore floor {selectedFloor}</button>
+        <button className={styles.enterPill} type="button" onClick={onFloorOpen}>Enter floor</button>
       </div>
 
       <p className={styles.artistNote}>Artist&apos;s impression. Floor selection is representative; availability is subject to confirmation.</p>

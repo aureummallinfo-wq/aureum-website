@@ -1,11 +1,13 @@
 'use client';
 
 import { gsap } from 'gsap';
+import Link from 'next/link';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { PRICED_UNITS } from '@/features/payment-plans/units';
 import { EXPLORER_RESIDENCES, type ExplorerResidence } from '../experience-data';
 import { ApartmentStage } from './ApartmentStage';
 import { BuildingStage } from './BuildingStage';
+import { FloorSelect } from './FloorSelect';
 import { RoomStage } from './RoomStage';
 import styles from './BuildingExplorer.module.css';
 
@@ -22,7 +24,7 @@ function floorOrigin(stage: HTMLElement, floor: number) {
   const zone = stage.querySelector<HTMLElement>(`[data-floor="${floor}"]`);
   const stageBox = stage.getBoundingClientRect();
   const zoneBox = zone?.getBoundingClientRect();
-  // The mobile picker hides the bands, so fall back to the tower's usual position.
+  // The bands are hidden on phones, so fall back to the tower's usual position.
   if (!zoneBox || zoneBox.width === 0 || stageBox.width === 0) return '31% 34%';
   const x = ((zoneBox.left + zoneBox.width / 2 - stageBox.left) / stageBox.width) * 100;
   // The band's level front face sits in the top half of its box; the sloped side face drops below it.
@@ -30,12 +32,13 @@ function floorOrigin(stage: HTMLElement, floor: number) {
   return `${x.toFixed(1)}% ${y.toFixed(1)}%`;
 }
 
-/** Custom three-stage Aureum explorer: elevation, residence cutaway and interior rooms. */
+/** Custom three-stage Aureum explorer: tower elevation, residence from above, and the room viewer. */
 export function BuildingExplorer() {
   const [view, setView] = useState<ExplorerView>('building');
   const [selectedFloor, setSelectedFloor] = useState(10);
   const [residenceId, setResidenceId] = useState<ExplorerResidence['id']>('studio');
   const [roomIndex, setRoomIndex] = useState(0);
+  const [timeOfDay, setTimeOfDay] = useState(0.35);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [transitioning, setTransitioning] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -49,6 +52,8 @@ export function BuildingExplorer() {
     [residence.priceUnitId],
   );
   const room = residence.rooms[roomIndex] ?? residence.rooms[0];
+  // The room viewer opens over the residence, so the stage underneath only changes between these two.
+  const stageView = view === 'room' ? 'layout' : view;
 
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -62,16 +67,15 @@ export function BuildingExplorer() {
     const stage = stageRef.current;
     if (!stage || reducedMotion) return;
 
-    const fromScale = view === 'room' ? 1.08 : view === 'layout' ? 0.9 : 1.025;
     const context = gsap.context(() => {
       gsap.fromTo(
         stage,
-        { autoAlpha: 0, scale: fromScale, y: view === 'layout' ? 26 : 0 },
+        { autoAlpha: 0, scale: stageView === 'layout' ? 0.94 : 1.03, y: stageView === 'layout' ? 24 : 0 },
         { autoAlpha: 1, scale: 1, y: 0, duration: 0.9, ease: 'power3.out', clearProps: 'transform' },
       );
     }, stage);
     return () => context.revert();
-  }, [reducedMotion, view]);
+  }, [reducedMotion, stageView]);
 
   const moveRoom = useCallback((direction: -1 | 1) => {
     setRoomIndex((current) => (current + direction + residence.rooms.length) % residence.rooms.length);
@@ -80,19 +84,20 @@ export function BuildingExplorer() {
   const transitionTo = useCallback((next: ExplorerView) => {
     if (next === view || transitioning) return;
     const stage = stageRef.current;
-    if (reducedMotion || !stage) {
+    const nextStage = next === 'room' ? 'layout' : next;
+    // Opening or closing the room viewer keeps the residence underneath; the viewer animates itself.
+    if (reducedMotion || !stage || nextStage === stageView) {
       setView(next);
       return;
     }
 
-    const movingForward = STEP_LABELS.findIndex((item) => item.id === next) > STEP_LABELS.findIndex((item) => item.id === view);
-    const scale = movingForward ? (view === 'building' ? 1.34 : 1.16) : 0.94;
-    const transformOrigin = view === 'building' ? floorOrigin(stage, selectedFloor) : '50% 55%';
+    const movingForward = next !== 'building';
+    const transformOrigin = stageView === 'building' ? floorOrigin(stage, selectedFloor) : '50% 50%';
 
     setTransitioning(true);
     gsap.to(stage, {
       autoAlpha: 0,
-      scale,
+      scale: movingForward ? 1.34 : 0.94,
       transformOrigin,
       duration: 0.68,
       ease: 'power3.inOut',
@@ -101,7 +106,7 @@ export function BuildingExplorer() {
         setTransitioning(false);
       },
     });
-  }, [reducedMotion, selectedFloor, transitioning, view]);
+  }, [reducedMotion, selectedFloor, stageView, transitioning, view]);
 
   const goBack = useCallback(() => {
     if (view === 'room') transitionTo('layout');
@@ -110,6 +115,8 @@ export function BuildingExplorer() {
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
+      // Open menus (the floor picker) handle Escape themselves and mark the event as used.
+      if (event.defaultPrevented) return;
       if (event.key === 'Escape' && view !== 'building') {
         event.preventDefault();
         goBack();
@@ -125,41 +132,65 @@ export function BuildingExplorer() {
 
   if (!pricedUnit || !room) return null;
 
+  const currentStep = STEP_LABELS.findIndex((item) => item.id === view);
+  const subtitle = view === 'building'
+    ? 'Ring Road Interchange · Floors 6–12'
+    : `Floor ${selectedFloor} · ${residence.title}`;
+
   return (
-    <section className={styles.explorer} aria-label="Interactive Aureum building and residence explorer">
+    <section
+      className={styles.explorer}
+      data-view={view}
+      aria-label="Interactive Aureum building and residence explorer"
+    >
       <header className={styles.explorerChrome}>
         <div className={styles.explorerBrand}>
-          <span aria-hidden="true">A</span>
-          <p><strong>Aureum</strong><small>Interactive explorer</small></p>
+          <strong>Aureum Residences</strong>
+          <small>{subtitle}</small>
         </div>
-        <ol className={styles.progress} aria-label="Explorer progress">
-          {STEP_LABELS.map((step, index) => {
-            const current = STEP_LABELS.findIndex((item) => item.id === view);
-            return (
-              <li key={step.id} data-current={step.id === view || undefined} data-complete={index < current || undefined}>
-                <span>{index + 1}</span>{step.label}
-              </li>
-            );
-          })}
-        </ol>
-        <p className={styles.desktopHint}>{view === 'building' ? 'Hover a floor, then select it' : view === 'layout' ? 'Select a room hotspot' : 'Use the room controls to continue'}</p>
+
+        <nav className={styles.stepPills} aria-label="Explorer steps">
+          {STEP_LABELS.map((step, index) => (
+            <button
+              key={step.id}
+              type="button"
+              aria-current={step.id === view ? 'step' : undefined}
+              data-current={step.id === view || undefined}
+              data-complete={index < currentStep || undefined}
+              onClick={() => transitionTo(step.id)}
+            >
+              <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              {step.label}
+            </button>
+          ))}
+        </nav>
+
+        <Link className={styles.bookPill} href="/book-site-visit">Book a site visit</Link>
       </header>
 
+      <div className={styles.floorSelectSlot}>
+        <FloorSelect
+          floor={selectedFloor}
+          onChange={setSelectedFloor}
+        />
+      </div>
+
       <div className={styles.stageViewport} aria-busy={transitioning}>
-        {view === 'building' ? (
+        {stageView === 'building' ? (
           <BuildingStage
             ref={stageRef}
             selectedFloor={selectedFloor}
             onFloorChange={setSelectedFloor}
             onFloorOpen={() => transitionTo('layout')}
           />
-        ) : null}
-        {view === 'layout' ? (
+        ) : (
           <ApartmentStage
             ref={stageRef}
-            floor={selectedFloor}
             residence={residence}
             pricedUnit={pricedUnit}
+            timeOfDay={timeOfDay}
+            onTimeOfDayChange={setTimeOfDay}
+            inert={view === 'room'}
             onResidenceChange={(id) => {
               setResidenceId(id);
               setRoomIndex(0);
@@ -168,23 +199,21 @@ export function BuildingExplorer() {
               setRoomIndex(index);
               transitionTo('room');
             }}
-            onBack={() => transitionTo('building')}
           />
-        ) : null}
-        {view === 'room' ? (
-          <RoomStage
-            ref={stageRef}
-            floor={selectedFloor}
-            residence={residence}
-            room={room}
-            roomIndex={roomIndex}
-            onMove={moveRoom}
-            onRoomSelect={setRoomIndex}
-            onBack={() => transitionTo('layout')}
-          />
-        ) : null}
+        )}
       </div>
+
+      {view === 'room' ? (
+        <RoomStage
+          floor={selectedFloor}
+          residence={residence}
+          room={room}
+          roomIndex={roomIndex}
+          reducedMotion={reducedMotion}
+          onMove={moveRoom}
+          onClose={() => transitionTo('layout')}
+        />
+      ) : null}
     </section>
   );
 }
-

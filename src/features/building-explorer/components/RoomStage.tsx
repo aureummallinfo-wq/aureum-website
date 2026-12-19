@@ -2,8 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { forwardRef } from 'react';
-import { calcHref } from '@/features/payment-plans/units';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import type { ExplorerResidence, ExplorerRoom } from '../experience-data';
 import styles from './BuildingExplorer.module.css';
 
@@ -12,63 +11,130 @@ type RoomStageProps = {
   residence: ExplorerResidence;
   room: ExplorerRoom;
   roomIndex: number;
+  reducedMotion: boolean;
   onMove: (direction: -1 | 1) => void;
-  onRoomSelect: (index: number) => void;
-  onBack: () => void;
+  onClose: () => void;
 };
 
-export const RoomStage = forwardRef<HTMLDivElement, RoomStageProps>(function RoomStage(
-  { floor, residence, room, roomIndex, onMove, onRoomSelect, onBack },
-  ref,
-) {
+/** Width of the visible arc in the viewer, shown on the compass as the view turns. */
+const VIEW_ARC = 120;
+const clamp = (value: number) => Math.min(1, Math.max(0, value));
+
+/** Room viewer: a rounded card over the residence, with a drag-to-look image and a compass. */
+export function RoomStage({ floor, residence, room, roomIndex, reducedMotion, onMove, onClose }: RoomStageProps) {
+  const [pan, setPan] = useState(reducedMotion ? 0.5 : 0.28);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const drag = useRef<{ x: number; pan: number; width: number } | null>(null);
+
+  useEffect(() => {
+    closeRef.current?.focus({ preventScroll: true });
+  }, []);
+
+  // Each room opens with a slow cinematic turn from the left of the view towards its centre.
+  useEffect(() => {
+    let frame = 0;
+    const start = performance.now();
+    const tick = (now: number) => {
+      if (reducedMotion) {
+        setPan(0.5);
+        return;
+      }
+      const progress = Math.min(1, (now - start) / 1800);
+      const eased = 1 - (1 - progress) ** 3;
+      setPan(0.28 + 0.22 * eased);
+      if (progress < 1 && !drag.current) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [reducedMotion, room.id]);
+
+  const heading = Math.round(60 + pan * VIEW_ARC);
+  const number = String(roomIndex + 1).padStart(2, '0');
+
   return (
-    <div className={`${styles.stage} ${styles.roomStage}`} ref={ref} data-stage="room">
-      <Image
-        key={room.id}
-        className={styles.roomImage}
-        src={room.image}
-        alt={room.imageAlt}
-        fill
-        priority
-        sizes="100vw"
-        style={{ objectPosition: room.imagePosition ?? 'center' }}
-      />
-      <div className={styles.roomShade} aria-hidden="true" />
-
-      <div className={styles.roomTopbar}>
-        <button className={styles.roomBack} type="button" onClick={onBack}>Back to layout</button>
-        <p>Floor {floor} · {residence.title}</p>
-      </div>
-
-      <div className={styles.roomCopy} aria-live="polite">
-        <p className={styles.kicker}>Inside Aureum</p>
-        <h2 className={styles.swapIn} key={`${room.id}-title`}>{room.label}</h2>
-        <p className={styles.swapIn} key={`${room.id}-copy`}>{room.description}</p>
-        <div className={styles.roomActions}>
-          <Link className={styles.lightAction} href={`/payment-plans/apartments${calcHref(residence.priceUnitId)}`}>Payment plan</Link>
-          <Link className={styles.lightAction} href="/book-site-visit">Book a site visit</Link>
-        </div>
-      </div>
-
-      <div className={styles.roomNavigation}>
-        <button type="button" onClick={() => onMove(-1)}>Previous room</button>
-        <div className={styles.roomDots} role="tablist" aria-label="Residence rooms">
-          {residence.rooms.map((item, index) => (
-            <button
-              key={item.id}
-              type="button"
-              role="tab"
-              aria-label={`Show ${item.label}`}
-              aria-selected={index === roomIndex}
-              data-selected={index === roomIndex || undefined}
-              onClick={() => onRoomSelect(index)}
+    <div className={styles.roomLayer}>
+      <button className={styles.roomScrim} type="button" tabIndex={-1} aria-label="Close room view" onClick={onClose} />
+      <div
+        className={styles.roomDialog}
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${room.label}, room ${number}`}
+      >
+        <div
+          className={styles.roomViewport}
+          role="slider"
+          tabIndex={0}
+          aria-label="Look around the room"
+          aria-valuemin={60}
+          aria-valuemax={60 + VIEW_ARC}
+          aria-valuenow={heading}
+          aria-valuetext={`${heading} degrees`}
+          style={{ '--pan': pan } as CSSProperties}
+          onKeyDown={(event) => {
+            if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+            // Arrow keys on the viewer turn the view; elsewhere they change room.
+            event.preventDefault();
+            setPan((value) => clamp(value + (event.key === 'ArrowLeft' ? -0.08 : 0.08)));
+          }}
+          onPointerDown={(event) => {
+            event.currentTarget.setPointerCapture(event.pointerId);
+            drag.current = { x: event.clientX, pan, width: event.currentTarget.clientWidth };
+          }}
+          onPointerMove={(event) => {
+            if (!drag.current) return;
+            const delta = (event.clientX - drag.current.x) / drag.current.width;
+            setPan(clamp(drag.current.pan - delta * 1.4));
+          }}
+          onPointerUp={() => { drag.current = null; }}
+          onPointerCancel={() => { drag.current = null; }}
+        >
+          <div className={styles.roomPan} key={room.id}>
+            <Image
+              className={styles.roomImage}
+              src={room.image}
+              alt={room.imageAlt}
+              fill
+              priority
+              sizes="(max-width: 760px) 140vw, 1300px"
+              draggable={false}
             />
-          ))}
-        </div>
-        <button type="button" onClick={() => onMove(1)}>Next room</button>
-      </div>
+          </div>
 
-      <p className={styles.artistNote}>Artist&apos;s impression. Interior concepts and finishes are illustrative.</p>
+          <div className={styles.compass} aria-hidden="true">
+            <span style={{ '--heading': `${heading}deg` } as CSSProperties} />
+            <strong>{heading}°</strong>
+          </div>
+
+          <button className={styles.roomClose} type="button" ref={closeRef} onClick={onClose} aria-label="Close room view">
+            <svg aria-hidden="true" viewBox="0 0 12 12" width="12" height="12"><path d="m2.5 2.5 7 7m0-7-7 7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
+          </button>
+          <p className={styles.dragHint} aria-hidden="true">Drag to look around</p>
+        </div>
+
+        <div className={styles.roomFooter}>
+          <div className={styles.roomCaption} aria-live="polite">
+            <small>Floor {floor} · {residence.title} · Room {number}</small>
+            <p className={styles.swapIn} key={room.id}>
+              <strong>{room.label}</strong>
+              <span>{room.description}</span>
+            </p>
+          </div>
+          <div className={styles.roomFooterActions}>
+            <div className={styles.roomStepper}>
+              <button type="button" onClick={() => onMove(-1)} aria-label="Previous room">
+                <svg aria-hidden="true" viewBox="0 0 12 12" width="12" height="12"><path d="M7.5 2.5 4 6l3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg>
+              </button>
+              <span>{roomIndex + 1} / {residence.rooms.length}</span>
+              <button type="button" onClick={() => onMove(1)} aria-label="Next room">
+                <svg aria-hidden="true" viewBox="0 0 12 12" width="12" height="12"><path d="M4.5 2.5 8 6 4.5 9.5" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg>
+              </button>
+            </div>
+            <Link className={styles.bookPill} href="/book-site-visit">Book a site visit</Link>
+          </div>
+        </div>
+      </div>
     </div>
   );
-});
+}
