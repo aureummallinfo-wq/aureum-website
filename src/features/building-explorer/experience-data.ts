@@ -254,8 +254,12 @@ export const EXPLORER_ZONES: readonly ExplorerZone[] = [
     title: 'Aureum Hotel',
     summary: 'A luxury hotel with its own entrance lobby, beside the residential tower.',
     outline: [[50.8, 24.5], [54.5, 22.3], [73.5, 29.5], [73.5, 51], [58, 47.5], [50.8, 50]],
-    levels: [],
-    gallery: [],
+    levels: [{ name: 'Entrance', detail: 'Its own lobby, separate from the mall and residences' }],
+    gallery: [
+      { id: 'hotel-evening', label: 'The hotel at dusk', description: 'The hotel block sits to the right of the residences, above the mall, with its own entrance lobby.', image: `${A}/renders/aureum-exterior-evening.jpg`, imageAlt: 'Aureum hotel block at dusk' },
+      { id: 'hotel-day', label: 'The hotel by day', description: 'The full front, with the hotel beside the residential tower.', image: `${A}/renders/aureum-exterior-day-wide.jpg`, imageAlt: 'Aureum front with the hotel block by day' },
+    ],
+    link: { label: 'Ask about the hotel', href: '/contact' },
     note: 'The hotel is planned and subject to developer confirmation.',
   },
 ];
