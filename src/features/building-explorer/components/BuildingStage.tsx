@@ -16,12 +16,16 @@ import styles from './BuildingExplorer.module.css';
 type BuildingStageProps = {
   category: ExplorerCategory;
   onCategoryChange: (category: ExplorerCategory) => void;
+  /** Open the scene viewer on a picture from the selected part of the building. */
+  onSceneOpen: (index: number) => void;
   selectedFloor: number;
   /** 0 is golden hour, 1 is night. */
   timeOfDay: number;
   onTimeOfDayChange: (value: number) => void;
   onFloorChange: (floor: number) => void;
   onFloorOpen: () => void;
+  /** True while the picture viewer is open on top. */
+  inert?: boolean;
 };
 
 const pct = (value: number) => `${Math.round(value * 100) / 100}%`;
@@ -76,7 +80,7 @@ const outlineShape = (outline: readonly (readonly [number, number])[]) =>
   `polygon(${outline.map(([x, y]) => `${x}% ${y}%`).join(', ')})`;
 
 export const BuildingStage = forwardRef<HTMLDivElement, BuildingStageProps>(function BuildingStage(
-  { category, onCategoryChange, selectedFloor, timeOfDay, onTimeOfDayChange, onFloorChange, onFloorOpen },
+  { category, onCategoryChange, onSceneOpen, inert, selectedFloor, timeOfDay, onTimeOfDayChange, onFloorChange, onFloorOpen },
   ref,
 ) {
   const zone = EXPLORER_ZONES.find((item) => item.id === category);
@@ -87,6 +91,7 @@ export const BuildingStage = forwardRef<HTMLDivElement, BuildingStageProps>(func
       ref={ref}
       data-stage="building"
       data-category={category}
+      inert={inert}
       style={{ '--night': timeOfDay } as CSSProperties}
     >
       {/* The image and floor bands share one box that is sized like `object-fit: cover`, so the bands stay on the tower at every viewport size. */}
@@ -175,6 +180,16 @@ export const BuildingStage = forwardRef<HTMLDivElement, BuildingStageProps>(func
           <p className={styles.cardIndex}>{zone.label}</p>
           <h3>{zone.title}</h3>
           <p className={styles.floorCardMeta}>{zone.summary}</p>
+          {zone.gallery.length ? (
+            <div className={styles.zoneGallery} aria-label={`${zone.title} pictures`} role="group">
+              {zone.gallery.slice(0, 4).map((scene, index) => (
+                <button key={scene.id} type="button" onClick={() => onSceneOpen(index)} aria-label={`View ${scene.label}`}>
+                  <Image src={scene.image} alt="" fill sizes="80px" />
+                  {index === 3 && zone.gallery.length > 4 ? <span>+{zone.gallery.length - 3}</span> : null}
+                </button>
+              ))}
+            </div>
+          ) : null}
           {zone.levels.length ? (
             <ul className={styles.zoneLevels}>
               {zone.levels.map((level) => (
@@ -189,9 +204,12 @@ export const BuildingStage = forwardRef<HTMLDivElement, BuildingStageProps>(func
             </ul>
           ) : null}
           {zone.note ? <p className={styles.zoneNote}>{zone.note}</p> : null}
-          <button className={styles.floorCardAction} type="button" onClick={() => onCategoryChange('residences')}>
-            <i aria-hidden="true" />Back to the residences
-          </button>
+          <div className={styles.zoneActions}>
+            {zone.gallery.length ? (
+              <button className={styles.enterPill} type="button" onClick={() => onSceneOpen(0)}>View {zone.gallery.length} pictures</button>
+            ) : null}
+            {zone.link ? <Link className={styles.ghostPill} href={zone.link.href}>{zone.link.label}</Link> : null}
+          </div>
         </aside>
       ) : null}
 

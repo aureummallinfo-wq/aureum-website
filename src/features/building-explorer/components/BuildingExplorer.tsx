@@ -4,7 +4,7 @@ import { gsap } from 'gsap';
 import Link from 'next/link';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { PRICED_UNITS } from '@/features/payment-plans/units';
-import { EXPLORER_RESIDENCES, type ExplorerCategory, type ExplorerResidence } from '../experience-data';
+import { EXPLORER_RESIDENCES, EXPLORER_ZONES, type ExplorerCategory, type ExplorerResidence } from '../experience-data';
 import { ApartmentStage } from './ApartmentStage';
 import { BuildingStage } from './BuildingStage';
 import { FloorSelect } from './FloorSelect';
@@ -39,6 +39,9 @@ export function BuildingExplorer() {
   const [roomIndex, setRoomIndex] = useState(0);
   const [timeOfDay, setTimeOfDay] = useState(0.35);
   const [category, setCategory] = useState<ExplorerCategory>('residences');
+  // Index of the open picture in the selected building part's gallery, or null when the viewer is closed.
+  const [sceneIndex, setSceneIndex] = useState<number | null>(null);
+  const zone = EXPLORER_ZONES.find((item) => item.id === category);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [transitioning, setTransitioning] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -84,6 +87,7 @@ export function BuildingExplorer() {
   const transitionTo = useCallback((next: ExplorerView) => {
     if (next === view || transitioning) return;
     if (next !== 'building') setCategory('residences');
+    setSceneIndex(null);
     const stage = stageRef.current;
     const nextStage = next === 'room' ? 'layout' : next;
     // Opening or closing the room viewer keeps the residence underneath; the viewer animates itself.
@@ -118,6 +122,18 @@ export function BuildingExplorer() {
     function onKeyDown(event: KeyboardEvent) {
       // Open menus (the floor picker) handle Escape themselves and mark the event as used.
       if (event.defaultPrevented) return;
+      if (sceneIndex !== null && zone) {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          setSceneIndex(null);
+        }
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          const step = event.key === 'ArrowLeft' ? -1 : 1;
+          setSceneIndex((current) => ((current ?? 0) + step + zone.gallery.length) % zone.gallery.length);
+        }
+        return;
+      }
       if (event.key === 'Escape' && view !== 'building') {
         event.preventDefault();
         goBack();
@@ -129,7 +145,7 @@ export function BuildingExplorer() {
     }
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [goBack, moveRoom, view]);
+  }, [goBack, moveRoom, sceneIndex, view, zone]);
 
   if (!pricedUnit || !room) return null;
 
@@ -182,7 +198,12 @@ export function BuildingExplorer() {
           <BuildingStage
             ref={stageRef}
             category={category}
-            onCategoryChange={setCategory}
+            onCategoryChange={(next) => {
+              setCategory(next);
+              setSceneIndex(null);
+            }}
+            onSceneOpen={setSceneIndex}
+            inert={sceneIndex !== null}
             selectedFloor={selectedFloor}
             timeOfDay={timeOfDay}
             onTimeOfDayChange={setTimeOfDay}
@@ -209,12 +230,22 @@ export function BuildingExplorer() {
         )}
       </div>
 
+      {view === 'building' && zone && sceneIndex !== null ? (
+        <RoomStage
+          kicker={zone.title}
+          scenes={zone.gallery}
+          index={sceneIndex}
+          reducedMotion={reducedMotion}
+          onMove={(direction) => setSceneIndex((current) => ((current ?? 0) + direction + zone.gallery.length) % zone.gallery.length)}
+          onClose={() => setSceneIndex(null)}
+        />
+      ) : null}
+
       {view === 'room' ? (
         <RoomStage
-          floor={selectedFloor}
-          residence={residence}
-          room={room}
-          roomIndex={roomIndex}
+          kicker={`Floor ${selectedFloor} · ${residence.title} · Room`}
+          scenes={residence.rooms}
+          index={roomIndex}
           reducedMotion={reducedMotion}
           onMove={moveRoom}
           onClose={() => transitionTo('layout')}

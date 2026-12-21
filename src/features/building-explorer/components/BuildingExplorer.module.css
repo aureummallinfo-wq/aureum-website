@@ -672,8 +672,16 @@
   background: var(--glass-strong);
   box-shadow: 0 24px 60px rgb(0 0 0 / 32%);
   backdrop-filter: blur(18px) saturate(140%);
+  max-height: calc(100% - 220px);
+  overflow-y: auto;
+  scrollbar-width: thin;
   transform: translateY(-50%);
-  animation: swapIn 520ms var(--ease-out) both;
+  animation: zoneCardIn 520ms var(--ease-out) both;
+}
+
+@keyframes zoneCardIn {
+  from { opacity: 0; transform: translateY(calc(-50% + 12px)); }
+  to { opacity: 1; transform: translateY(-50%); }
 }
 
 .zoneCard h3 {
@@ -717,6 +725,55 @@
 .zoneLevels a:hover strong,
 .zoneLevels a:focus-visible strong {
   color: var(--bronze);
+}
+
+.zoneGallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 0 0 12px;
+}
+
+.zoneGallery button {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 10px;
+  background: #1a1612;
+  cursor: zoom-in;
+}
+
+.zoneGallery img {
+  object-fit: cover;
+  transition: transform 360ms var(--ease-out);
+}
+
+.zoneGallery button:hover img,
+.zoneGallery button:focus-visible img {
+  transform: scale(1.08);
+}
+
+.zoneGallery span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--cream);
+  background: rgb(12 11 10 / 60%);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.zoneActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.zoneActions .enterPill {
+  justify-self: start;
 }
 
 .zoneNote {
@@ -1424,7 +1481,9 @@
     bottom: 16px;
     left: 14px;
     width: auto;
+    max-height: calc(100% - 170px);
     transform: none;
+    animation-name: swapIn;
   }
 
   .buildingStage .categoryTabs {
