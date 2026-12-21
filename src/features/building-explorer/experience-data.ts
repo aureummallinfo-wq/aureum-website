@@ -27,6 +27,8 @@ export type ExplorerResidence = {
   priceUnitId: string;
   cutaway: string;
   cutawayAlt: string;
+  /** Intrinsic width / height of the cutaway, so hotspots (in % of the image) stay on their rooms. */
+  cutawayRatio: number;
   rooms: readonly ExplorerRoom[];
 };
 
@@ -75,6 +77,7 @@ export const EXPLORER_RESIDENCES: readonly ExplorerResidence[] = [
     priceUnitId: 'apartments-0',
     cutaway: '/assets/aureum/approved/residences/aureum-studio-cutaway.webp',
     cutawayAlt: 'Representative isometric cutaway of an Aureum studio apartment',
+    cutawayRatio: 1800 / 1815,
     rooms: [
       {
         id: 'living-kitchen',
@@ -83,7 +86,7 @@ export const EXPLORER_RESIDENCES: readonly ExplorerResidence[] = [
         image: '/assets/aureum/approved/residences/aureum-lounge-1.webp',
         imageAlt: 'Aureum apartment lounge with open kitchen',
         imagePosition: 'center',
-        hotspot: { x: 31, y: 66 },
+        hotspot: { x: 29, y: 45 },
       },
       {
         id: 'sleeping-zone',
@@ -92,7 +95,7 @@ export const EXPLORER_RESIDENCES: readonly ExplorerResidence[] = [
         image: '/assets/aureum/approved/residences/aureum-bedroom-1.webp',
         imageAlt: 'Aureum apartment bedroom with built-in wardrobes',
         imagePosition: 'center',
-        hotspot: { x: 53, y: 45 },
+        hotspot: { x: 50, y: 39 },
       },
       {
         id: 'arrival',
@@ -101,7 +104,7 @@ export const EXPLORER_RESIDENCES: readonly ExplorerResidence[] = [
         image: '/assets/aureum/approved/residences/aureum-corridor-1.webp',
         imageAlt: 'Hotel-style residential corridor at Aureum',
         imagePosition: 'center',
-        hotspot: { x: 77, y: 68 },
+        hotspot: { x: 69, y: 71 },
       },
     ],
   },
@@ -114,6 +117,7 @@ export const EXPLORER_RESIDENCES: readonly ExplorerResidence[] = [
     priceUnitId: 'apartments-5',
     cutaway: '/assets/aureum/approved/residences/aureum-two-bed-cutaway.webp',
     cutawayAlt: 'Representative isometric cutaway of an Aureum two-bedroom apartment',
+    cutawayRatio: 1800 / 1647,
     rooms: [
       {
         id: 'living-dining',
@@ -122,7 +126,7 @@ export const EXPLORER_RESIDENCES: readonly ExplorerResidence[] = [
         image: '/assets/aureum/approved/residences/aureum-lounge-2.webp',
         imageAlt: 'Aureum two-bedroom apartment living area',
         imagePosition: 'center',
-        hotspot: { x: 62, y: 72 },
+        hotspot: { x: 52, y: 72 },
       },
       {
         id: 'primary-bedroom',
@@ -131,7 +135,7 @@ export const EXPLORER_RESIDENCES: readonly ExplorerResidence[] = [
         image: '/assets/aureum/approved/residences/aureum-bedroom-2.webp',
         imageAlt: 'Aureum apartment primary bedroom with media wall',
         imagePosition: 'center',
-        hotspot: { x: 59, y: 45 },
+        hotspot: { x: 62, y: 43 },
       },
       {
         id: 'arrival',
@@ -140,8 +144,54 @@ export const EXPLORER_RESIDENCES: readonly ExplorerResidence[] = [
         image: '/assets/aureum/approved/residences/aureum-corridor-2.webp',
         imageAlt: 'Aureum residential corridor with numbered apartment entrances',
         imagePosition: 'center',
-        hotspot: { x: 31, y: 79 },
+        hotspot: { x: 27, y: 63 },
       },
     ],
   },
 ];
+
+export type ExplorerArrivalSpot = ExplorerRoom & {
+  /** Short line under the label on the card strip. */
+  tagline: string;
+};
+
+/**
+ * Ground-level arrival: the same dusk render as the tower, framed on the mall podium, with numbered
+ * points that open the mall interiors in the room viewer. Hotspots are % of the render itself.
+ */
+const ARRIVAL_SPOTS: readonly ExplorerArrivalSpot[] = [
+  {
+    id: 'atrium-entrance',
+    label: 'Glass atrium',
+    tagline: 'Main mall entrance',
+    description: 'The faceted glass atrium is the front door to Aureum Mall, opening into the shopping levels.',
+    image: '/assets/aureum/approved/mall/aureum-mall-atrium.webp',
+    imageAlt: 'Aureum Mall atrium interior',
+    hotspot: { x: 51, y: 79 },
+  },
+  {
+    id: 'shopfronts',
+    label: 'Retail frontage',
+    tagline: 'Brands on the boulevard',
+    description: 'Shopfronts line the mall podium, facing the Ring Road interchange.',
+    image: '/assets/aureum/approved/mall/aureum-mall-shopfronts.webp',
+    imageAlt: 'Aureum Mall shopfronts',
+    hotspot: { x: 28, y: 79 },
+  },
+  {
+    id: 'escalators',
+    label: 'Upper levels',
+    tagline: 'Escalators through the atrium',
+    description: 'Escalators rise through the atrium, linking the shopping floors above the entrance.',
+    image: '/assets/aureum/approved/mall/aureum-mall-escalators.webp',
+    imageAlt: 'Escalators inside Aureum Mall',
+    hotspot: { x: 51, y: 60 },
+  },
+];
+
+export const EXPLORER_ARRIVAL = {
+  image: EXPLORER_TOWER.image,
+  imageAlt: 'Aureum Mall podium at dusk, with the glass atrium entrance at the centre',
+  aspectRatio: EXPLORER_TOWER.aspectRatio,
+  spots: ARRIVAL_SPOTS,
+} as const;

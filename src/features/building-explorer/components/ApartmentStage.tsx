@@ -45,6 +45,8 @@ export const ApartmentStage = forwardRef<HTMLDivElement, ApartmentStageProps>(fu
       style={{ '--night': timeOfDay } as CSSProperties}
     >
       <div className={styles.apartmentBackdrop} aria-hidden="true" />
+      {/* Warm room light spilling from the plan, so the residence sits in its own glow. */}
+      <div className={styles.apartmentAmbient} aria-hidden="true" />
 
       <div className={styles.unitTabs} role="tablist" aria-label="Choose a residence layout">
         {EXPLORER_RESIDENCES.map((unit) => (
@@ -65,7 +67,11 @@ export const ApartmentStage = forwardRef<HTMLDivElement, ApartmentStageProps>(fu
       <div className={styles.planArea}>
         {/* The roof panel lifts away as the floor opens, revealing the residence from above. */}
         <div className={styles.roofLift} aria-hidden="true" key={`roof-${residence.id}`} />
-        <div className={styles.cutawayImage} key={residence.id}>
+        <div
+          className={styles.cutawayImage}
+          key={residence.id}
+          style={{ '--cutaway-ratio': residence.cutawayRatio } as CSSProperties}
+        >
           <Image
             src={residence.cutaway}
             alt={residence.cutawayAlt}
@@ -91,9 +97,12 @@ export const ApartmentStage = forwardRef<HTMLDivElement, ApartmentStageProps>(fu
               >
                 {number}
                 <span className={styles.markerTip} aria-hidden="true">
-                  <strong>{room.label}</strong>
+                  <span className={styles.markerThumb}>
+                    <Image src={room.image} alt="" fill sizes="240px" />
+                  </span>
+                  <strong>{number} · {room.label}</strong>
                   <span>{room.description}</span>
-                  <em>Click to open · Look around</em>
+                  <em>Click to open · 180° view</em>
                 </span>
               </button>
             );

@@ -42,16 +42,29 @@ function floorStyle(floor: ExplorerFloor) {
   } as CSSProperties;
 }
 
-/** The floating card sits beside the right end of the selected band, where the facade meets it. */
+/** The same outline in the canvas' own 0–100 coordinates, drawn as the visible glow on the facade. */
+function floorPoints(floor: ExplorerFloor) {
+  const bottom = floor.top + T.floorHeight;
+  return [
+    [T.left, floor.top],
+    [T.corner, floor.top],
+    [T.right, floor.top - floor.rise],
+    [T.right, bottom - floor.bottomRise],
+    [T.corner, bottom],
+    [T.left, bottom],
+  ].map(([x, y]) => `${x},${y}`).join(' ');
+}
+
+/** The floating card sits in the sky to the left of the tower, level with the selected floor. */
 function cardTop(floor: ExplorerFloor | undefined) {
   if (!floor) return '30%';
-  return `${(floor.top - floor.rise + floor.top + T.floorHeight - floor.bottomRise) / 2}%`;
+  return `${floor.top + T.floorHeight / 2}%`;
 }
 
 const CANVAS_STYLE = {
   '--tower-ratio': T.aspectRatio,
   '--tower-narrow-focus-x': T.narrowFocusX,
-  '--card-left': `${T.right + 2.2}%`,
+  '--card-right': `${100 - T.left + 1.6}%`,
 } as CSSProperties;
 
 export const BuildingStage = forwardRef<HTMLDivElement, BuildingStageProps>(function BuildingStage(
@@ -71,6 +84,22 @@ export const BuildingStage = forwardRef<HTMLDivElement, BuildingStageProps>(func
             priority
             sizes="(max-width: 760px) 240vw, 100vw"
           />
+          <svg className={styles.floorGlow} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="aureum-floor-glow" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0" stopColor="rgb(255 226 170)" stopOpacity="0.62" />
+                <stop offset="0.35" stopColor="rgb(255 214 150)" stopOpacity="0.44" />
+                <stop offset="1" stopColor="rgb(255 214 150)" stopOpacity="0.3" />
+              </linearGradient>
+            </defs>
+            {EXPLORER_FLOORS.map((floor) => (
+              <polygon
+                key={floor.number}
+                points={floorPoints(floor)}
+                data-active={floor.number === selectedFloor || undefined}
+              />
+            ))}
+          </svg>
           <div className={styles.floorZones} role="group" aria-label="Residential floors 6 to 12">
             {EXPLORER_FLOORS.map((floor) => (
               <button
@@ -102,9 +131,12 @@ export const BuildingStage = forwardRef<HTMLDivElement, BuildingStageProps>(func
             <p className={styles.cardIndex}>Choose your floor</p>
             <div className={styles.floorCardTitle}>
               <strong key={selectedFloor}>{selectedFloor}</strong>
-              <span>Residences &amp; offices</span>
+              <span>Residences</span>
             </div>
-            <p className={styles.floorCardMeta}>Studio · 426 sq ft&ensp;·&ensp;2 Bed · 1,103 sq ft<br />Representative upper-level layout</p>
+            <p className={styles.floorCardMeta}>
+              Floor {selectedFloor} of 12 · Apartments &amp; offices<br />
+              Studio 426 sq ft&ensp;·&ensp;2 Bed 1,103 sq ft
+            </p>
             <button className={styles.floorCardAction} type="button" onClick={onFloorOpen}>
               <i aria-hidden="true" />On request · Click to enter
             </button>
@@ -118,7 +150,7 @@ export const BuildingStage = forwardRef<HTMLDivElement, BuildingStageProps>(func
       <div className={styles.mobileFloorBar}>
         <div>
           <small>Floor {selectedFloor}</small>
-          <strong>Residences &amp; offices</strong>
+          <strong>Residences</strong>
         </div>
         <button className={styles.enterPill} type="button" onClick={onFloorOpen}>Enter floor</button>
       </div>

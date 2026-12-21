@@ -4,14 +4,15 @@ import { gsap } from 'gsap';
 import Link from 'next/link';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { PRICED_UNITS } from '@/features/payment-plans/units';
-import { EXPLORER_RESIDENCES, type ExplorerResidence } from '../experience-data';
+import { EXPLORER_ARRIVAL, EXPLORER_RESIDENCES, type ExplorerResidence } from '../experience-data';
+import { ArrivalStage } from './ArrivalStage';
 import { ApartmentStage } from './ApartmentStage';
 import { BuildingStage } from './BuildingStage';
 import { FloorSelect } from './FloorSelect';
 import { RoomStage } from './RoomStage';
 import styles from './BuildingExplorer.module.css';
 
-type ExplorerView = 'building' | 'layout' | 'room';
+type ExplorerView = 'building' | 'layout' | 'room' | 'arrival';
 
 const STEP_LABELS: readonly { id: ExplorerView; label: string }[] = [
   { id: 'building', label: 'Building' },
@@ -40,6 +41,8 @@ export function BuildingExplorer() {
   const [timeOfDay, setTimeOfDay] = useState(0.35);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [transitioning, setTransitioning] = useState(false);
+  /** The arrival point open in the viewer, if any; the arrival stage stays underneath. */
+  const [arrivalSpot, setArrivalSpot] = useState<number | null>(null);
   const stageRef = useRef<HTMLDivElement>(null);
 
   const residence = useMemo(
@@ -80,8 +83,14 @@ export function BuildingExplorer() {
     setRoomIndex((current) => (current + direction + residence.rooms.length) % residence.rooms.length);
   }, [residence.rooms.length]);
 
+  const moveArrival = useCallback((direction: -1 | 1) => {
+    const count = EXPLORER_ARRIVAL.spots.length;
+    setArrivalSpot((current) => ((current ?? 0) + direction + count) % count);
+  }, []);
+
   const transitionTo = useCallback((next: ExplorerView) => {
     if (next === view || transitioning) return;
+    setArrivalSpot(null);
     const stage = stageRef.current;
     const nextStage = next === 'room' ? 'layout' : next;
     // Opening or closing the room viewer keeps the residence underneath; the viewer animates itself.
@@ -91,15 +100,19 @@ export function BuildingExplorer() {
     }
 
     const movingForward = next !== 'building';
-    const transformOrigin = stageView === 'building' ? floorOrigin(stage, selectedFloor) : '50% 50%';
+    const diving = stageView === 'building' && next !== 'arrival';
+    const transformOrigin = diving ? floorOrigin(stage, selectedFloor) : stageView === 'building' ? '50% 92%' : '50% 50%';
 
     setTransitioning(true);
+    // From the tower the camera flies into the chosen floor (or down to the podium for arrival).
     gsap.to(stage, {
       autoAlpha: 0,
-      scale: movingForward ? 1.34 : 0.94,
+      scale: diving ? 2.4 : movingForward ? 1.34 : 0.94,
+      filter: diving ? 'blur(6px) brightness(1.25)' : 'none',
       transformOrigin,
-      duration: 0.68,
+      duration: diving ? 0.85 : 0.68,
       ease: 'power3.inOut',
+      clearProps: 'filter',
       onComplete: () => {
         setView(next);
         setTransitioning(false);
@@ -108,9 +121,11 @@ export function BuildingExplorer() {
   }, [reducedMotion, selectedFloor, stageView, transitioning, view]);
 
   const goBack = useCallback(() => {
-    if (view === 'room') transitionTo('layout');
+    if (arrivalSpot !== null) setArrivalSpot(null);
+    else if (view === 'arrival') transitionTo('building');
+    else if (view === 'room') transitionTo('layout');
     else if (view === 'layout') transitionTo('building');
-  }, [transitionTo, view]);
+  }, [arrivalSpot, transitionTo, view]);
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -124,17 +139,24 @@ export function BuildingExplorer() {
         event.preventDefault();
         moveRoom(event.key === 'ArrowLeft' ? -1 : 1);
       }
+      if (arrivalSpot !== null && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
+        event.preventDefault();
+        moveArrival(event.key === 'ArrowLeft' ? -1 : 1);
+      }
     }
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [goBack, moveRoom, view]);
+  }, [arrivalSpot, goBack, moveArrival, moveRoom, view]);
 
   if (!pricedUnit || !room) return null;
 
   const currentStep = STEP_LABELS.findIndex((item) => item.id === view);
   const subtitle = view === 'building'
     ? 'Ring Road Interchange · Floors 6–12'
-    : `Floor ${selectedFloor} · ${residence.title}`;
+    : view === 'arrival'
+      ? 'Arrival · Ground level'
+      : `Floor ${selectedFloor} · ${residence.title}`;
+  const openArrival = arrivalSpot === null ? undefined : EXPLORER_ARRIVAL.spots[arrivalSpot];
 
   return (
     <section
@@ -162,6 +184,15 @@ export function BuildingExplorer() {
               {step.label}
             </button>
           ))}
+          <i className={styles.stepDivider} aria-hidden="true" />
+          <button
+            type="button"
+            aria-current={view === 'arrival' ? 'page' : undefined}
+            data-current={view === 'arrival' || undefined}
+            onClick={() => transitionTo('arrival')}
+          >
+            Arrival
+          </button>
         </nav>
 
         <Link className={styles.bookPill} href="/book-site-visit">Book a site visit</Link>
@@ -170,12 +201,19 @@ export function BuildingExplorer() {
       <div className={styles.floorSelectSlot}>
         <FloorSelect
           floor={selectedFloor}
-          onChange={setSelectedFloor}
+          arrival={view === 'arrival'}
+          onChange={(floor) => {
+            setSelectedFloor(floor);
+            if (view === 'arrival') transitionTo('building');
+          }}
+          onArrival={() => transitionTo('arrival')}
         />
       </div>
 
       <div className={styles.stageViewport} aria-busy={transitioning}>
-        {stageView === 'building' ? (
+        {stageView === 'arrival' ? (
+          <ArrivalStage ref={stageRef} inert={openArrival !== undefined} onSpotOpen={setArrivalSpot} />
+        ) : stageView === 'building' ? (
           <BuildingStage
             ref={stageRef}
             selectedFloor={selectedFloor}
@@ -202,12 +240,24 @@ export function BuildingExplorer() {
         )}
       </div>
 
+      {openArrival && arrivalSpot !== null ? (
+        <RoomStage
+          context="Arrival · Aureum Mall · "
+          room={openArrival}
+          roomIndex={arrivalSpot}
+          roomCount={EXPLORER_ARRIVAL.spots.length}
+          reducedMotion={reducedMotion}
+          onMove={moveArrival}
+          onClose={() => setArrivalSpot(null)}
+        />
+      ) : null}
+
       {view === 'room' ? (
         <RoomStage
-          floor={selectedFloor}
-          residence={residence}
+          context={`Floor ${selectedFloor} · ${residence.title} · Room `}
           room={room}
           roomIndex={roomIndex}
+          roomCount={residence.rooms.length}
           reducedMotion={reducedMotion}
           onMove={moveRoom}
           onClose={() => transitionTo('layout')}

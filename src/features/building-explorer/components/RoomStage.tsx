@@ -3,14 +3,15 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import type { ExplorerResidence, ExplorerRoom } from '../experience-data';
+import type { ExplorerRoom } from '../experience-data';
 import styles from './BuildingExplorer.module.css';
 
 type RoomStageProps = {
-  floor: number;
-  residence: ExplorerResidence;
+  /** Where the room is, e.g. "Floor 8 · Studio Apartment · Room "; the room number follows it directly. */
+  context: string;
   room: ExplorerRoom;
   roomIndex: number;
+  roomCount: number;
   reducedMotion: boolean;
   onMove: (direction: -1 | 1) => void;
   onClose: () => void;
@@ -21,7 +22,7 @@ const VIEW_ARC = 120;
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 
 /** Room viewer: a rounded card over the residence, with a drag-to-look image and a compass. */
-export function RoomStage({ floor, residence, room, roomIndex, reducedMotion, onMove, onClose }: RoomStageProps) {
+export function RoomStage({ context, room, roomIndex, roomCount, reducedMotion, onMove, onClose }: RoomStageProps) {
   const [pan, setPan] = useState(reducedMotion ? 0.5 : 0.28);
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -104,7 +105,7 @@ export function RoomStage({ floor, residence, room, roomIndex, reducedMotion, on
 
           <div className={styles.compass} aria-hidden="true">
             <span style={{ '--heading': `${heading}deg` } as CSSProperties} />
-            <strong>{heading}°</strong>
+            <strong>{heading}°<small>of 180° · live view</small></strong>
           </div>
 
           <button className={styles.roomClose} type="button" ref={closeRef} onClick={onClose} aria-label="Close room view">
@@ -115,7 +116,7 @@ export function RoomStage({ floor, residence, room, roomIndex, reducedMotion, on
 
         <div className={styles.roomFooter}>
           <div className={styles.roomCaption} aria-live="polite">
-            <small>Floor {floor} · {residence.title} · Room {number}</small>
+            <small>{context}{number}</small>
             <p className={styles.swapIn} key={room.id}>
               <strong>{room.label}</strong>
               <span>{room.description}</span>
@@ -126,7 +127,7 @@ export function RoomStage({ floor, residence, room, roomIndex, reducedMotion, on
               <button type="button" onClick={() => onMove(-1)} aria-label="Previous room">
                 <svg aria-hidden="true" viewBox="0 0 12 12" width="12" height="12"><path d="M7.5 2.5 4 6l3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg>
               </button>
-              <span>{roomIndex + 1} / {residence.rooms.length}</span>
+              <span>{roomIndex + 1} / {roomCount}</span>
               <button type="button" onClick={() => onMove(1)} aria-label="Next room">
                 <svg aria-hidden="true" viewBox="0 0 12 12" width="12" height="12"><path d="M4.5 2.5 8 6 4.5 9.5" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg>
               </button>
