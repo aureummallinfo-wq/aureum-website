@@ -118,7 +118,7 @@ export function RoomStage({ context, room, roomIndex, roomCount, reducedMotion, 
           <div className={styles.roomCaption} aria-live="polite">
             <small>{context}{number}</small>
             <p className={styles.swapIn} key={room.id}>
-              <strong>{room.label}</strong>
+              <strong>{room.label}{room.size ? <em>{room.size}</em> : null}</strong>
               <span>{room.description}</span>
             </p>
           </div>

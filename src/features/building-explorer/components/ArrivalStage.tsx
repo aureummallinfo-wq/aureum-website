@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { forwardRef, useState, type CSSProperties } from 'react';
+import { ACCESS } from '@/lib/project-facts';
 import { EXPLORER_ARRIVAL } from '../experience-data';
 import styles from './BuildingExplorer.module.css';
 
@@ -61,6 +62,11 @@ export const ArrivalStage = forwardRef<HTMLDivElement, ArrivalStageProps>(functi
         <div className={styles.arrivalTitle}>
           <p className={styles.cardIndex}>Arrival</p>
           <h2>Ground <span>· Aureum Mall</span></h2>
+          <ul className={styles.accessList} aria-label="Separate entrances">
+            {ACCESS.map((item) => (
+              <li key={item.title}><strong>{item.title}</strong> {item.detail}</li>
+            ))}
+          </ul>
         </div>
         <ul className={styles.arrivalCards}>
           {A.spots.map((spot, index) => (

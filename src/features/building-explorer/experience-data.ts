@@ -15,20 +15,26 @@ export type ExplorerRoom = {
   image: string;
   imageAlt: string;
   imagePosition?: string;
+  /** Room size as printed on the approved floor plan, where the plan gives one. */
+  size?: string;
   hotspot: { x: number; y: number };
 };
 
 export type ExplorerResidence = {
-  id: 'studio' | 'two-bedroom';
+  id: 'studio' | 'one-bedroom' | 'two-bedroom' | 'two-bedroom-inner';
+  /** The matching entry in APARTMENT_TYPES (project facts), for its "ideal for" line. */
+  typeId: 'studio' | 'one-bedroom' | 'two-bedroom';
   label: string;
   title: string;
   detail: string;
   sizeSqFt: number;
   priceUnitId: string;
+  /** The 3D cutaway where one exists, otherwise the approved 2D floor plan with room sizes. */
   cutaway: string;
   cutawayAlt: string;
   /** Intrinsic width / height of the cutaway, so hotspots (in % of the image) stay on their rooms. */
   cutawayRatio: number;
+  visual: '3d' | 'plan';
   rooms: readonly ExplorerRoom[];
 };
 
@@ -70,6 +76,7 @@ export const EXPLORER_FLOORS: readonly ExplorerFloor[] = [
 export const EXPLORER_RESIDENCES: readonly ExplorerResidence[] = [
   {
     id: 'studio',
+    typeId: 'studio',
     label: 'Studio',
     title: 'Studio Apartment',
     detail: 'A compact open-plan home with a private bathroom, built-in storage and balcony.',
@@ -78,6 +85,7 @@ export const EXPLORER_RESIDENCES: readonly ExplorerResidence[] = [
     cutaway: '/assets/aureum/approved/residences/aureum-studio-cutaway.webp',
     cutawayAlt: 'Representative isometric cutaway of an Aureum studio apartment',
     cutawayRatio: 1800 / 1815,
+    visual: '3d',
     rooms: [
       {
         id: 'living-kitchen',
@@ -109,8 +117,50 @@ export const EXPLORER_RESIDENCES: readonly ExplorerResidence[] = [
     ],
   },
   {
+    id: 'one-bedroom',
+    typeId: 'one-bedroom',
+    label: '1 Bed',
+    title: 'One-Bedroom Apartment',
+    detail: 'A separate bedroom with balcony and bathroom, and a lounge with an open kitchen.',
+    sizeSqFt: 658,
+    priceUnitId: 'apartments-1',
+    cutaway: '/assets/aureum/approved/floor-plans/aureum-1-bed-apartment-floor-plan.webp',
+    cutawayAlt: 'Approved floor plan of the 658 sq ft Aureum one-bedroom apartment, with room sizes',
+    cutawayRatio: 1500 / 2120,
+    visual: 'plan',
+    rooms: [
+      {
+        id: 'lounge',
+        label: 'Lounge & kitchen',
+        description: 'The lounge opens onto the kitchen, with space for a sofa, armchair and dining.',
+        image: '/assets/aureum/approved/residences/aureum-lounge-3.webp',
+        imageAlt: 'Aureum apartment lounge',
+        size: '14′1½″ × 17′6″',
+        hotspot: { x: 47, y: 73 },
+      },
+      {
+        id: 'bedroom',
+        label: 'Bedroom',
+        description: 'A separate bedroom with a built-in wardrobe, its own bathroom and the balcony beyond.',
+        image: '/assets/aureum/approved/residences/aureum-bedroom-1.webp',
+        imageAlt: 'Aureum apartment bedroom with built-in wardrobes',
+        size: '14′1½″ × 12′0″',
+        hotspot: { x: 40, y: 38 },
+      },
+      {
+        id: 'arrival',
+        label: 'Residential corridor',
+        description: 'Hotel-style residential corridors lead to numbered, back-lit apartment entrances.',
+        image: '/assets/aureum/approved/residences/aureum-corridor-1.webp',
+        imageAlt: 'Hotel-style residential corridor at Aureum',
+        hotspot: { x: 42, y: 80 },
+      },
+    ],
+  },
+  {
     id: 'two-bedroom',
-    label: '2 Bedroom',
+    typeId: 'two-bedroom',
+    label: '2 Bed',
     title: 'Two-Bedroom Apartment',
     detail: 'Two bedrooms frame a generous living and dining area designed for family life.',
     sizeSqFt: 1103,
@@ -118,6 +168,7 @@ export const EXPLORER_RESIDENCES: readonly ExplorerResidence[] = [
     cutaway: '/assets/aureum/approved/residences/aureum-two-bed-cutaway.webp',
     cutawayAlt: 'Representative isometric cutaway of an Aureum two-bedroom apartment',
     cutawayRatio: 1800 / 1647,
+    visual: '3d',
     rooms: [
       {
         id: 'living-dining',
@@ -145,6 +196,47 @@ export const EXPLORER_RESIDENCES: readonly ExplorerResidence[] = [
         imageAlt: 'Aureum residential corridor with numbered apartment entrances',
         imagePosition: 'center',
         hotspot: { x: 27, y: 63 },
+      },
+    ],
+  },
+  {
+    id: 'two-bedroom-inner',
+    typeId: 'two-bedroom',
+    label: '2 Bed',
+    title: 'Two-Bedroom Apartment',
+    detail: 'Two bedrooms with their own bathrooms and balconies, a dining area, lounge, kitchen and an extra room marked SQ on the plan.',
+    sizeSqFt: 1381,
+    priceUnitId: 'apartments-4',
+    cutaway: '/assets/aureum/approved/floor-plans/aureum-2-bed-apartment-floor-plan.webp',
+    cutawayAlt: 'Approved floor plan of the 1,381 sq ft Aureum two-bedroom apartment, with room sizes',
+    cutawayRatio: 1500 / 2120,
+    visual: 'plan',
+    rooms: [
+      {
+        id: 'living-dining',
+        label: 'Lounge & dining',
+        description: 'The dining area and lounge share one bright space beside the kitchen.',
+        image: '/assets/aureum/approved/residences/aureum-lounge-2.webp',
+        imageAlt: 'Aureum two-bedroom apartment living area',
+        size: 'Lounge 15′10½″ × 9′0″ · Dining 15′10½″ × 8′6″',
+        hotspot: { x: 70, y: 64 },
+      },
+      {
+        id: 'bedroom',
+        label: 'Bedrooms',
+        description: 'Two matching bedrooms, each with a built-in wardrobe, its own bathroom and a balcony.',
+        image: '/assets/aureum/approved/residences/aureum-bedroom-2.webp',
+        imageAlt: 'Aureum apartment bedroom with media wall',
+        size: '14′1½″ × 12′0″ each',
+        hotspot: { x: 30, y: 46 },
+      },
+      {
+        id: 'arrival',
+        label: 'Residential corridor',
+        description: 'A quiet shared corridor separates the residential arrival from the public mall experience.',
+        image: '/assets/aureum/approved/residences/aureum-corridor-2.webp',
+        imageAlt: 'Aureum residential corridor with numbered apartment entrances',
+        hotspot: { x: 82, y: 84 },
       },
     ],
   },
@@ -194,4 +286,11 @@ export const EXPLORER_ARRIVAL = {
   imageAlt: 'Aureum Mall podium at dusk, with the glass atrium entrance at the centre',
   aspectRatio: EXPLORER_TOWER.aspectRatio,
   spots: ARRIVAL_SPOTS,
+} as const;
+
+/** The approved typical residential floor (6th to 12th), shown from the residence view. */
+export const EXPLORER_FLOOR_PLATE = {
+  image: '/assets/aureum/approved/floor-plans/aureum-residential-floor-plan-2026-v2.webp',
+  imageAlt: 'Typical Aureum residential floor: apartments around an open-to-sky courtyard, the residents\u2019 entrance lobby and the offices',
+  aspectRatio: 3060 / 2318,
 } as const;

@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { forwardRef, type CSSProperties } from 'react';
+import { formatLakhCrore, unitsForTables } from '@/features/payment-plans/units';
 import { EXPLORER_FLOORS, EXPLORER_TOWER, type ExplorerFloor } from '../experience-data';
 import styles from './BuildingExplorer.module.css';
 
@@ -10,6 +11,14 @@ type BuildingStageProps = {
   onFloorChange: (floor: number) => void;
   onFloorOpen: () => void;
 };
+
+/** Price and size range of every home on the residential floors, straight from the price list. */
+const APARTMENTS = unitsForTables(['apartments']);
+const FROM_PRICE = Math.min(...APARTMENTS.map((unit) => unit.row.totalPrice));
+const SIZE_RANGE = [
+  Math.min(...APARTMENTS.map((unit) => unit.row.sizeSqFt)),
+  Math.max(...APARTMENTS.map((unit) => unit.row.sizeSqFt)),
+].map((value) => new Intl.NumberFormat('en-PK').format(value)).join('–');
 
 const pct = (value: number) => `${Math.round(value * 100) / 100}%`;
 const T = EXPLORER_TOWER;
@@ -135,8 +144,9 @@ export const BuildingStage = forwardRef<HTMLDivElement, BuildingStageProps>(func
             </div>
             <p className={styles.floorCardMeta}>
               Floor {selectedFloor} of 12 · Apartments &amp; offices<br />
-              Studio 426 sq ft&ensp;·&ensp;2 Bed 1,103 sq ft
+              Studio to Signature Glass · {SIZE_RANGE} sq ft
             </p>
+            <p className={styles.floorCardPrice}>From <strong>PKR {formatLakhCrore(FROM_PRICE)}</strong></p>
             <button className={styles.floorCardAction} type="button" onClick={onFloorOpen}>
               <i aria-hidden="true" />On request · Click to enter
             </button>
