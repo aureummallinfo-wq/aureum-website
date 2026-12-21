@@ -58,15 +58,19 @@ export const ArrivalStage = forwardRef<HTMLDivElement, ArrivalStageProps>(functi
         <div className={`${styles.buildingShade} ${styles.arrivalShade}`} aria-hidden="true" />
       </div>
 
+      <aside className={styles.accessCard} aria-label="Separate entrances">
+        <p className={styles.cardIndex}>Separate entrances</p>
+        <ul>
+          {ACCESS.map((item) => (
+            <li key={item.title}><strong>{item.title}</strong><span>{item.detail}</span></li>
+          ))}
+        </ul>
+      </aside>
+
       <div className={styles.arrivalPanel}>
         <div className={styles.arrivalTitle}>
           <p className={styles.cardIndex}>Arrival</p>
           <h2>Ground <span>· Aureum Mall</span></h2>
-          <ul className={styles.accessList} aria-label="Separate entrances">
-            {ACCESS.map((item) => (
-              <li key={item.title}><strong>{item.title}</strong> {item.detail}</li>
-            ))}
-          </ul>
         </div>
         <ul className={styles.arrivalCards}>
           {A.spots.map((spot, index) => (

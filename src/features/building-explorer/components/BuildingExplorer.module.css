@@ -1670,7 +1670,7 @@ button.floorGroup[data-selected] {
     align-self: flex-start;
   }
 
-  .accessList {
+  .accessCard {
     display: none;
   }
 
@@ -1816,20 +1816,43 @@ button.floorGroup[data-selected] {
   letter-spacing: 0;
 }
 
-.accessList {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 14px;
-  margin: 8px 0 0;
+.accessCard {
+  position: absolute;
+  z-index: 8;
+  top: calc(clamp(72px, 9cqi, 96px) + 4px);
+  left: clamp(18px, 3.6cqi, 48px);
+  width: clamp(230px, 21cqi, 270px);
+  padding: 14px 16px 6px;
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius);
+  background: var(--glass);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  animation: numberIn 700ms var(--ease-out) 450ms both;
+}
+
+.accessCard ul {
+  display: grid;
+  margin: 0;
   padding: 0;
-  color: var(--muted);
-  font-size: 0.72rem;
   list-style: none;
 }
 
-.accessList strong {
-  color: var(--cream);
-  font-weight: 700;
+.accessCard li {
+  display: grid;
+  gap: 2px;
+  padding: 8px 0;
+  border-top: 1px solid rgb(255 255 255 / 9%);
+  font-size: 0.74rem;
+}
+
+.accessCard strong {
+  font-size: 0.8rem;
+}
+
+.accessCard span {
+  color: var(--muted);
+  line-height: 1.4;
 }
 
 .arrivalCards {
