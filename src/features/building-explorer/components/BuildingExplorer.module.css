@@ -388,12 +388,56 @@
 .buildingImage {
   z-index: 0;
   object-fit: cover;
+  /* Golden hour (0) is warmer and brighter than the render; night (1) is darker and cooler. */
+  filter:
+    brightness(calc(1.12 - var(--night, 0.35) * 0.56))
+    saturate(calc(1.18 - var(--night, 0.35) * 0.35))
+    sepia(calc(0.28 - var(--night, 0.35) * 0.28))
+    hue-rotate(calc(var(--night, 0.35) * 10deg));
+  transition: filter 300ms ease;
   animation: towerArrive 1600ms var(--ease-out) both;
 }
 
 @keyframes towerArrive {
-  from { transform: scale(1.06); filter: brightness(0.7); }
-  to { transform: scale(1); filter: brightness(1); }
+  from { opacity: 0.4; transform: scale(1.06); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.towerSky,
+.towerGlow {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 300ms ease;
+}
+
+/* Warm sunset wash at the top of the sky, fading out towards night. */
+.towerSky {
+  background:
+    radial-gradient(ellipse 70% 45% at 70% 8%, rgb(255 150 70 / 55%), transparent 70%),
+    linear-gradient(180deg, rgb(255 170 90 / 30%), transparent 45%);
+  mix-blend-mode: soft-light;
+  opacity: calc(1 - var(--night, 0.35) * 1.25);
+}
+
+/* Night falls from the top of the sky down. */
+.towerSky::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: linear-gradient(180deg, rgb(6 12 34 / 92%), rgb(6 12 34 / 70%) 55%, rgb(6 12 34 / 45%));
+  mix-blend-mode: multiply;
+  opacity: calc(var(--night, 0.35) * 1.2 - 0.2);
+}
+
+/* Interior light from the tower and hotel windows, growing as the evening goes on. */
+.towerGlow {
+  background:
+    radial-gradient(ellipse 12% 14% at 62% 36%, rgb(255 190 110 / 26%), transparent 75%),
+    radial-gradient(ellipse 10% 12% at 52% 64%, rgb(255 205 140 / 24%), transparent 75%);
+  mix-blend-mode: screen;
+  opacity: calc(var(--night, 0.35) * 1.2 - 0.2);
 }
 
 /* Warm dusk grade: deepen the edges, keep the tower bright. */
@@ -437,6 +481,23 @@
   background: linear-gradient(90deg, rgb(255 226 170 / 34%), rgb(255 226 170 / 58%));
   box-shadow: inset 0 -2px 0 rgb(255 236 200 / 90%), inset 0 2px 0 rgb(255 236 200 / 55%);
   transition: opacity 280ms ease;
+}
+
+/* The lit floor glows brighter once it is dark outside. */
+.floorZone::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  opacity: 0;
+  background: linear-gradient(90deg, rgb(255 200 120 / 0%), rgb(255 200 120 / 55%));
+  mix-blend-mode: screen;
+  transition: opacity 280ms ease;
+}
+
+.floorZone:hover::after,
+.floorZone:focus-visible::after,
+.floorZone[data-selected]::after {
+  opacity: calc(var(--night, 0.35) * 0.9);
 }
 
 .floorZone:hover::before,
@@ -1204,7 +1265,7 @@
     display: none;
   }
 
-  .timeSlider {
+  .apartmentStage .timeSlider {
     right: clamp(18px, 3.6cqi, 48px);
     left: auto;
     transform: none;
@@ -1259,6 +1320,15 @@
   .buildingHint,
   .artistNote {
     display: none;
+  }
+
+  .buildingStage .buildingTime {
+    position: absolute;
+    right: 14px;
+    bottom: 96px;
+    left: 14px;
+    width: auto;
+    transform: none;
   }
 
   .mobileFloorBar {
@@ -1376,6 +1446,10 @@
   }
 
   .floorZone::before,
+  .floorZone::after,
+  .buildingImage,
+  .towerSky,
+  .towerGlow,
   .floorCard,
   .stepPills button,
   .unitTabs button,

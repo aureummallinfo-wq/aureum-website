@@ -3,10 +3,14 @@
 import Image from 'next/image';
 import { forwardRef, type CSSProperties } from 'react';
 import { EXPLORER_FLOORS, EXPLORER_TOWER, type ExplorerFloor } from '../experience-data';
+import { TimeSlider } from './TimeSlider';
 import styles from './BuildingExplorer.module.css';
 
 type BuildingStageProps = {
   selectedFloor: number;
+  /** 0 is golden hour, 1 is night. */
+  timeOfDay: number;
+  onTimeOfDayChange: (value: number) => void;
   onFloorChange: (floor: number) => void;
   onFloorOpen: () => void;
 };
@@ -55,11 +59,16 @@ const CANVAS_STYLE = {
 } as CSSProperties;
 
 export const BuildingStage = forwardRef<HTMLDivElement, BuildingStageProps>(function BuildingStage(
-  { selectedFloor, onFloorChange, onFloorOpen },
+  { selectedFloor, timeOfDay, onTimeOfDayChange, onFloorChange, onFloorOpen },
   ref,
 ) {
   return (
-    <div className={`${styles.stage} ${styles.buildingStage}`} ref={ref} data-stage="building">
+    <div
+      className={`${styles.stage} ${styles.buildingStage}`}
+      ref={ref}
+      data-stage="building"
+      style={{ '--night': timeOfDay } as CSSProperties}
+    >
       {/* The image and floor bands share one box that is sized like `object-fit: cover`, so the bands stay on the tower at every viewport size. */}
       <div className={styles.towerFrame}>
         <div className={styles.towerCanvas} style={CANVAS_STYLE}>
@@ -71,6 +80,9 @@ export const BuildingStage = forwardRef<HTMLDivElement, BuildingStageProps>(func
             priority
             sizes="(max-width: 760px) 240vw, 100vw"
           />
+          {/* Sky grade and interior glow that follow the time-of-day slider. */}
+          <div className={styles.towerSky} aria-hidden="true" />
+          <div className={styles.towerGlow} aria-hidden="true" />
           <div className={styles.floorZones} role="group" aria-label="Residential floors 6 to 12">
             {EXPLORER_FLOORS.map((floor) => (
               <button
@@ -113,7 +125,7 @@ export const BuildingStage = forwardRef<HTMLDivElement, BuildingStageProps>(func
         <div className={styles.buildingShade} aria-hidden="true" />
       </div>
 
-      <p className={styles.buildingHint} aria-hidden="true">Hover a floor · click to enter</p>
+      <TimeSlider className={styles.buildingTime} value={timeOfDay} onChange={onTimeOfDayChange} />
 
       <div className={styles.mobileFloorBar}>
         <div>
