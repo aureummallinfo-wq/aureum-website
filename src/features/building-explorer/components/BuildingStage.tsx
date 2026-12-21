@@ -180,6 +180,13 @@ export const BuildingStage = forwardRef<HTMLDivElement, BuildingStageProps>(func
           <p className={styles.cardIndex}>{zone.label}</p>
           <h3>{zone.title}</h3>
           <p className={styles.floorCardMeta}>{zone.summary}</p>
+          {zone.facts?.length ? (
+            <dl className={styles.zoneFacts}>
+              {zone.facts.map((fact) => (
+                <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>
+              ))}
+            </dl>
+          ) : null}
           {zone.gallery.length ? (
             <div className={styles.zoneGallery} aria-label={`${zone.title} pictures`} role="group">
               {zone.gallery.slice(0, 4).map((scene, index) => (

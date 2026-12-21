@@ -1,4 +1,5 @@
 import { D5_VIRTUAL_TOURS } from '@/features/immersive-media/data';
+import { UNIT_PLANS, type PropertyCategory } from '@/lib/property-data';
 
 export type ExplorerFloor = {
   number: number;
@@ -168,7 +169,25 @@ export type ExplorerZone = {
   gallery: readonly ExplorerScene[];
   link?: { label: string; href: string };
   note?: string;
+  /** Headline numbers for buyers, from the published price list. */
+  facts?: readonly { value: string; label: string }[];
 };
+
+const fmt = (n: number) => n.toLocaleString('en-PK');
+
+/** Size range, lowest rate and payment plan for one category of the published price list. */
+export function priceFacts(category: PropertyCategory, filter: (floor: string) => boolean = () => true) {
+  const units = UNIT_PLANS.filter((u) => u.category === category && u.active && filter(u.floor ?? ''));
+  if (!units.length) return [];
+  const sizes = units.map((u) => u.sizeSqFt);
+  const rates = units.map((u) => u.ratePerSqFt ?? 0).filter(Boolean);
+  const months = Math.max(...units.map((u) => u.installmentCount ?? 0));
+  return [
+    { value: `${fmt(Math.min(...sizes))}–${fmt(Math.max(...sizes))}`, label: 'sq ft' },
+    { value: `PKR ${fmt(Math.min(...rates))}`, label: 'from, per sq ft' },
+    { value: `${units[0].bookingPercent}% + ${months}`, label: 'booking + monthly plan' },
+  ];
+}
 
 const A = '/assets/aureum/approved';
 const tour = (id: (typeof D5_VIRTUAL_TOURS)[number]['id']) => D5_VIRTUAL_TOURS.find((item) => item.id === id)?.url;
@@ -187,6 +206,7 @@ export const EXPLORER_ZONES: readonly ExplorerZone[] = [
       { id: 'office-reception', label: 'Office reception', description: 'A bright reception and arrival for corporate tenants.', image: `${A}/offices/aureum-office-reception.webp`, imageAlt: 'Aureum corporate office reception' },
     ],
     link: { label: 'Corporate offices', href: '/corporate-offices' },
+    facts: priceFacts('corporate_office'),
   },
   {
     id: 'mall',
@@ -211,6 +231,7 @@ export const EXPLORER_ZONES: readonly ExplorerZone[] = [
       { id: 'parking', label: 'Basement parking', description: 'Two basement levels of car and bike parking.', image: `${A}/parking/aureum-basement-parking.webp`, imageAlt: 'Aureum basement parking' },
     ],
     link: { label: 'Shops', href: '/commercial-shops' },
+    facts: priceFacts('commercial_shop'),
   },
   {
     id: 'arrival',
