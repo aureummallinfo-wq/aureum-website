@@ -179,6 +179,8 @@ export function BuildingExplorer() {
           <BuildingStage
             ref={stageRef}
             selectedFloor={selectedFloor}
+            timeOfDay={timeOfDay}
+            onTimeOfDayChange={setTimeOfDay}
             onFloorChange={setSelectedFloor}
             onFloorOpen={() => transitionTo('layout')}
           />
