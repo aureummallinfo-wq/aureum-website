@@ -24,6 +24,9 @@ const clamp = (value: number) => Math.min(1, Math.max(0, value));
 export function RoomStage({ kicker, scenes, index, reducedMotion, onMove, onClose }: RoomStageProps) {
   const room = scenes[index] ?? scenes[0];
   const [pan, setPan] = useState(reducedMotion ? 0.5 : 0.28);
+  // The 360° tour is only loaded when asked for, so the 8K panorama never slows the page down.
+  const [tourFor, setTourFor] = useState<string | null>(null);
+  const showTour = Boolean(room.tour) && tourFor === room.id;
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const drag = useRef<{ x: number; pan: number; width: number } | null>(null);
@@ -80,6 +83,7 @@ export function RoomStage({ kicker, scenes, index, reducedMotion, onMove, onClos
             setPan((value) => clamp(value + (event.key === 'ArrowLeft' ? -0.08 : 0.08)));
           }}
           onPointerDown={(event) => {
+            if (showTour) return;
             event.currentTarget.setPointerCapture(event.pointerId);
             drag.current = { x: event.clientX, pan, width: event.currentTarget.clientWidth };
           }}
@@ -103,7 +107,28 @@ export function RoomStage({ kicker, scenes, index, reducedMotion, onMove, onClos
             />
           </div>
 
-          <div className={styles.compass} aria-hidden="true">
+          {showTour && room.tour ? (
+            <iframe
+              className={styles.tourFrame}
+              src={room.tour}
+              title={`${room.label} 360° view`}
+              allow="fullscreen; gyroscope; accelerometer; xr-spatial-tracking"
+              allowFullScreen
+            />
+          ) : null}
+
+          {room.tour ? (
+            <button
+              className={styles.tourToggle}
+              type="button"
+              aria-pressed={showTour}
+              onClick={() => setTourFor(showTour ? null : room.id)}
+            >
+              {showTour ? 'Back to picture' : '360° view'}
+            </button>
+          ) : null}
+
+          <div className={styles.compass} aria-hidden="true" hidden={showTour}>
             <span style={{ '--heading': `${heading}deg` } as CSSProperties} />
             <strong>{heading}°</strong>
           </div>
@@ -111,7 +136,7 @@ export function RoomStage({ kicker, scenes, index, reducedMotion, onMove, onClos
           <button className={styles.roomClose} type="button" ref={closeRef} onClick={onClose} aria-label="Close viewer">
             <svg aria-hidden="true" viewBox="0 0 12 12" width="12" height="12"><path d="m2.5 2.5 7 7m0-7-7 7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
           </button>
-          <p className={styles.dragHint} aria-hidden="true">Drag to look around</p>
+          {showTour ? null : <p className={styles.dragHint} aria-hidden="true">Drag to look around</p>}
         </div>
 
         <div className={styles.roomFooter}>
@@ -132,6 +157,9 @@ export function RoomStage({ kicker, scenes, index, reducedMotion, onMove, onClos
                 <svg aria-hidden="true" viewBox="0 0 12 12" width="12" height="12"><path d="M4.5 2.5 8 6 4.5 9.5" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg>
               </button>
             </div>
+            {room.tour ? (
+              <a className={styles.ghostPill} href={room.tour} target="_blank" rel="noopener noreferrer">Full-screen 360°</a>
+            ) : null}
             <Link className={styles.bookPill} href="/book-site-visit">Book a site visit</Link>
           </div>
         </div>

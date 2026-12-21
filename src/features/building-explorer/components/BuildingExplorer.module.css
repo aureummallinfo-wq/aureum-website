@@ -766,6 +766,20 @@
   font-weight: 700;
 }
 
+.zoneGallery em {
+  position: absolute;
+  z-index: 1;
+  right: 4px;
+  bottom: 4px;
+  padding: 2px 5px;
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--cream);
+  font-size: 0.56rem;
+  font-style: normal;
+  font-weight: 800;
+}
+
 .zoneActions {
   display: flex;
   flex-wrap: wrap;
@@ -1267,8 +1281,54 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Interactive 360° tour, loaded into the viewer on request. */
+.tourFrame {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #0c0b0a;
+  animation: fadeIn 500ms ease both;
+}
+
+.tourToggle {
+  position: absolute;
+  z-index: 3;
+  top: 14px;
+  right: 60px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--cream);
+  cursor: pointer;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background 200ms ease;
+}
+
+.tourToggle[aria-pressed='true'] {
+  color: var(--cream);
+  background: rgb(12 11 10 / 60%);
+  backdrop-filter: blur(8px);
+}
+
+.tourToggle:hover {
+  background: var(--bronze);
+}
+
+.compass[hidden] {
+  display: none;
+}
+
 .roomClose {
   position: absolute;
+  z-index: 3;
   top: 14px;
   right: 14px;
   display: grid;

@@ -1,3 +1,5 @@
+import { D5_VIRTUAL_TOURS } from '@/features/immersive-media/data';
+
 export type ExplorerFloor = {
   number: number;
   /** Top of the floor's slab at the glass corner column, in % of the image height. */
@@ -15,6 +17,8 @@ export type ExplorerScene = {
   description: string;
   image: string;
   imageAlt: string;
+  /** Optional interactive 360° tour (D5 Showreel) that the viewer can load on request. */
+  tour?: string;
 };
 
 export type ExplorerRoom = ExplorerScene & {
@@ -167,6 +171,7 @@ export type ExplorerZone = {
 };
 
 const A = '/assets/aureum/approved';
+const tour = (id: (typeof D5_VIRTUAL_TOURS)[number]['id']) => D5_VIRTUAL_TOURS.find((item) => item.id === id)?.url;
 
 /** The other parts of the building. Facts come from BUILDING_LEVELS in project-facts. */
 export const EXPLORER_ZONES: readonly ExplorerZone[] = [
@@ -178,8 +183,8 @@ export const EXPLORER_ZONES: readonly ExplorerZone[] = [
     outline: [[21.1, 29.6], [23.8, 29.6], [36, 17.5], [50.3, 19.5], [50.3, 50], [23.8, 58], [21.1, 58]],
     levels: [{ name: 'Floors 6–12', detail: 'Apartments, Signature Glass Apartments and offices' }],
     gallery: [
+      { id: 'office-workspace', label: 'Open workspace', description: 'Open-plan workspace for corporate tenants. Open the 360° view to look around in 8K.', image: `${A}/offices/aureum-office-workspace.webp`, imageAlt: 'Aureum open-plan office workspace', tour: tour('office-360') },
       { id: 'office-reception', label: 'Office reception', description: 'A bright reception and arrival for corporate tenants.', image: `${A}/offices/aureum-office-reception.webp`, imageAlt: 'Aureum corporate office reception' },
-      { id: 'office-workspace', label: 'Open workspace', description: 'Open-plan workspace for corporate tenants.', image: `${A}/offices/aureum-office-workspace.webp`, imageAlt: 'Aureum open-plan office workspace' },
     ],
     link: { label: 'Corporate offices', href: '/corporate-offices' },
   },
@@ -198,11 +203,11 @@ export const EXPLORER_ZONES: readonly ExplorerZone[] = [
     ],
     gallery: [
       { id: 'mall-atrium', label: 'Central atrium', description: 'The glass atrium at the heart of the mall, with escalators to every retail level.', image: `${A}/mall/aureum-mall-atrium.webp`, imageAlt: 'Aureum Mall central atrium' },
+      { id: 'playland', label: 'Playland', description: 'An 11,948 sq ft family playland on the third floor. Open the 360° view to look around in 8K.', image: `${A}/leisure/aureum-playland-1.webp`, imageAlt: 'Aureum indoor playland', tour: tour('playland-360') },
+      { id: 'trampoline', label: 'Trampoline park', description: 'A 6,329 sq ft trampoline park beside the playland. Open the 360° view to look around.', image: '/assets/aureum/hero-film-poster.webp', imageAlt: 'Aureum trampoline park', tour: tour('trampoline-360') },
+      { id: 'food-court', label: 'Food court', description: 'The third-floor food court with family dining.', image: `${A}/mall/aureum-food-court.webp`, imageAlt: 'Aureum food court' },
       { id: 'mall-shopfronts', label: 'Shopfronts', description: 'Branded shopfronts and kiosks along bright marble walkways.', image: `${A}/mall/aureum-mall-shopfronts.webp`, imageAlt: 'Aureum Mall shopfronts' },
       { id: 'mall-escalators', label: 'Escalators', description: 'Escalators and travelators link the retail floors.', image: `${A}/mall/aureum-mall-escalators.webp`, imageAlt: 'Aureum Mall escalators' },
-      { id: 'food-court', label: 'Food court', description: 'The third-floor food court with family dining.', image: `${A}/mall/aureum-food-court.webp`, imageAlt: 'Aureum food court' },
-      { id: 'playland', label: 'Playland', description: 'An 11,948 sq ft family playland on the third floor.', image: `${A}/leisure/aureum-playland-1.webp`, imageAlt: 'Aureum indoor playland' },
-      { id: 'trampoline', label: 'Trampoline park', description: 'A 6,329 sq ft trampoline park beside the playland.', image: '/assets/aureum/hero-film-poster.webp', imageAlt: 'Aureum trampoline park' },
       { id: 'parking', label: 'Basement parking', description: 'Two basement levels of car and bike parking.', image: `${A}/parking/aureum-basement-parking.webp`, imageAlt: 'Aureum basement parking' },
     ],
     link: { label: 'Shops', href: '/commercial-shops' },

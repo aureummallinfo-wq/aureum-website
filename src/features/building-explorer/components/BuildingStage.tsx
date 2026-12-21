@@ -183,8 +183,9 @@ export const BuildingStage = forwardRef<HTMLDivElement, BuildingStageProps>(func
           {zone.gallery.length ? (
             <div className={styles.zoneGallery} aria-label={`${zone.title} pictures`} role="group">
               {zone.gallery.slice(0, 4).map((scene, index) => (
-                <button key={scene.id} type="button" onClick={() => onSceneOpen(index)} aria-label={`View ${scene.label}`}>
+                <button key={scene.id} type="button" onClick={() => onSceneOpen(index)} aria-label={`View ${scene.label}${scene.tour ? ', with 360° view' : ''}`}>
                   <Image src={scene.image} alt="" fill sizes="80px" />
+                  {scene.tour ? <em>360°</em> : null}
                   {index === 3 && zone.gallery.length > 4 ? <span>+{zone.gallery.length - 3}</span> : null}
                 </button>
               ))}
