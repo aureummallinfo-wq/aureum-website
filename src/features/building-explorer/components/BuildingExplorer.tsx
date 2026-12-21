@@ -4,7 +4,7 @@ import { gsap } from 'gsap';
 import Link from 'next/link';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { PRICED_UNITS } from '@/features/payment-plans/units';
-import { EXPLORER_RESIDENCES, type ExplorerResidence } from '../experience-data';
+import { EXPLORER_RESIDENCES, type ExplorerCategory, type ExplorerResidence } from '../experience-data';
 import { ApartmentStage } from './ApartmentStage';
 import { BuildingStage } from './BuildingStage';
 import { FloorSelect } from './FloorSelect';
@@ -38,6 +38,7 @@ export function BuildingExplorer() {
   const [residenceId, setResidenceId] = useState<ExplorerResidence['id']>('studio');
   const [roomIndex, setRoomIndex] = useState(0);
   const [timeOfDay, setTimeOfDay] = useState(0.35);
+  const [category, setCategory] = useState<ExplorerCategory>('residences');
   const [reducedMotion, setReducedMotion] = useState(false);
   const [transitioning, setTransitioning] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -82,6 +83,7 @@ export function BuildingExplorer() {
 
   const transitionTo = useCallback((next: ExplorerView) => {
     if (next === view || transitioning) return;
+    if (next !== 'building') setCategory('residences');
     const stage = stageRef.current;
     const nextStage = next === 'room' ? 'layout' : next;
     // Opening or closing the room viewer keeps the residence underneath; the viewer animates itself.
@@ -140,6 +142,7 @@ export function BuildingExplorer() {
     <section
       className={styles.explorer}
       data-view={view}
+      data-category={category}
       aria-label="Interactive Aureum building and residence explorer"
     >
       <header className={styles.explorerChrome}>
@@ -178,6 +181,8 @@ export function BuildingExplorer() {
         {stageView === 'building' ? (
           <BuildingStage
             ref={stageRef}
+            category={category}
+            onCategoryChange={setCategory}
             selectedFloor={selectedFloor}
             timeOfDay={timeOfDay}
             onTimeOfDayChange={setTimeOfDay}

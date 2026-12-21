@@ -145,3 +145,42 @@ export const EXPLORER_RESIDENCES: readonly ExplorerResidence[] = [
     ],
   },
 ];
+
+export type ExplorerCategory = 'residences' | 'mall' | 'hotel';
+
+export type ExplorerZone = {
+  id: Exclude<ExplorerCategory, 'residences'>;
+  label: string;
+  title: string;
+  summary: string;
+  /** Outline of this part of the building on the tower render, as [x, y] image percentages. */
+  outline: readonly (readonly [number, number])[];
+  levels: readonly { name: string; detail: string; href?: string }[];
+  note?: string;
+};
+
+/** The non-residential parts of the building, taken from the building levels in project-facts. */
+export const EXPLORER_ZONES: readonly ExplorerZone[] = [
+  {
+    id: 'mall',
+    label: 'Mall',
+    title: 'Aureum Mall',
+    summary: 'Four retail levels around a glass atrium, from large-format shops to the food court.',
+    outline: [[20.3, 60], [43.5, 51.5], [58, 47.5], [76.5, 58.5], [76.5, 83], [20.5, 83]],
+    levels: [
+      { name: 'Third floor', detail: 'Food court, playland and trampoline park', href: '/food-court' },
+      { name: 'Second floor', detail: 'Shops and kiosks around the atrium', href: '/commercial-shops' },
+      { name: 'First floor', detail: 'Shops, kiosks and a grocery store', href: '/commercial-shops/first-floor' },
+      { name: 'Ground floor', detail: 'Large-format retail and the central atrium', href: '/commercial-shops/ground-floor' },
+    ],
+  },
+  {
+    id: 'hotel',
+    label: 'Hotel',
+    title: 'Aureum Hotel',
+    summary: 'A luxury hotel with its own entrance lobby, beside the residential tower.',
+    outline: [[50.8, 24.5], [54.5, 22.3], [73.5, 29.5], [73.5, 51], [58, 47.5], [50.8, 50]],
+    levels: [],
+    note: 'The hotel is planned and subject to developer confirmation.',
+  },
+];

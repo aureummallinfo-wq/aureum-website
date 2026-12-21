@@ -1,12 +1,21 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { forwardRef, type CSSProperties } from 'react';
-import { EXPLORER_FLOORS, EXPLORER_TOWER, type ExplorerFloor } from '../experience-data';
+import {
+  EXPLORER_FLOORS,
+  EXPLORER_TOWER,
+  EXPLORER_ZONES,
+  type ExplorerCategory,
+  type ExplorerFloor,
+} from '../experience-data';
 import { TimeSlider } from './TimeSlider';
 import styles from './BuildingExplorer.module.css';
 
 type BuildingStageProps = {
+  category: ExplorerCategory;
+  onCategoryChange: (category: ExplorerCategory) => void;
   selectedFloor: number;
   /** 0 is golden hour, 1 is night. */
   timeOfDay: number;
@@ -58,15 +67,26 @@ const CANVAS_STYLE = {
   '--card-left': `${T.right + 2.2}%`,
 } as CSSProperties;
 
+const CATEGORIES: readonly { id: ExplorerCategory; label: string }[] = [
+  { id: 'residences', label: 'Residences' },
+  ...EXPLORER_ZONES.map((zone) => ({ id: zone.id, label: zone.label })),
+];
+
+const outlineShape = (outline: readonly (readonly [number, number])[]) =>
+  `polygon(${outline.map(([x, y]) => `${x}% ${y}%`).join(', ')})`;
+
 export const BuildingStage = forwardRef<HTMLDivElement, BuildingStageProps>(function BuildingStage(
-  { selectedFloor, timeOfDay, onTimeOfDayChange, onFloorChange, onFloorOpen },
+  { category, onCategoryChange, selectedFloor, timeOfDay, onTimeOfDayChange, onFloorChange, onFloorOpen },
   ref,
 ) {
+  const zone = EXPLORER_ZONES.find((item) => item.id === category);
+
   return (
     <div
       className={`${styles.stage} ${styles.buildingStage}`}
       ref={ref}
       data-stage="building"
+      data-category={category}
       style={{ '--night': timeOfDay } as CSSProperties}
     >
       {/* The image and floor bands share one box that is sized like `object-fit: cover`, so the bands stay on the tower at every viewport size. */}
@@ -83,7 +103,16 @@ export const BuildingStage = forwardRef<HTMLDivElement, BuildingStageProps>(func
           {/* Sky grade and interior glow that follow the time-of-day slider. */}
           <div className={styles.towerSky} aria-hidden="true" />
           <div className={styles.towerGlow} aria-hidden="true" />
-          <div className={styles.floorZones} role="group" aria-label="Residential floors 6 to 12">
+          {EXPLORER_ZONES.map((item) => (
+            <div
+              key={item.id}
+              className={styles.zoneOutline}
+              data-active={item.id === category || undefined}
+              style={{ clipPath: outlineShape(item.outline) }}
+              aria-hidden="true"
+            />
+          ))}
+          <div className={styles.floorZones} hidden={category !== 'residences'} role="group" aria-label="Residential floors 6 to 12">
             {EXPLORER_FLOORS.map((floor) => (
               <button
                 className={styles.floorZone}
@@ -107,6 +136,7 @@ export const BuildingStage = forwardRef<HTMLDivElement, BuildingStageProps>(func
           </div>
 
           <aside
+            hidden={category !== 'residences'}
             className={styles.floorCard}
             style={{ '--card-top': cardTop(EXPLORER_FLOORS.find((floor) => floor.number === selectedFloor)) } as CSSProperties}
             aria-live="polite"
@@ -125,9 +155,49 @@ export const BuildingStage = forwardRef<HTMLDivElement, BuildingStageProps>(func
         <div className={styles.buildingShade} aria-hidden="true" />
       </div>
 
+      <div className={`${styles.unitTabs} ${styles.categoryTabs}`} role="tablist" aria-label="Parts of the building">
+        {CATEGORIES.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            role="tab"
+            aria-selected={item.id === category}
+            data-selected={item.id === category || undefined}
+            onClick={() => onCategoryChange(item.id)}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+
+      {zone ? (
+        <aside className={styles.zoneCard} key={zone.id} aria-live="polite">
+          <p className={styles.cardIndex}>{zone.label}</p>
+          <h3>{zone.title}</h3>
+          <p className={styles.floorCardMeta}>{zone.summary}</p>
+          {zone.levels.length ? (
+            <ul className={styles.zoneLevels}>
+              {zone.levels.map((level) => (
+                <li key={level.name}>
+                  {level.href ? (
+                    <Link href={level.href}><strong>{level.name}</strong><span>{level.detail}</span></Link>
+                  ) : (
+                    <div><strong>{level.name}</strong><span>{level.detail}</span></div>
+                  )}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {zone.note ? <p className={styles.zoneNote}>{zone.note}</p> : null}
+          <button className={styles.floorCardAction} type="button" onClick={() => onCategoryChange('residences')}>
+            <i aria-hidden="true" />Back to the residences
+          </button>
+        </aside>
+      ) : null}
+
       <TimeSlider className={styles.buildingTime} value={timeOfDay} onChange={onTimeOfDayChange} />
 
-      <div className={styles.mobileFloorBar}>
+      <div className={styles.mobileFloorBar} hidden={category !== 'residences'}>
         <div>
           <small>Floor {selectedFloor}</small>
           <strong>Residences &amp; offices</strong>
