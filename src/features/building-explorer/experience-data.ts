@@ -1,6 +1,11 @@
 export type ExplorerFloor = {
   number: number;
+  /** Top of the floor's slab at the glass corner column, in % of the image height. */
   top: number;
+  /** How much higher the slab's top edge is at the far right of the facade, from perspective. */
+  rise: number;
+  /** The same for the slab's bottom edge (the next floor down's rise). */
+  bottomRise: number;
 };
 
 export type ExplorerRoom = {
@@ -26,17 +31,38 @@ export type ExplorerResidence = {
 };
 
 /**
- * Percentage positions follow the approved front elevation. Keeping the positions in data means
- * the visual can be recalibrated when a newer elevation render is supplied without changing UI code.
+ * The tower render used in step 1 and where its residential storeys sit on it. All positions are
+ * percentages of the image itself, measured on the render, so they stay on the facade however the
+ * image is cropped. Swap the image and re-measure these numbers to recalibrate.
+ *
+ * The evening render shows nine storeys above the mall podium; floors 6–12 are mapped to the top
+ * seven of them.
  */
+export const EXPLORER_TOWER = {
+  image: '/assets/aureum/approved/renders/aureum-exterior-evening.jpg',
+  imageAlt: 'Aureum Residences tower above Aureum Mall at dusk, with the hotel to the right',
+  /** Intrinsic aspect ratio of the render (4688 × 3125). */
+  aspectRatio: 4688 / 3125,
+  /** Horizontal focus used when the stage crops the image on narrow screens (0 left, 1 right). */
+  narrowFocusX: 0.3,
+  /** Left edge of the glass corner column. */
+  left: 21.1,
+  /** Where the glass column meets the stepped facade. */
+  corner: 23.8,
+  /** Right edge of the residential facade, before the "Aureum Residencies" wall. */
+  right: 35.9,
+  /** Height of one storey at the glass column. */
+  floorHeight: 3.13,
+} as const;
+
 export const EXPLORER_FLOORS: readonly ExplorerFloor[] = [
-  { number: 12, top: 10 },
-  { number: 11, top: 16 },
-  { number: 10, top: 22 },
-  { number: 9, top: 28 },
-  { number: 8, top: 34 },
-  { number: 7, top: 40 },
-  { number: 6, top: 46 },
+  { number: 12, top: 29.84, rise: 12.87, bottomRise: 12.07 },
+  { number: 11, top: 32.95, rise: 12.07, bottomRise: 11.27 },
+  { number: 10, top: 36.08, rise: 11.27, bottomRise: 10.39 },
+  { number: 9, top: 39.25, rise: 10.39, bottomRise: 9.63 },
+  { number: 8, top: 42.42, rise: 9.63, bottomRise: 8.79 },
+  { number: 7, top: 45.56, rise: 8.79, bottomRise: 8.03 },
+  { number: 6, top: 48.69, rise: 8.03, bottomRise: 7.31 },
 ];
 
 export const EXPLORER_RESIDENCES: readonly ExplorerResidence[] = [
