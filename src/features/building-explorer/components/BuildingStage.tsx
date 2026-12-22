@@ -93,6 +93,16 @@ export const BuildingStage = forwardRef<HTMLDivElement, BuildingStageProps>(func
       data-category={category}
       inert={inert}
       style={{ '--night': timeOfDay } as CSSProperties}
+      onPointerMove={(event) => {
+        if (event.pointerType !== 'mouse') return;
+        const box = event.currentTarget.getBoundingClientRect();
+        event.currentTarget.style.setProperty('--px', ((event.clientX - box.left) / box.width - 0.5).toFixed(3));
+        event.currentTarget.style.setProperty('--py', ((event.clientY - box.top) / box.height - 0.5).toFixed(3));
+      }}
+      onPointerLeave={(event) => {
+        event.currentTarget.style.setProperty('--px', '0');
+        event.currentTarget.style.setProperty('--py', '0');
+      }}
     >
       {/* The image and floor bands share one box that is sized like `object-fit: cover`, so the bands stay on the tower at every viewport size. */}
       <div className={styles.towerFrame}>

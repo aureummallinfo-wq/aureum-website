@@ -7,6 +7,7 @@ import { PRICED_UNITS } from '@/features/payment-plans/units';
 import { EXPLORER_RESIDENCES, EXPLORER_ZONES, type ExplorerCategory, type ExplorerResidence } from '../experience-data';
 import { ApartmentStage } from './ApartmentStage';
 import { BuildingStage } from './BuildingStage';
+import { ExplorerIntro } from './ExplorerIntro';
 import { FloorSelect } from './FloorSelect';
 import { RoomStage } from './RoomStage';
 import styles from './BuildingExplorer.module.css';
@@ -251,6 +252,8 @@ export function BuildingExplorer() {
           onClose={() => transitionTo('layout')}
         />
       ) : null}
+
+      <ExplorerIntro reducedMotion={reducedMotion} />
     </section>
   );
 }
