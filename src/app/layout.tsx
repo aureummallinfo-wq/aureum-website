@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Manrope, Playfair_Display } from 'next/font/google';
+import localFont from 'next/font/local';
 import Script from 'next/script';
 import './globals.css';
 import { SiteHeader } from '@/components/SiteHeader';
@@ -26,12 +26,18 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', images: ['/assets/aureum/approved/og/og-default.jpg'] },
 };
 
-// Self-hosted at build time by next/font, so pages make no request to Google Fonts and text never waits on it.
-const manrope = Manrope({ subsets: ['latin'], weight: ['300', '400', '500', '600', '700', '800'], variable: '--font-manrope', display: 'swap' });
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  style: ['normal', 'italic'],
+// Self-hosted from the Fontsource packages, so builds need no network and pages make no request to Google Fonts.
+const manrope = localFont({
+  src: '../../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2',
+  weight: '200 800',
+  variable: '--font-manrope',
+  display: 'swap',
+});
+const playfair = localFont({
+  src: [
+    { path: '../../node_modules/@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2', weight: '400 900', style: 'normal' },
+    { path: '../../node_modules/@fontsource-variable/playfair-display/files/playfair-display-latin-wght-italic.woff2', weight: '400 900', style: 'italic' },
+  ],
   variable: '--font-playfair',
   display: 'swap',
 });
