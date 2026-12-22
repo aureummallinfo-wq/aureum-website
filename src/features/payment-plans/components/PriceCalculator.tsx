@@ -99,7 +99,6 @@ export function PriceCalculator({ id = 'price-calculator', tableId, lockToTable 
   const monthlyStage = schedule.stages.find((stage) => stage.key === 'monthly');
   const halfYearlyStage = schedule.stages.find((stage) => stage.key === 'halfYearly');
   const completionStage = schedule.stages.find((stage) => stage.key === 'completion');
-  const upfront = schedule.stages.filter((stage) => stage.key === 'booking' || stage.key === 'confirmation').reduce((sum, stage) => sum + stage.total, 0);
   const visibleMonths = showAll ? schedule.months : schedule.months.slice(0, SCHEDULE_PREVIEW_ROWS);
   const planYears = table.monthlyCount === 55 ? '4.5' : '3.5';
   const description = describeUnit(unit);

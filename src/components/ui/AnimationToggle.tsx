@@ -1,28 +1,34 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
+
+const STORAGE_KEY = 'aureum-animations';
+const CHANGE_EVENT = 'aureum-animations-change';
+
+function subscribe(onChange: () => void) {
+  window.addEventListener('storage', onChange);
+  window.addEventListener(CHANGE_EVENT, onChange);
+  return () => {
+    window.removeEventListener('storage', onChange);
+    window.removeEventListener(CHANGE_EVENT, onChange);
+  };
+}
+
+function readDisabled() {
+  return localStorage.getItem(STORAGE_KEY) === 'off';
+}
 
 export function AnimationToggle() {
-  const [disabled, setDisabled] = useState(false);
+  // The saved choice lives in localStorage, so read it as an external store (false on the server).
+  const disabled = useSyncExternalStore(subscribe, readDisabled, () => false);
 
   useEffect(() => {
-    const stored = localStorage.getItem('aureum-animations');
-    if (stored === 'off') {
-      setDisabled(true);
-      document.documentElement.classList.add('animationsOff');
-    }
-  }, []);
+    document.documentElement.classList.toggle('animationsOff', disabled);
+  }, [disabled]);
 
   function toggle() {
-    const next = !disabled;
-    setDisabled(next);
-    if (next) {
-      document.documentElement.classList.add('animationsOff');
-      localStorage.setItem('aureum-animations', 'off');
-    } else {
-      document.documentElement.classList.remove('animationsOff');
-      localStorage.setItem('aureum-animations', 'on');
-    }
+    localStorage.setItem(STORAGE_KEY, disabled ? 'on' : 'off');
+    window.dispatchEvent(new Event(CHANGE_EVENT));
   }
 
   return (

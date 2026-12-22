@@ -8,7 +8,7 @@ import { BuildingExplorer } from '@/features/building-explorer/components/Buildi
 import { VirtualTourEmbed } from '@/features/immersive-media/components/VirtualTourEmbed';
 import { AMENITIES, DEVELOPER, PROJECT_STATS } from '@/lib/project-facts';
 import { ShowcaseFigure } from '@/features/project-showcase/components/ProjectShowcase';
-import { EXTERIOR_NIGHT_WIDE, FOOD_COURT_IMAGE, GLASS_ATRIUM_AERIAL, GLASS_ATRIUM_CLOSE, LOCATION_MAP, MALL_IMAGES, MAIN_ROAD_VIEW, OFFICE_IMAGES, RESIDENCE_IMAGES, RING_ROAD_SUNSET } from '@/features/project-showcase/images';
+import { EXTERIOR_NIGHT_WIDE, GLASS_ATRIUM_AERIAL, LOCATION_MAP, MALL_IMAGES, MAIN_ROAD_VIEW, RESIDENCE_IMAGES, RING_ROAD_SUNSET } from '@/features/project-showcase/images';
 import { AnimatedCounter } from '@/components/ui/AnimatedCounter';
 import { ResidenceSequence } from '@/app/apartments/ResidenceSequence';
 import styles from './WordPressHomeExperience.module.css';
