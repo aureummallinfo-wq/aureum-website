@@ -207,6 +207,9 @@ export const EXPLORER_ZONES: readonly ExplorerZone[] = [
     gallery: [
       { id: 'office-workspace', spot: [30, 36], sub: '8K 360° view', label: 'Open workspace', description: 'Open-plan workspace for corporate tenants. Open the 360° view to look around in 8K.', image: `${A}/offices/aureum-office-workspace.webp`, imageAlt: 'Aureum open-plan office workspace', tour: tour('office-360') },
       { id: 'office-reception', spot: [34, 50], sub: 'Tenant arrival', label: 'Office reception', description: 'A bright reception and arrival for corporate tenants.', image: `${A}/offices/aureum-office-reception.webp`, imageAlt: 'Aureum corporate office reception' },
+      { id: 'office-open-plan', spot: [27, 42], sub: 'Planted open floor', label: 'Open-plan floor', description: 'An open-plan office floor with planters, focus pods and city light.', image: `${A}/offices/aureum-office-open-plan.webp`, imageAlt: 'Aureum open-plan office floor' },
+      { id: 'office-lounge', sub: 'Breakout and focus', label: 'Office lounge', description: 'A breakout lounge beside private desks and shelving.', image: `${A}/offices/aureum-office-lounge.webp`, imageAlt: 'Aureum office lounge' },
+      { id: 'business-lounge', sub: 'Shared reception', label: 'Business lounge', description: 'The Aureum Business Lounge reception for tenants and their guests.', image: `${A}/offices/aureum-business-lounge.webp`, imageAlt: 'Aureum Business Lounge reception' },
     ],
     link: { label: 'Corporate offices', href: '/corporate-offices' },
     facts: priceFacts('corporate_office'),
@@ -227,6 +230,7 @@ export const EXPLORER_ZONES: readonly ExplorerZone[] = [
     ],
     gallery: [
       { id: 'mall-atrium', spot: [52, 66], sub: 'Under the glass', label: 'Central atrium', description: 'The glass atrium at the heart of the mall, with escalators to every retail level.', image: `${A}/mall/aureum-mall-atrium.webp`, imageAlt: 'Aureum Mall central atrium' },
+      { id: 'atrium-above', sub: 'Escalators from the top', label: 'Atrium from above', description: 'Looking down the atrium through the crossing escalators to the ground floor.', image: `${A}/mall/aureum-atrium-escalators-above.webp`, imageAlt: 'Aureum atrium escalators seen from above' },
       { id: 'playland', spot: [44, 60], sub: '11,948 sq ft · 360°', label: 'Playland', description: 'An 11,948 sq ft family playland on the third floor. Open the 360° view to look around in 8K.', image: `${A}/leisure/aureum-playland-1.webp`, imageAlt: 'Aureum indoor playland', tour: tour('playland-360') },
       { id: 'trampoline', spot: [36, 62], sub: '6,329 sq ft · 360°', label: 'Trampoline park', description: 'A 6,329 sq ft trampoline park beside the playland. Open the 360° view to look around.', image: `${A}/leisure/aureum-trampoline-park.webp`, imageAlt: 'Aureum trampoline park', tour: tour('trampoline-360') },
       { id: 'fun-world', spot: [60, 62], sub: 'Arcade and games', label: 'Fun World arcade', description: 'An arcade of classic and modern games beside the playland on the third floor.', image: `${A}/leisure/aureum-fun-world-arcade.webp`, imageAlt: 'Aureum Fun World arcade' },
@@ -248,6 +252,8 @@ export const EXPLORER_ZONES: readonly ExplorerZone[] = [
     levels: [],
     gallery: [
       { id: 'atrium-close', spot: [52.5, 79], sub: 'Main entrance', label: 'Glass atrium', description: 'The faceted glass atrium that marks the main entrance.', image: `${A}/renders/aureum-glass-atrium-close.jpg`, imageAlt: 'Close view of the Aureum glass atrium' },
+      { id: 'glass-crown', sub: 'Looking up', label: 'Under the glass crown', description: 'The faceted glass crown over the atrium, seen from inside.', image: `${A}/mall/aureum-atrium-glass-crown.webp`, imageAlt: 'Inside the Aureum glass crown' },
+      { id: 'crown-aerial', sub: 'At dusk', label: 'The crown at dusk', description: 'The glass crown and Aureum Mall sign at dusk, from above.', image: `${A}/renders/aureum-atrium-crown-aerial.webp`, imageAlt: 'Aureum glass crown at dusk from above' },
       { id: 'main-road', spot: [40, 82.5], sub: 'Ring Road frontage', label: 'From the main road', description: 'Aureum seen from the main road at the Ring Road Interchange.', image: `${A}/renders/aureum-main-road-view.jpg`, imageAlt: 'Aureum from the main road' },
       { id: 'front-day', sub: 'Full elevation', label: 'The front by day', description: 'The full front of the mall, residences and hotel in daylight.', image: `${A}/renders/aureum-exterior-day-wide.jpg`, imageAlt: 'Aureum front elevation by day' },
       { id: 'atrium-aerial', spot: [56, 51], sub: 'Atrium and drop-off', label: 'From above', description: 'An aerial view of the atrium and the drop-off.', image: `${A}/renders/aureum-glass-atrium-aerial.jpg`, imageAlt: 'Aerial view of the Aureum atrium and drop-off' },
