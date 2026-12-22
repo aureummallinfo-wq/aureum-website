@@ -80,9 +80,25 @@
 }
 
 .explorerBrand {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 10px;
+}
+
+.explorerBrand > div {
   display: grid;
   min-width: 0;
   gap: 4px;
+}
+
+/* The mark sits in the middle of a square canvas with its wordmark below; crop to the mark. */
+.explorerLogo {
+  flex: none;
+  width: 64px;
+  height: 28px;
+  object-fit: cover;
+  object-position: 50% 35%;
 }
 
 .explorerBrand strong {
@@ -2138,4 +2154,13 @@
   .intro { display: none; }
   .towerCanvas { translate: none; }
   .floorZone[data-selected]::after { animation: none; }
+}
+
+.introLogo {
+  width: 150px;
+  height: 110px;
+  margin-bottom: 8px;
+  object-fit: cover;
+  object-position: 50% 45%;
+  animation: introRise 900ms var(--ease-out) backwards;
 }

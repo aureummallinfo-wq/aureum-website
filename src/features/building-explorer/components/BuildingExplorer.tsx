@@ -1,6 +1,7 @@
 'use client';
 
 import { gsap } from 'gsap';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { PRICED_UNITS } from '@/features/payment-plans/units';
@@ -164,8 +165,11 @@ export function BuildingExplorer() {
     >
       <header className={styles.explorerChrome}>
         <div className={styles.explorerBrand}>
-          <strong>Aureum Residences</strong>
-          <small>{subtitle}</small>
+          <Image className={styles.explorerLogo} src="/assets/aureum/logo-2.png" alt="" width={128} height={128} />
+          <div>
+            <strong>Aureum Mall &amp; Residences</strong>
+            <small>{subtitle}</small>
+          </div>
         </div>
 
         <nav className={styles.stepPills} aria-label="Explorer steps">

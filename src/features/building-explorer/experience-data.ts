@@ -228,7 +228,8 @@ export const EXPLORER_ZONES: readonly ExplorerZone[] = [
     gallery: [
       { id: 'mall-atrium', spot: [52, 66], sub: 'Under the glass', label: 'Central atrium', description: 'The glass atrium at the heart of the mall, with escalators to every retail level.', image: `${A}/mall/aureum-mall-atrium.webp`, imageAlt: 'Aureum Mall central atrium' },
       { id: 'playland', spot: [44, 60], sub: '11,948 sq ft · 360°', label: 'Playland', description: 'An 11,948 sq ft family playland on the third floor. Open the 360° view to look around in 8K.', image: `${A}/leisure/aureum-playland-1.webp`, imageAlt: 'Aureum indoor playland', tour: tour('playland-360') },
-      { id: 'trampoline', spot: [36, 62], sub: '6,329 sq ft · 360°', label: 'Trampoline park', description: 'A 6,329 sq ft trampoline park beside the playland. Open the 360° view to look around.', image: '/assets/aureum/hero-film-poster.webp', imageAlt: 'Aureum trampoline park', tour: tour('trampoline-360') },
+      { id: 'trampoline', spot: [36, 62], sub: '6,329 sq ft · 360°', label: 'Trampoline park', description: 'A 6,329 sq ft trampoline park beside the playland. Open the 360° view to look around.', image: `${A}/leisure/aureum-trampoline-park.webp`, imageAlt: 'Aureum trampoline park', tour: tour('trampoline-360') },
+      { id: 'fun-world', spot: [60, 62], sub: 'Arcade and games', label: 'Fun World arcade', description: 'An arcade of classic and modern games beside the playland on the third floor.', image: `${A}/leisure/aureum-fun-world-arcade.webp`, imageAlt: 'Aureum Fun World arcade' },
       { id: 'food-court', spot: [66, 58], sub: 'Third floor dining', label: 'Food court', description: 'The third-floor food court with family dining.', image: `${A}/mall/aureum-food-court.webp`, imageAlt: 'Aureum food court' },
       { id: 'mall-shopfronts', spot: [27, 74], sub: 'Marble walkways', label: 'Shopfronts', description: 'Branded shopfronts and kiosks along bright marble walkways.', image: `${A}/mall/aureum-mall-shopfronts.webp`, imageAlt: 'Aureum Mall shopfronts' },
       { id: 'mall-escalators', spot: [57, 74], sub: 'Every retail level', label: 'Escalators', description: 'Escalators and travelators link the retail floors.', image: `${A}/mall/aureum-mall-escalators.webp`, imageAlt: 'Aureum Mall escalators' },
@@ -262,8 +263,11 @@ export const EXPLORER_ZONES: readonly ExplorerZone[] = [
     outline: [[50.8, 24.5], [54.5, 22.3], [73.5, 29.5], [73.5, 51], [58, 47.5], [50.8, 50]],
     levels: [{ name: 'Entrance', detail: 'Its own lobby, separate from the mall and residences' }],
     gallery: [
-      { id: 'hotel-evening', spot: [63, 36], sub: 'Hotel block', label: 'The hotel at dusk', description: 'The hotel block sits to the right of the residences, above the mall, with its own entrance lobby.', image: `${A}/renders/aureum-exterior-evening.jpg`, imageAlt: 'Aureum hotel block at dusk' },
-      { id: 'hotel-day', spot: [81, 76], sub: 'Hotel entrance', label: 'The hotel by day', description: 'The full front, with the hotel beside the residential tower.', image: `${A}/renders/aureum-exterior-day-wide.jpg`, imageAlt: 'Aureum front with the hotel block by day' },
+      { id: 'hotel-lobby', spot: [63, 36], sub: 'Double-height arrival', label: 'Hotel lobby', description: 'The double-height lobby with the Aureum Hotel reception, chandeliers and garden lounge.', image: `${A}/hotel/aureum-hotel-lobby.webp`, imageAlt: 'Aureum Hotel lobby and reception' },
+      { id: 'hotel-suite', spot: [68, 44], sub: 'City views', label: 'Suite lounge', description: 'A suite living room with floor-to-ceiling glass over the city.', image: `${A}/hotel/aureum-hotel-suite-lounge.webp`, imageAlt: 'Aureum Hotel suite lounge' },
+      { id: 'hotel-corridor', sub: 'Guest floors', label: 'Guest corridor', description: 'Guest-floor corridors in walnut, marble and brass.', image: `${A}/hotel/aureum-hotel-corridor.webp`, imageAlt: 'Aureum Hotel guest corridor' },
+      { id: 'hotel-pantry', sub: 'In-suite bar', label: 'Suite pantry', description: 'An in-suite pantry and bar with Aureum Hotel amenities.', image: `${A}/hotel/aureum-hotel-suite-pantry.webp`, imageAlt: 'Aureum Hotel suite pantry' },
+      { id: 'hotel-day', spot: [81, 76], sub: 'Hotel entrance', label: 'The hotel by day', description: 'The full front, with the hotel beside the residential tower and its own entrance.', image: `${A}/renders/aureum-exterior-day-wide.jpg`, imageAlt: 'Aureum front with the hotel block by day' },
     ],
     link: { label: 'Ask about the hotel', href: '/contact' },
     note: 'The hotel is planned and subject to developer confirmation.',

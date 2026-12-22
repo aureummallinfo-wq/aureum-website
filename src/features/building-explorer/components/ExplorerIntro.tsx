@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import styles from './BuildingExplorer.module.css';
 
@@ -59,6 +60,7 @@ export function ExplorerIntro({ reducedMotion }: { reducedMotion: boolean }) {
       <div className={styles.introBar} data-edge="bottom" />
       {state === 'playing' ? (
         <div className={styles.introTitle}>
+          <Image className={styles.introLogo} src="/assets/aureum/logo-2.png" alt="" width={256} height={256} priority />
           <p className={styles.introKicker}>Bahria Town · Ring Road Interchange · Lahore</p>
           <h2>
             {WORD.split('').map((letter, index) => (
