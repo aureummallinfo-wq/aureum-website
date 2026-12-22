@@ -17,3 +17,7 @@ work
 /ROUTE-ANIMATION-HOMEPAGE-PROMPT.md
 /aureum-route-animation-demo.html
 /start-site*.bat
+# Source media kept in the repository but never served by the site (matches .vercelignore).
+public/video/Aureum Mall Residences Luxury Apartments Shops in Bahria Town Lahore Official TVC.mp4
+public/wetransfer_3d-views_2026-10-31_0952.zip
+public/wetransfer_3d-views_2026-10-31_0952

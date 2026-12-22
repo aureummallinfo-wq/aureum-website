@@ -52,6 +52,16 @@ describe('POST /api/leads', () => {
     }));
   });
 
+  it('returns 409 when the lead sheet reports a duplicate from before a restart', async () => {
+    deliverLead.mockResolvedValueOnce({ ok: false, reason: 'duplicate' });
+    const response = await POST(request({}));
+    const body = await response.json();
+
+    expect(response.status).toBe(409);
+    expect(body.code).toBe('duplicate_phone');
+    expect(deliverLead).toHaveBeenCalledWith(expect.objectContaining({ dedupeWindowSeconds: 3600 }));
+  });
+
   it('blocks a duplicate phone for one hour', async () => {
     expect((await POST(request({}))).status).toBe(201);
     const duplicate = await POST(request({}));

@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { deliverLead, type LeadRecord } from '@/lib/lead-delivery';
 import {
+  POPUP_LEAD_DUPLICATE_MS,
   PopupLeadSchema,
   releasePopupLeadPhone,
   reservePopupLeadPhone,
@@ -137,9 +138,18 @@ export async function POST(request: Request) {
     fbclid: lead.fbclid,
     ip: (request.headers.get('x-forwarded-for') ?? '').split(',')[0]?.trim() || request.headers.get('x-real-ip') || '',
     userAgent: (request.headers.get('user-agent') ?? '').slice(0, 300),
+    dedupeWindowSeconds: POPUP_LEAD_DUPLICATE_MS / 1000,
   };
 
   const result = await deliverLead(record);
+  if (!result.ok && result.reason === 'duplicate') {
+    // The sheet already has this number from the last hour (for example, from before a restart).
+    return json(409, {
+      success: false,
+      code: 'duplicate_phone',
+      message: 'We already received a request for this phone number within the last hour.',
+    }, origin);
+  }
   if (!result.ok) {
     releasePopupLeadPhone(lead.phone);
     return json(503, {

@@ -25,6 +25,8 @@ export type LeadRecord = {
   fbclid: string;
   ip: string;
   userAgent: string;
+  /** Asks the Google Sheet script to drop a repeat of this phone number within this many seconds. */
+  dedupeWindowSeconds?: number;
 };
 
 export function toLeadRecord(lead: LeadInput, meta: { ip: string; userAgent: string }): LeadRecord {
@@ -51,7 +53,7 @@ export function toLeadRecord(lead: LeadInput, meta: { ip: string; userAgent: str
   };
 }
 
-export type DeliveryResult = { ok: true } | { ok: false; reason: 'not_configured' | 'webhook_failed' };
+export type DeliveryResult = { ok: true } | { ok: false; reason: 'not_configured' | 'webhook_failed' | 'duplicate' };
 
 /**
  * Sends the lead to LEAD_WEBHOOK_URL as JSON (a Google Apps Script web app that appends to a Google Sheet,
@@ -81,6 +83,8 @@ export async function deliverLead(record: LeadRecord): Promise<DeliveryResult> {
       });
       if (response.ok) {
         const text = await response.text();
+        // The Google Sheet script answers {"ok":true,"duplicate":true} for a repeat inside the dedupe window.
+        if (/"duplicate"\s*:\s*true/.test(text)) return { ok: false, reason: 'duplicate' };
         // The Google Sheet script answers {"ok":false} when the shared secret does not match.
         if (!/"ok"\s*:\s*false/.test(text)) return { ok: true };
         console.error('[lead] Webhook rejected the lead:', text.slice(0, 200));

@@ -57,6 +57,14 @@ function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
+    // The website asks for a one-hour duplicate check on consultation-popup leads. Keeping it here means
+    // it still works after the website restarts or runs on more than one server.
+    if (data.dedupeWindowSeconds && data.phone) {
+      const cache = CacheService.getScriptCache();
+      const key = 'lead-phone:' + String(data.phone).replace(/[^0-9+]/g, '');
+      if (cache.get(key)) return json_({ ok: true, duplicate: true });
+      cache.put(key, '1', Math.min(Number(data.dedupeWindowSeconds) || 3600, 21600));
+    }
     const sheet = getSheet_();
     // Leading apostrophe keeps phone numbers like +92300… as text instead of turning them into formulas/numbers.
     const row = COLUMNS.map(([key]) => {

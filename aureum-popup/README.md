@@ -13,7 +13,7 @@ aureum-popup/
   README.md            Setup and integration guide
 ```
 
-The live Next.js website uses the same frontend file from `public/aureum-popup/popup.js` and its production endpoint at `src/app/api/leads/route.ts`.
+The live Next.js website serves `public/aureum-popup/popup.js`, which is the source of truth: after changing it, copy it to `aureum-popup/popup.js` (a test checks the two match). Its production endpoint is `src/app/api/leads/route.ts`.
 
 ## Add it to a website
 

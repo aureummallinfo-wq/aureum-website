@@ -1,6 +1,25 @@
 import { WORDPRESS_REDIRECTS } from './src/features/content-seo/redirects.mjs';
 
+// Every outside origin the site loads from: analytics (only when their IDs are set), the Google map and the
+// virtual tours. Next.js injects inline scripts and styles, so 'unsafe-inline' stays until pages use nonces.
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://connect.facebook.net",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https:",
+  "font-src 'self' data:",
+  "media-src 'self' blob:",
+  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.facebook.com https://connect.facebook.net",
+  "frame-src 'self' https://maps.google.com https://www.google.com https://360-aureum-virtual.vercel.app https://*.d5render.com",
+  "frame-ancestors 'self'",
+  "form-action 'self'",
+  "base-uri 'self'",
+  "object-src 'none'",
+].join('; ');
+
 const securityHeaders = [
+  // `next dev` needs eval and a websocket for hot reload, so the policy applies to production builds only.
+  ...(process.env.NODE_ENV === 'production' ? [{ key: 'Content-Security-Policy', value: contentSecurityPolicy }] : []),
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },

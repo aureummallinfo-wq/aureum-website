@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Manrope, Playfair_Display } from 'next/font/google';
 import Script from 'next/script';
 import './globals.css';
 import { SiteHeader } from '@/components/SiteHeader';
@@ -25,14 +26,19 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', images: ['/assets/aureum/approved/og/og-default.jpg'] },
 };
 
+// Self-hosted at build time by next/font, so pages make no request to Google Fonts and text never waits on it.
+const manrope = Manrope({ subsets: ['latin'], weight: ['300', '400', '500', '600', '700', '800'], variable: '--font-manrope', display: 'swap' });
+const playfair = Playfair_Display({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  style: ['normal', 'italic'],
+  variable: '--font-playfair',
+  display: 'swap',
+});
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet" />
-      </head>
+    <html lang="en" className={`${manrope.variable} ${playfair.variable}`}>
       <body>
         <SiteSchema />
         <AnalyticsScripts />

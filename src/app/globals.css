@@ -3813,6 +3813,11 @@ textarea:focus-visible {
   font-size: 22px;
 }
 
+.exploreLinkItem p {
+  margin: 6px 0 0;
+  font-size: 15px;
+}
+
 .wpInquirySection {
   background: var(--page);
 }
