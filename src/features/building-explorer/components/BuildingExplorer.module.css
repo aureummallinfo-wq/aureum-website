@@ -1723,3 +1723,218 @@
   font-size: 0.62rem;
   letter-spacing: 0.04em;
 }
+
+/* ---------- Zone views: camera move, numbered spots and scene strip, as in the reel ---------- */
+
+.towerCanvas {
+  transition:
+    top 1100ms var(--ease-out),
+    left 1100ms var(--ease-out),
+    width 1100ms var(--ease-out),
+    height 1100ms var(--ease-out);
+}
+
+.towerCanvas[data-camera='zone'] {
+  --tower-zoom: var(--zone-zoom);
+  --tower-focus-x: var(--zone-x);
+  --tower-focus-y: var(--zone-y);
+}
+
+.sceneSpots {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sceneSpot {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+  animation: spotIn 520ms var(--ease-out) backwards;
+}
+
+.sceneSpot span {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: 50%;
+  background: rgb(20 18 16 / 62%);
+  box-shadow: 0 0 0 6px rgb(255 255 255 / 10%), 0 8px 20px rgb(0 0 0 / 35%);
+  color: var(--cream);
+  font-size: 0.74rem;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+  transition: transform 220ms var(--ease-out), background 220ms ease;
+}
+
+.sceneSpot em {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgb(20 18 16 / 70%);
+  color: var(--cream);
+  font-size: 0.72rem;
+  font-style: normal;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 200ms ease, transform 200ms var(--ease-out);
+  backdrop-filter: blur(8px);
+}
+
+.sceneSpot:hover span,
+.sceneSpot:focus-visible span {
+  background: var(--cream);
+  color: #1b1712;
+  transform: scale(1.12);
+}
+
+.sceneSpot:hover em,
+.sceneSpot:focus-visible em {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes spotIn {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.6); }
+}
+
+.sceneStrip {
+  position: absolute;
+  z-index: 8;
+  bottom: clamp(18px, 3cqi, 36px);
+  left: clamp(18px, 3.6cqi, 48px);
+  max-width: calc(100% - clamp(270px, 26cqi, 330px) - 3 * clamp(18px, 3.6cqi, 48px));
+}
+
+.sceneStripTitle {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 12px;
+  color: var(--cream);
+  font: 600 clamp(1.6rem, 3cqi, 2.4rem)/1.05 var(--font-sans);
+  text-shadow: 0 2px 18px rgb(0 0 0 / 45%);
+}
+
+.sceneStripTitle span {
+  margin-bottom: 6px;
+  color: rgb(245 236 220 / 66%);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.sceneStrip > div {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+
+.sceneStrip button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  width: 230px;
+  padding: 8px;
+  border: 1px solid var(--glass-line);
+  border-radius: 14px;
+  background: var(--glass-strong);
+  color: var(--cream);
+  text-align: left;
+  cursor: pointer;
+  backdrop-filter: blur(16px) saturate(140%);
+  transition: border-color 200ms ease, transform 220ms var(--ease-out);
+  animation: zoneCardIn2 520ms var(--ease-out) backwards;
+}
+
+.sceneStrip button:hover,
+.sceneStrip button:focus-visible {
+  border-color: rgb(255 255 255 / 55%);
+  transform: translateY(-2px);
+}
+
+@keyframes zoneCardIn2 {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+.sceneStripThumb {
+  position: relative;
+  flex: none;
+  width: 76px;
+  height: 52px;
+  overflow: hidden;
+  border-radius: 9px;
+}
+
+.sceneStripThumb img {
+  object-fit: cover;
+}
+
+.sceneStripThumb b {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  display: grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgb(20 18 16 / 72%);
+  font-size: 0.6rem;
+}
+
+.sceneStripText {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.sceneStripText strong {
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.sceneStripText small {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.68rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.explorer[data-view='building'][data-category]:not([data-category='residences']) .buildingTime {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .towerCanvas { transition: none; }
+}
+
+@media (max-width: 760px) {
+  .sceneStrip {
+    right: 14px;
+    bottom: 14px;
+    left: 14px;
+    max-width: none;
+  }
+
+  .sceneStrip { display: none; }
+
+  .towerCanvas[data-camera='zone'] {
+    --tower-zoom: calc(0.55 + var(--zone-zoom) * 0.4);
+  }
+  .sceneSpot em { display: none; }
+}

@@ -96,7 +96,11 @@ export const BuildingStage = forwardRef<HTMLDivElement, BuildingStageProps>(func
     >
       {/* The image and floor bands share one box that is sized like `object-fit: cover`, so the bands stay on the tower at every viewport size. */}
       <div className={styles.towerFrame}>
-        <div className={styles.towerCanvas} style={CANVAS_STYLE}>
+        <div
+          className={styles.towerCanvas}
+          data-camera={zone ? 'zone' : undefined}
+          style={zone ? ({ ...CANVAS_STYLE, '--zone-zoom': zone.camera.zoom, '--zone-x': zone.camera.x, '--zone-y': zone.camera.y } as CSSProperties) : CANVAS_STYLE}
+        >
           <Image
             className={styles.buildingImage}
             src={T.image}
@@ -117,6 +121,25 @@ export const BuildingStage = forwardRef<HTMLDivElement, BuildingStageProps>(func
               aria-hidden="true"
             />
           ))}
+          {zone ? (
+            <div className={styles.sceneSpots} key={zone.id}>
+              {zone.gallery.map((scene, index) =>
+                scene.spot ? (
+                  <button
+                    key={scene.id}
+                    type="button"
+                    className={styles.sceneSpot}
+                    style={{ left: `${scene.spot[0]}%`, top: `${scene.spot[1]}%`, animationDelay: `${300 + index * 70}ms` } as CSSProperties}
+                    onClick={() => onSceneOpen(index)}
+                    aria-label={`View ${scene.label}`}
+                  >
+                    <span>{index + 1}</span>
+                    <em>{scene.label}</em>
+                  </button>
+                ) : null,
+              )}
+            </div>
+          ) : null}
           <div className={styles.floorZones} hidden={category !== 'residences'} role="group" aria-label="Residential floors 6 to 12">
             {EXPLORER_FLOORS.map((floor) => (
               <button
@@ -187,17 +210,6 @@ export const BuildingStage = forwardRef<HTMLDivElement, BuildingStageProps>(func
               ))}
             </dl>
           ) : null}
-          {zone.gallery.length ? (
-            <div className={styles.zoneGallery} aria-label={`${zone.title} pictures`} role="group">
-              {zone.gallery.slice(0, 4).map((scene, index) => (
-                <button key={scene.id} type="button" onClick={() => onSceneOpen(index)} aria-label={`View ${scene.label}${scene.tour ? ', with 360° view' : ''}`}>
-                  <Image src={scene.image} alt="" fill sizes="80px" />
-                  {scene.tour ? <em>360°</em> : null}
-                  {index === 3 && zone.gallery.length > 4 ? <span>+{zone.gallery.length - 3}</span> : null}
-                </button>
-              ))}
-            </div>
-          ) : null}
           {zone.levels.length ? (
             <ul className={styles.zoneLevels}>
               {zone.levels.map((level) => (
@@ -219,6 +231,26 @@ export const BuildingStage = forwardRef<HTMLDivElement, BuildingStageProps>(func
             {zone.link ? <Link className={styles.ghostPill} href={zone.link.href}>{zone.link.label}</Link> : null}
           </div>
         </aside>
+      ) : null}
+
+      {zone && zone.gallery.length ? (
+        <div className={styles.sceneStrip} key={`strip-${zone.id}`}>
+          <p className={styles.sceneStripTitle}><span>{zone.label}</span>{zone.title}</p>
+          <div role="group" aria-label={`${zone.title} pictures`}>
+            {zone.gallery.map((scene, index) => (
+              <button key={scene.id} type="button" onClick={() => onSceneOpen(index)} style={{ animationDelay: `${index * 60}ms` } as CSSProperties}>
+                <span className={styles.sceneStripThumb}>
+                  <Image src={scene.image} alt="" fill sizes="96px" />
+                  {scene.spot ? <b>{index + 1}</b> : null}
+                </span>
+                <span className={styles.sceneStripText}>
+                  <strong>{scene.label}</strong>
+                  {scene.sub ? <small>{scene.sub}</small> : null}
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
       ) : null}
 
       <TimeSlider className={styles.buildingTime} value={timeOfDay} onChange={onTimeOfDayChange} />

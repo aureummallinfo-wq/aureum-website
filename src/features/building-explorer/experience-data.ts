@@ -165,8 +165,10 @@ export type ExplorerZone = {
   /** Outline of this part of the building on the tower render, as [x, y] image percentages. */
   outline: readonly (readonly [number, number])[];
   levels: readonly { name: string; detail: string; href?: string }[];
-  /** Pictures shown in the scene viewer from the card. */
-  gallery: readonly ExplorerScene[];
+  /** Pictures shown in the scene viewer from the card. `spot` pins a numbered marker on the tower render. */
+  gallery: readonly (ExplorerScene & { spot?: readonly [number, number]; sub?: string })[];
+  /** Where the camera moves on the tower render: zoom past cover, and the focus point as 0–1 of the image. */
+  camera: { zoom: number; x: number; y: number };
   link?: { label: string; href: string };
   note?: string;
   /** Headline numbers for buyers, from the published price list. */
@@ -197,13 +199,14 @@ export const EXPLORER_ZONES: readonly ExplorerZone[] = [
   {
     id: 'offices',
     label: 'Offices',
+    camera: { zoom: 1.55, x: 0.22, y: 0.32 },
     title: 'Corporate offices',
     summary: 'Offices share the upper tower with the apartments, on the 6th to 12th floors.',
     outline: [[21.1, 29.6], [23.8, 29.6], [36, 17.5], [50.3, 19.5], [50.3, 50], [23.8, 58], [21.1, 58]],
     levels: [{ name: 'Floors 6–12', detail: 'Apartments, Signature Glass Apartments and offices' }],
     gallery: [
-      { id: 'office-workspace', label: 'Open workspace', description: 'Open-plan workspace for corporate tenants. Open the 360° view to look around in 8K.', image: `${A}/offices/aureum-office-workspace.webp`, imageAlt: 'Aureum open-plan office workspace', tour: tour('office-360') },
-      { id: 'office-reception', label: 'Office reception', description: 'A bright reception and arrival for corporate tenants.', image: `${A}/offices/aureum-office-reception.webp`, imageAlt: 'Aureum corporate office reception' },
+      { id: 'office-workspace', spot: [30, 36], sub: '8K 360° view', label: 'Open workspace', description: 'Open-plan workspace for corporate tenants. Open the 360° view to look around in 8K.', image: `${A}/offices/aureum-office-workspace.webp`, imageAlt: 'Aureum open-plan office workspace', tour: tour('office-360') },
+      { id: 'office-reception', spot: [34, 50], sub: 'Tenant arrival', label: 'Office reception', description: 'A bright reception and arrival for corporate tenants.', image: `${A}/offices/aureum-office-reception.webp`, imageAlt: 'Aureum corporate office reception' },
     ],
     link: { label: 'Corporate offices', href: '/corporate-offices' },
     facts: priceFacts('corporate_office'),
@@ -211,6 +214,7 @@ export const EXPLORER_ZONES: readonly ExplorerZone[] = [
   {
     id: 'mall',
     label: 'Mall',
+    camera: { zoom: 1.12, x: 0.45, y: 0.72 },
     title: 'Aureum Mall',
     summary: 'Four retail levels around a glass atrium, from large-format shops to the food court, playland and trampoline park.',
     outline: [[20.3, 60], [43.5, 51.5], [58, 47.5], [76.5, 58.5], [76.5, 83], [20.5, 83]],
@@ -222,13 +226,13 @@ export const EXPLORER_ZONES: readonly ExplorerZone[] = [
       { name: 'Basements', detail: 'Two levels of car and bike parking' },
     ],
     gallery: [
-      { id: 'mall-atrium', label: 'Central atrium', description: 'The glass atrium at the heart of the mall, with escalators to every retail level.', image: `${A}/mall/aureum-mall-atrium.webp`, imageAlt: 'Aureum Mall central atrium' },
-      { id: 'playland', label: 'Playland', description: 'An 11,948 sq ft family playland on the third floor. Open the 360° view to look around in 8K.', image: `${A}/leisure/aureum-playland-1.webp`, imageAlt: 'Aureum indoor playland', tour: tour('playland-360') },
-      { id: 'trampoline', label: 'Trampoline park', description: 'A 6,329 sq ft trampoline park beside the playland. Open the 360° view to look around.', image: '/assets/aureum/hero-film-poster.webp', imageAlt: 'Aureum trampoline park', tour: tour('trampoline-360') },
-      { id: 'food-court', label: 'Food court', description: 'The third-floor food court with family dining.', image: `${A}/mall/aureum-food-court.webp`, imageAlt: 'Aureum food court' },
-      { id: 'mall-shopfronts', label: 'Shopfronts', description: 'Branded shopfronts and kiosks along bright marble walkways.', image: `${A}/mall/aureum-mall-shopfronts.webp`, imageAlt: 'Aureum Mall shopfronts' },
-      { id: 'mall-escalators', label: 'Escalators', description: 'Escalators and travelators link the retail floors.', image: `${A}/mall/aureum-mall-escalators.webp`, imageAlt: 'Aureum Mall escalators' },
-      { id: 'parking', label: 'Basement parking', description: 'Two basement levels of car and bike parking.', image: `${A}/parking/aureum-basement-parking.webp`, imageAlt: 'Aureum basement parking' },
+      { id: 'mall-atrium', spot: [52, 66], sub: 'Under the glass', label: 'Central atrium', description: 'The glass atrium at the heart of the mall, with escalators to every retail level.', image: `${A}/mall/aureum-mall-atrium.webp`, imageAlt: 'Aureum Mall central atrium' },
+      { id: 'playland', spot: [44, 60], sub: '11,948 sq ft · 360°', label: 'Playland', description: 'An 11,948 sq ft family playland on the third floor. Open the 360° view to look around in 8K.', image: `${A}/leisure/aureum-playland-1.webp`, imageAlt: 'Aureum indoor playland', tour: tour('playland-360') },
+      { id: 'trampoline', spot: [36, 62], sub: '6,329 sq ft · 360°', label: 'Trampoline park', description: 'A 6,329 sq ft trampoline park beside the playland. Open the 360° view to look around.', image: '/assets/aureum/hero-film-poster.webp', imageAlt: 'Aureum trampoline park', tour: tour('trampoline-360') },
+      { id: 'food-court', spot: [66, 58], sub: 'Third floor dining', label: 'Food court', description: 'The third-floor food court with family dining.', image: `${A}/mall/aureum-food-court.webp`, imageAlt: 'Aureum food court' },
+      { id: 'mall-shopfronts', spot: [27, 74], sub: 'Marble walkways', label: 'Shopfronts', description: 'Branded shopfronts and kiosks along bright marble walkways.', image: `${A}/mall/aureum-mall-shopfronts.webp`, imageAlt: 'Aureum Mall shopfronts' },
+      { id: 'mall-escalators', spot: [57, 74], sub: 'Every retail level', label: 'Escalators', description: 'Escalators and travelators link the retail floors.', image: `${A}/mall/aureum-mall-escalators.webp`, imageAlt: 'Aureum Mall escalators' },
+      { id: 'parking', spot: [24, 79], sub: 'Two basements', label: 'Basement parking', description: 'Two basement levels of car and bike parking.', image: `${A}/parking/aureum-basement-parking.webp`, imageAlt: 'Aureum basement parking' },
     ],
     link: { label: 'Shops', href: '/commercial-shops' },
     facts: priceFacts('commercial_shop'),
@@ -236,28 +240,30 @@ export const EXPLORER_ZONES: readonly ExplorerZone[] = [
   {
     id: 'arrival',
     label: 'Arrival',
+    camera: { zoom: 1.5, x: 0.5, y: 0.72 },
     title: 'The arrival',
     summary: 'The glass atrium entrance on the Ring Road Interchange frontage.',
     outline: [[43.5, 51.5], [50.5, 48.2], [58, 47.5], [57.2, 84], [45.3, 84]],
     levels: [],
     gallery: [
-      { id: 'atrium-close', label: 'Glass atrium', description: 'The faceted glass atrium that marks the main entrance.', image: `${A}/renders/aureum-glass-atrium-close.jpg`, imageAlt: 'Close view of the Aureum glass atrium' },
-      { id: 'main-road', label: 'From the main road', description: 'Aureum seen from the main road at the Ring Road Interchange.', image: `${A}/renders/aureum-main-road-view.jpg`, imageAlt: 'Aureum from the main road' },
-      { id: 'front-day', label: 'The front by day', description: 'The full front of the mall, residences and hotel in daylight.', image: `${A}/renders/aureum-exterior-day-wide.jpg`, imageAlt: 'Aureum front elevation by day' },
-      { id: 'atrium-aerial', label: 'From above', description: 'An aerial view of the atrium and the drop-off.', image: `${A}/renders/aureum-glass-atrium-aerial.jpg`, imageAlt: 'Aerial view of the Aureum atrium and drop-off' },
+      { id: 'atrium-close', spot: [52.5, 79], sub: 'Main entrance', label: 'Glass atrium', description: 'The faceted glass atrium that marks the main entrance.', image: `${A}/renders/aureum-glass-atrium-close.jpg`, imageAlt: 'Close view of the Aureum glass atrium' },
+      { id: 'main-road', spot: [40, 82.5], sub: 'Ring Road frontage', label: 'From the main road', description: 'Aureum seen from the main road at the Ring Road Interchange.', image: `${A}/renders/aureum-main-road-view.jpg`, imageAlt: 'Aureum from the main road' },
+      { id: 'front-day', sub: 'Full elevation', label: 'The front by day', description: 'The full front of the mall, residences and hotel in daylight.', image: `${A}/renders/aureum-exterior-day-wide.jpg`, imageAlt: 'Aureum front elevation by day' },
+      { id: 'atrium-aerial', spot: [56, 51], sub: 'Atrium and drop-off', label: 'From above', description: 'An aerial view of the atrium and the drop-off.', image: `${A}/renders/aureum-glass-atrium-aerial.jpg`, imageAlt: 'Aerial view of the Aureum atrium and drop-off' },
     ],
     link: { label: 'Location', href: '/location' },
   },
   {
     id: 'hotel',
     label: 'Hotel',
+    camera: { zoom: 1.5, x: 0.68, y: 0.4 },
     title: 'Aureum Hotel',
     summary: 'A luxury hotel with its own entrance lobby, beside the residential tower.',
     outline: [[50.8, 24.5], [54.5, 22.3], [73.5, 29.5], [73.5, 51], [58, 47.5], [50.8, 50]],
     levels: [{ name: 'Entrance', detail: 'Its own lobby, separate from the mall and residences' }],
     gallery: [
-      { id: 'hotel-evening', label: 'The hotel at dusk', description: 'The hotel block sits to the right of the residences, above the mall, with its own entrance lobby.', image: `${A}/renders/aureum-exterior-evening.jpg`, imageAlt: 'Aureum hotel block at dusk' },
-      { id: 'hotel-day', label: 'The hotel by day', description: 'The full front, with the hotel beside the residential tower.', image: `${A}/renders/aureum-exterior-day-wide.jpg`, imageAlt: 'Aureum front with the hotel block by day' },
+      { id: 'hotel-evening', spot: [63, 36], sub: 'Hotel block', label: 'The hotel at dusk', description: 'The hotel block sits to the right of the residences, above the mall, with its own entrance lobby.', image: `${A}/renders/aureum-exterior-evening.jpg`, imageAlt: 'Aureum hotel block at dusk' },
+      { id: 'hotel-day', spot: [81, 76], sub: 'Hotel entrance', label: 'The hotel by day', description: 'The full front, with the hotel beside the residential tower.', image: `${A}/renders/aureum-exterior-day-wide.jpg`, imageAlt: 'Aureum front with the hotel block by day' },
     ],
     link: { label: 'Ask about the hotel', href: '/contact' },
     note: 'The hotel is planned and subject to developer confirmation.',
