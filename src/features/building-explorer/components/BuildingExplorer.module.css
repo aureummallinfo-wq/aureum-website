@@ -545,6 +545,8 @@
   width: clamp(250px, 23cqi, 300px);
   padding: 18px 20px 16px;
   border-radius: var(--radius);
+  /* Near-solid, so the lit sign on the tower behind does not show through the price. */
+  background: rgb(18 15 12 / 92%);
   transform: translateY(-50%);
   transition: top 520ms var(--ease-out);
 }
@@ -591,6 +593,17 @@
   color: var(--muted);
   font-size: 0.78rem;
   line-height: 1.55;
+}
+
+.floorCardPrice {
+  margin: -4px 0 12px;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.floorCardPrice strong {
+  color: var(--bronze);
+  font-size: 0.95rem;
 }
 
 .floorCardAction {
@@ -888,12 +901,18 @@
 
 .planArea {
   position: relative;
+  display: grid;
   width: min(100%, 880px);
+  place-items: center;
   perspective: 1400px;
 }
 
+/* The box has the image's own shape, so hotspots given in % of the image land on their rooms. */
 .cutawayImage {
+  --cutaway-ratio: 1;
   position: relative;
+  max-width: 100%;
+  aspect-ratio: var(--cutaway-ratio);
   height: clamp(420px, calc(var(--explorer-height) - 260px), 700px);
   animation: planArrive 1100ms var(--ease-out) 120ms both;
 }
@@ -938,8 +957,8 @@
 /* Interior lights that come on as the slider moves towards night. */
 .cutawayLights i {
   position: absolute;
-  top: var(--hotspot-y);
-  left: var(--hotspot-x);
+  top: calc(50% + (var(--hotspot-y) - 50%) * var(--plan-zoom, 1));
+  left: calc(50% + (var(--hotspot-x) - 50%) * var(--plan-zoom, 1));
   width: 34%;
   aspect-ratio: 1;
   border-radius: 50%;
@@ -956,8 +975,8 @@
   --hotspot-y: 50%;
   position: absolute;
   z-index: 4;
-  top: var(--hotspot-y);
-  left: var(--hotspot-x);
+  top: calc(50% + (var(--hotspot-y) - 50%) * var(--plan-zoom, 1));
+  left: calc(50% + (var(--hotspot-x) - 50%) * var(--plan-zoom, 1));
   display: grid;
   width: 38px;
   height: 38px;
@@ -1007,7 +1026,7 @@
   display: grid;
   width: 230px;
   gap: 4px;
-  padding: 14px 16px;
+  padding: 8px 8px 14px;
   border-radius: 16px;
   background: var(--glass-strong);
   color: var(--cream);
@@ -1026,24 +1045,60 @@
   transform: translate(6px, -50%);
 }
 
+.markerThumb {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  background: #1a1612;
+}
+
+.markerThumb img {
+  object-fit: cover;
+  transform: scale(1.08);
+  transition: transform 900ms var(--ease-out);
+}
+
+.roomMarker:hover .markerThumb img,
+.roomMarker:focus-visible .markerThumb img {
+  transform: scale(1);
+}
+
 .markerTip strong {
+  padding: 0 8px;
   font-size: 0.92rem;
   font-weight: 700;
 }
 
-.markerTip > span {
+.markerTip > span:not(.markerThumb) {
+  padding: 0 8px;
   color: var(--muted);
   line-height: 1.5;
 }
 
 .markerTip em {
   margin-top: 4px;
+  padding: 0 8px;
   color: var(--bronze);
   font-size: 0.6rem;
   font-style: normal;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+}
+
+/* Inside the tilted plan a backdrop blur renders unreliably, so the tip uses a near-solid fill instead. */
+.cutawayImage .markerTip {
+  background: rgb(18 15 12 / 94%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* While one marker is open, the others drop below its preview card. */
+.cutawayImage:has(.roomMarker:hover) .roomMarker:not(:hover),
+.cutawayImage:has(.roomMarker:focus-visible) .roomMarker:not(:focus-visible) {
+  z-index: 3;
 }
 
 .roomMarker:hover .markerTip,
@@ -1098,8 +1153,172 @@
   font-variant-numeric: tabular-nums;
 }
 
-.unitPanel .ghostPill {
+.unitIdeal {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+
+.unitActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.unitPanel .unitActions > * {
+  justify-self: stretch;
+  padding: 0 8px;
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.wholeFloorPill {
+  position: absolute;
+  z-index: 20;
+  top: calc(clamp(72px, 9cqi, 96px) + 52px);
+  left: clamp(18px, 3.6cqi, 48px);
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  border: 1px solid var(--glass-line);
+  border-radius: 999px;
+  color: var(--cream);
+  background: rgb(20 17 14 / 62%);
+  cursor: pointer;
+  font-size: 0.74rem;
+  font-weight: 600;
+  transition: border-color 220ms ease, background 220ms ease;
+}
+
+.wholeFloorPill:hover,
+.wholeFloorPill:focus-visible {
+  border-color: rgb(255 236 200 / 60%);
+  background: rgb(36 30 24 / 80%);
+}
+
+/*
+ * The 2D floor plans are flat drawings on a wide black sheet. Zoom in on the drawing, let the black
+ * sheet melt into the stage (lighten blend), and skip the 3D lighting grade.
+ */
+.cutawayImage[data-visual='plan'] {
+  --plan-zoom: 1.3;
+}
+
+.cutawayImage[data-visual='plan'] > img {
+  filter: brightness(calc(1 - var(--night) * 0.28));
+  mix-blend-mode: lighten;
+  transform: scale(var(--plan-zoom));
+}
+
+.cutawayImage[data-visual='plan'] .cutawayLights {
+  display: none;
+}
+
+.planBadge {
+  position: absolute;
+  z-index: 5;
+  top: -4px;
+  left: 50%;
+  padding: 5px 11px;
+  border: 1px solid var(--glass-line);
+  border-radius: 999px;
+  color: var(--muted);
+  background: rgb(18 15 12 / 80%);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.markerTip .markerSize {
+  padding: 0 8px;
+  color: var(--bronze);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+/* ---------- Whole-floor plan ---------- */
+
+/* The floor picker sits above the stage, so hide it while the plan covers the stage. */
+.explorer:has(.plateLayer) .floorSelectSlot {
+  visibility: hidden;
+}
+
+.plateLayer {
+  position: absolute;
+  z-index: 60;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(70px, 8cqi, 96px) clamp(14px, 4cqi, 64px) clamp(18px, 3cqi, 40px);
+}
+
+.plateDialog {
+  position: relative;
+  display: grid;
+  width: min(100%, 1100px);
+  max-height: 100%;
+  padding: 10px;
+  border: 1px solid var(--glass-line);
+  border-radius: 26px;
+  background: rgb(22 19 16 / 92%);
+  animation: dialogIn 640ms var(--ease-out) both;
+}
+
+.plateImage {
+  position: relative;
   width: 100%;
+  max-height: calc(var(--explorer-height) - 300px);
+  overflow: hidden;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.plateImage img {
+  object-fit: contain;
+}
+
+.plateFooter {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px 8px 6px;
+}
+
+.plateFooter div {
+  display: grid;
+  gap: 4px;
+}
+
+.plateFooter small {
+  color: var(--muted);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.plateFooter strong {
+  font-size: 1.15rem;
+}
+
+.plateFooter span {
+  max-width: 70ch;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.plateFooter .roomClose {
+  position: static;
+  flex: 0 0 auto;
 }
 
 .timeSlider {
@@ -1425,6 +1644,14 @@
   font-weight: 700;
 }
 
+.roomCaption strong em {
+  margin-left: 10px;
+  color: var(--bronze);
+  font-size: 0.6em;
+  font-style: normal;
+  font-weight: 600;
+}
+
 .roomCaption span {
   color: var(--muted);
   font-size: 0.82rem;
@@ -1494,8 +1721,9 @@
     display: none;
   }
 
+  /* Clear of the site's floating WhatsApp button. */
   .apartmentStage .timeSlider {
-    right: clamp(18px, 3.6cqi, 48px);
+    right: 190px;
     left: auto;
     transform: none;
   }
@@ -1514,7 +1742,8 @@
     padding: 14px 14px 0;
   }
 
-  .explorerBrand small {
+  /* The step pills need the room; the logo alone carries the brand. */
+  .explorerBrand > div {
     display: none;
   }
 
@@ -1632,10 +1861,20 @@
 
   .unitTabs {
     align-self: flex-start;
+    flex-wrap: wrap;
+    border-radius: 20px;
+  }
+
+  .wholeFloorPill {
+    position: relative;
+    top: auto;
+    left: auto;
+    align-self: flex-start;
   }
 
   .cutawayImage {
-    height: min(380px, 96cqi);
+    width: min(100%, calc(400px * var(--cutaway-ratio)));
+    height: auto;
   }
 
   .roomMarker {
@@ -1648,11 +1887,11 @@
   }
 
   .unitFacts {
-    grid-template-columns: 1fr 1fr;
-    column-gap: 16px;
+    grid-template-columns: 1fr;
   }
 
-  .timeSlider {
+  .apartmentStage .timeSlider {
+    right: auto;
     margin-top: 30px;
   }
 
@@ -1685,6 +1924,7 @@
   .floorSelectMenu,
   .roomScrim,
   .roomDialog,
+  .plateDialog,
   .roomPan,
   .dragHint,
   .swapIn {
