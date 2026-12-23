@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { forwardRef, type CSSProperties } from 'react';
+import { formatLakhCrore, unitsForTables } from '@/features/payment-plans/units';
 import {
   EXPLORER_FLOORS,
   EXPLORER_TOWER,
@@ -27,6 +28,14 @@ type BuildingStageProps = {
   /** True while the picture viewer is open on top. */
   inert?: boolean;
 };
+
+/** Price and size range of every home on the residential floors, straight from the price list. */
+const APARTMENTS = unitsForTables(['apartments']);
+const FROM_PRICE = Math.min(...APARTMENTS.map((unit) => unit.row.totalPrice));
+const SIZE_RANGE = [
+  Math.min(...APARTMENTS.map((unit) => unit.row.sizeSqFt)),
+  Math.max(...APARTMENTS.map((unit) => unit.row.sizeSqFt)),
+].map((value) => new Intl.NumberFormat('en-PK').format(value)).join('–');
 
 const pct = (value: number) => `${Math.round(value * 100) / 100}%`;
 const T = EXPLORER_TOWER;
@@ -184,7 +193,8 @@ export const BuildingStage = forwardRef<HTMLDivElement, BuildingStageProps>(func
               <strong key={selectedFloor}>{selectedFloor}</strong>
               <span>Residences &amp; offices</span>
             </div>
-            <p className={styles.floorCardMeta}>Studio · 426 sq ft&ensp;·&ensp;2 Bed · 1,103 sq ft<br />Representative upper-level layout</p>
+            <p className={styles.floorCardMeta}>Studio to Signature Glass<br />{SIZE_RANGE} sq ft</p>
+            <p className={styles.floorCardPrice}>From <strong>PKR {formatLakhCrore(FROM_PRICE)}</strong></p>
             <button className={styles.floorCardAction} type="button" onClick={onFloorOpen}>
               <i aria-hidden="true" />On request · Click to enter
             </button>

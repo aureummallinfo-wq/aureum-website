@@ -143,7 +143,7 @@ export function RoomStage({ kicker, scenes, index, reducedMotion, onMove, onClos
           <div className={styles.roomCaption} aria-live="polite">
             <small>{kicker} · {number}</small>
             <p className={styles.swapIn} key={room.id}>
-              <strong>{room.label}</strong>
+              <strong>{room.label}{room.size ? <em>{room.size}</em> : null}</strong>
               <span>{room.description}</span>
             </p>
           </div>

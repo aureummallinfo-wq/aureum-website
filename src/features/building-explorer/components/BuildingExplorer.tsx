@@ -218,6 +218,7 @@ export function BuildingExplorer() {
         ) : (
           <ApartmentStage
             ref={stageRef}
+            floor={selectedFloor}
             residence={residence}
             pricedUnit={pricedUnit}
             timeOfDay={timeOfDay}
