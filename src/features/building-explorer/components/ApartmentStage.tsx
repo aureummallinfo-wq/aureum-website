@@ -6,14 +6,20 @@ import { forwardRef, useEffect, useRef, useState, type CSSProperties } from 'rea
 import { calcHref, formatPKR, formatSqFt, type PricedUnit } from '@/features/payment-plans/units';
 import { APARTMENT_TYPES } from '@/lib/project-facts';
 import { SITE } from '@/lib/site';
-import { EXPLORER_FLOOR_PLATE, EXPLORER_RESIDENCES, type ExplorerResidence } from '../experience-data';
+import { APARTMENT_TERMS, CATEGORY_CHARGE_NOTE, EXPLORER_FLOOR_PLATE, EXPLORER_RESIDENCES, type ExplorerResidence } from '../experience-data';
+import { HOME_PLANS } from '../home-plans';
+import { homesPerFloor, RESIDENCE_SIZES, unitNumbers, type ResidenceSize } from '../residence-sizes';
+import { ContactLine } from './ContactLine';
 import { TimeSlider } from './TimeSlider';
 import styles from './BuildingExplorer.module.css';
 
 type ApartmentStageProps = {
   floor: number;
   residence: ExplorerResidence;
-  pricedUnit: PricedUnit;
+  size: ResidenceSize;
+  onSizeChange: (sqFt: number) => void;
+  /** Missing for sizes the price list does not price; the sales team quotes those. */
+  pricedUnit?: PricedUnit;
   /** 0 is golden hour, 1 is night. */
   timeOfDay: number;
   onTimeOfDayChange: (value: number) => void;
@@ -24,9 +30,9 @@ type ApartmentStageProps = {
 };
 
 /** A WhatsApp enquiry that already names the floor and home, so sales can answer without a back-and-forth. */
-function enquiryHref(floor: number, residence: ExplorerResidence, unit: PricedUnit) {
-  const category = unit.row.unitCategory ? ` (${unit.row.unitCategory.toLowerCase()} category)` : '';
-  const message = `Hi Aureum team, I'm interested in a ${formatSqFt(unit.row.sizeSqFt)} ${residence.title.toLowerCase()}${category} on floor ${floor}. Please share availability and the payment plan.`;
+function enquiryHref(floor: number, title: string, size: ResidenceSize, unit?: PricedUnit) {
+  const category = unit?.row.unitCategory && !size.glass ? ` (${unit.row.unitCategory.toLowerCase()} category)` : '';
+  const message = `Hi Aureum team, I'm interested in a ${formatSqFt(size.sqFt)} ${title.toLowerCase()}${category} on floor ${floor}. Please share availability and the payment plan.`;
   return `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
@@ -66,13 +72,25 @@ function FloorPlateDialog({ floor, onClose }: { floor: number; onClose: () => vo
 }
 
 export const ApartmentStage = forwardRef<HTMLDivElement, ApartmentStageProps>(function ApartmentStage(
-  { floor, residence, pricedUnit, timeOfDay, onTimeOfDayChange, inert, onResidenceChange, onRoomOpen },
+  { floor, residence, size, onSizeChange, pricedUnit, timeOfDay, onTimeOfDayChange, inert, onResidenceChange, onRoomOpen },
   ref,
 ) {
   const [plateOpen, setPlateOpen] = useState(false);
   const plateButtonRef = useRef<HTMLButtonElement>(null);
   const type = APARTMENT_TYPES.find((item) => item.id === residence.typeId);
-  const isPlan = residence.visual === 'plan';
+  const [showPlan, setShowPlan] = useState(false);
+  const isDrawnSize = size.sqFt === residence.layoutSqFt;
+  const homePlan = HOME_PLANS[size.sqFt];
+  // The drawn size opens on its cutaway and can switch to its plan; every other size shows its own plan.
+  const canSwitch = isDrawnSize && residence.visual === '3d' && Boolean(homePlan);
+  const activePlan = homePlan && (!isDrawnSize || (canSwitch && showPlan)) ? homePlan : undefined;
+  const visual = activePlan ? 'home-plan' : residence.visual;
+  const markers = residence.rooms.map((room, index) => {
+    const spot = activePlan?.spots[index];
+    return { room, x: spot?.[0] ?? room.hotspot.x, y: spot?.[1] ?? room.hotspot.y };
+  });
+  const sizes = RESIDENCE_SIZES[residence.id];
+  const title = size.glass ? 'Signature Glass Apartment' : residence.title;
 
   return (
     <div
@@ -95,7 +113,7 @@ export const ApartmentStage = forwardRef<HTMLDivElement, ApartmentStageProps>(fu
             onClick={() => onResidenceChange(unit.id)}
           >
             {unit.label}
-            <small>{formatSqFt(unit.sizeSqFt)}</small>
+            <small>{homesPerFloor(unit.id)} per floor</small>
           </button>
         ))}
       </div>
@@ -110,30 +128,30 @@ export const ApartmentStage = forwardRef<HTMLDivElement, ApartmentStageProps>(fu
         <div className={styles.roofLift} aria-hidden="true" key={`roof-${residence.id}`} />
         <div
           className={styles.cutawayImage}
-          data-visual={residence.visual}
-          key={residence.id}
-          style={{ '--cutaway-ratio': residence.cutawayRatio } as CSSProperties}
+          data-visual={visual}
+          key={`${residence.id}-${activePlan?.image ?? 'cutaway'}`}
+          style={{ '--cutaway-ratio': activePlan?.ratio ?? residence.cutawayRatio } as CSSProperties}
         >
           <Image
-            src={residence.cutaway}
-            alt={residence.cutawayAlt}
+            src={activePlan?.image ?? residence.cutaway}
+            alt={activePlan ? `Floor plan of the ${formatSqFt(size.sqFt)} Aureum ${title.toLowerCase()}, with room sizes` : residence.cutawayAlt}
             fill
             sizes="(max-width: 760px) 94vw, 62vw"
           />
           <div className={styles.cutawayLights} aria-hidden="true">
-            {residence.rooms.map((room) => (
-              <i key={room.id} style={{ '--hotspot-x': `${room.hotspot.x}%`, '--hotspot-y': `${room.hotspot.y}%` } as CSSProperties} />
+            {markers.map(({ room, x, y }) => (
+              <i key={room.id} style={{ '--hotspot-x': `${x}%`, '--hotspot-y': `${y}%` } as CSSProperties} />
             ))}
           </div>
-          {residence.rooms.map((room, index) => {
+          {markers.map(({ room, x, y }, index) => {
             const number = String(index + 1).padStart(2, '0');
             return (
               <button
                 className={styles.roomMarker}
                 type="button"
                 key={room.id}
-                data-side={room.hotspot.x > 60 ? 'left' : 'right'}
-                style={{ '--hotspot-x': `${room.hotspot.x}%`, '--hotspot-y': `${room.hotspot.y}%` } as CSSProperties}
+                data-side={x > 60 ? 'left' : 'right'}
+                style={{ '--hotspot-x': `${x}%`, '--hotspot-y': `${y}%` } as CSSProperties}
                 aria-label={`Open room ${number}: ${room.label}`}
                 onClick={() => onRoomOpen(index)}
               >
@@ -143,34 +161,58 @@ export const ApartmentStage = forwardRef<HTMLDivElement, ApartmentStageProps>(fu
                     <Image src={room.image} alt="" fill sizes="240px" />
                   </span>
                   <strong>{number} · {room.label}</strong>
-                  {room.size ? <small className={styles.markerSize}>{room.size}</small> : null}
+                  {room.size && isDrawnSize ? <small className={styles.markerSize}>{room.size}</small> : null}
                   <span>{room.description}</span>
                   <em>Click to open · Look around</em>
                 </span>
               </button>
             );
           })}
-          {isPlan ? <span className={styles.planBadge}>Approved plan · room sizes</span> : null}
+          {visual !== '3d' ? <span className={styles.planBadge}>{formatSqFt(size.sqFt)} plan · room sizes</span> : null}
         </div>
       </div>
 
       <aside className={styles.unitPanel}>
         <p className={styles.cardIndex}>
           Floor {floor}
-          {pricedUnit.row.unitCategory ? ` · ${pricedUnit.row.unitCategory} category` : ''}
+          {pricedUnit?.row.unitCategory ? ` · ${pricedUnit.row.unitCategory} category` : ''}
         </p>
-        <h2 className={styles.swapIn} key={`${residence.id}-title`}>{residence.title}</h2>
+        <h2 className={styles.swapIn} key={title}>{title}</h2>
         {type ? <p className={styles.unitIdeal}>Ideal for {type.idealFor.charAt(0).toLowerCase()}{type.idealFor.slice(1)}</p> : null}
+        <div className={styles.sizeChips} role="group" aria-label="Choose a size in square feet">
+          {sizes.map((item) => (
+            <button key={item.sqFt} type="button" aria-pressed={item.sqFt === size.sqFt} onClick={() => onSizeChange(item.sqFt)}>
+              {item.sqFt.toLocaleString('en-PK')}
+            </button>
+          ))}
+          <span aria-hidden="true">sq ft</span>
+        </div>
+        {canSwitch ? (
+          <div className={styles.viewSwitch} role="group" aria-label="Choose a view of the home">
+            <button type="button" aria-pressed={!showPlan} onClick={() => setShowPlan(false)}>3D view</button>
+            <button type="button" aria-pressed={showPlan} onClick={() => setShowPlan(true)}>Floor plan</button>
+          </div>
+        ) : null}
         <dl className={styles.unitFacts}>
-          <div><dt>Size</dt><dd>{formatSqFt(pricedUnit.row.sizeSqFt)}</dd></div>
-          <div><dt>Price</dt><dd>{formatPKR(pricedUnit.row.totalPrice)}</dd></div>
-          <div><dt>Rate</dt><dd>{formatPKR(pricedUnit.row.ratePerSqFt)} / sq ft</dd></div>
-          <div><dt>Booking</dt><dd>{formatPKR(pricedUnit.row.booking)}</dd></div>
-          <div><dt>Monthly</dt><dd>{formatPKR(pricedUnit.row.monthlyInstallment)}</dd></div>
+          <div><dt>{size.units.length > 1 ? 'Units' : 'Unit'}</dt><dd>{unitNumbers(floor, size.units)}</dd></div>
+          {size.rooms.map(([name, dimensions]) => (
+            <div key={name}><dt>{name}</dt><dd>{dimensions}</dd></div>
+          ))}
+          <div><dt>Price</dt><dd>{pricedUnit ? `From ${formatPKR(pricedUnit.row.totalPrice)}` : 'On request'}</dd></div>
+          {pricedUnit ? (
+            <>
+              <div><dt>Booking 10%</dt><dd>{formatPKR(pricedUnit.row.booking)}</dd></div>
+              <div><dt>Confirmation 15%</dt><dd>{formatPKR(pricedUnit.row.confirmation)}</dd></div>
+              <div><dt>55 monthly × 1%</dt><dd>{formatPKR(pricedUnit.row.monthlyInstallment)}</dd></div>
+              <div><dt>Completion 20%</dt><dd>{formatPKR(pricedUnit.row.completion)}</dd></div>
+            </>
+          ) : null}
         </dl>
+        <p className={styles.unitTerms}>{pricedUnit ? '' : '10% booking, 15% confirmation, 55 monthly instalments of 1%, 20% on completion. '}{CATEGORY_CHARGE_NOTE} {APARTMENT_TERMS}</p>
+        <ContactLine />
         <div className={styles.unitActions}>
-          <Link className={styles.ghostPill} href={`/payment-plans/apartments${calcHref(pricedUnit.id)}`}>Payment plan</Link>
-          <a className={styles.enterPill} href={enquiryHref(floor, residence, pricedUnit)} target="_blank" rel="noopener noreferrer">Enquire</a>
+          <Link className={styles.ghostPill} href={`/payment-plans/apartments${pricedUnit ? calcHref(pricedUnit.id) : ''}`}>Payment plan</Link>
+          <a className={styles.enterPill} href={enquiryHref(floor, title, size, pricedUnit)} target="_blank" rel="noopener noreferrer">Enquire</a>
         </div>
       </aside>
 

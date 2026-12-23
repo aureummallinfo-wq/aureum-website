@@ -11,6 +11,8 @@ import {
   type ExplorerCategory,
   type ExplorerFloor,
 } from '../experience-data';
+import { ALL_SIZES, homesPerFloor } from '../residence-sizes';
+import { ContactLine } from './ContactLine';
 import { TimeSlider } from './TimeSlider';
 import styles from './BuildingExplorer.module.css';
 
@@ -29,12 +31,12 @@ type BuildingStageProps = {
   inert?: boolean;
 };
 
-/** Price and size range of every home on the residential floors, straight from the price list. */
+/** Starting price from the price list, and the size range of every home on the residential floors. */
 const APARTMENTS = unitsForTables(['apartments']);
 const FROM_PRICE = Math.min(...APARTMENTS.map((unit) => unit.row.totalPrice));
 const SIZE_RANGE = [
-  Math.min(...APARTMENTS.map((unit) => unit.row.sizeSqFt)),
-  Math.max(...APARTMENTS.map((unit) => unit.row.sizeSqFt)),
+  Math.min(...ALL_SIZES.map((size) => size.sqFt)),
+  Math.max(...ALL_SIZES.map((size) => size.sqFt)),
 ].map((value) => new Intl.NumberFormat('en-PK').format(value)).join('–');
 
 const pct = (value: number) => `${Math.round(value * 100) / 100}%`;
@@ -195,7 +197,7 @@ export const BuildingStage = forwardRef<HTMLDivElement, BuildingStageProps>(func
               <strong key={selectedFloor}>{selectedFloor}</strong>
               <span>Residences &amp; offices</span>
             </div>
-            <p className={styles.floorCardMeta}>Studio to Signature Glass<br />{SIZE_RANGE} sq ft</p>
+            <p className={styles.floorCardMeta}>Studio to Signature Glass<br />{SIZE_RANGE} sq ft<br />{homesPerFloor('studio')} studios · {homesPerFloor('one-bedroom')} one-beds · {homesPerFloor('two-bedroom', 'two-bedroom-inner')} two-beds</p>
             <p className={styles.floorCardPrice}>From <strong>PKR {formatLakhCrore(FROM_PRICE)}</strong></p>
             <button className={styles.floorCardAction} type="button" onClick={onFloorOpen}>
               <i aria-hidden="true" />On request · Click to enter
@@ -246,6 +248,7 @@ export const BuildingStage = forwardRef<HTMLDivElement, BuildingStageProps>(func
             </ul>
           ) : null}
           {zone.note ? <p className={styles.zoneNote}>{zone.note}</p> : null}
+          <ContactLine />
           <div className={styles.zoneActions}>
             {zone.gallery.length ? (
               <button className={styles.enterPill} type="button" onClick={() => onSceneOpen(0)}>View {zone.gallery.length} pictures</button>
