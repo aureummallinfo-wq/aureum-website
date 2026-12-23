@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { PRICED_UNITS } from '@/features/payment-plans/units';
 import { EXPLORER_RESIDENCES, EXPLORER_ZONES, type ExplorerCategory, type ExplorerResidence } from '../experience-data';
+import { RESIDENCE_SIZES } from '../residence-sizes';
 import { ApartmentStage } from './ApartmentStage';
 import { BuildingStage } from './BuildingStage';
 import { ExplorerIntro } from './ExplorerIntro';
@@ -38,6 +39,8 @@ export function BuildingExplorer() {
   const [view, setView] = useState<ExplorerView>('building');
   const [selectedFloor, setSelectedFloor] = useState(10);
   const [residenceId, setResidenceId] = useState<ExplorerResidence['id']>('studio');
+  // Chosen size within the residence type; falls back to the size drawn in the cutaway.
+  const [sizeSqFt, setSizeSqFt] = useState<number | null>(null);
   const [roomIndex, setRoomIndex] = useState(0);
   const [timeOfDay, setTimeOfDay] = useState(0.35);
   const [category, setCategory] = useState<ExplorerCategory>('residences');
@@ -52,11 +55,16 @@ export function BuildingExplorer() {
     () => EXPLORER_RESIDENCES.find((item) => item.id === residenceId) ?? EXPLORER_RESIDENCES[0],
     [residenceId],
   );
-  const pricedUnit = useMemo(
-    () => PRICED_UNITS.find((item) => item.id === residence.priceUnitId),
-    [residence.priceUnitId],
-  );
+  const sizes = RESIDENCE_SIZES[residence.id];
+  const size = sizes.find((item) => item.sqFt === sizeSqFt)
+    ?? sizes.find((item) => item.sqFt === residence.layoutSqFt)
+    ?? sizes[0];
+  const pricedUnit = PRICED_UNITS.find((item) => item.id === size.priceUnitId);
   const room = residence.rooms[roomIndex] ?? residence.rooms[0];
+  // Printed room sizes belong to the drawn layout, so the viewer drops them for the other sizes.
+  const viewerRooms = size.sqFt === residence.layoutSqFt
+    ? residence.rooms
+    : residence.rooms.map((item) => ({ ...item, size: undefined }));
   // The room viewer opens over the residence, so the stage underneath only changes between these two.
   const stageView = view === 'room' ? 'layout' : view;
 
@@ -149,7 +157,7 @@ export function BuildingExplorer() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [goBack, moveRoom, sceneIndex, view, zone]);
 
-  if (!pricedUnit || !room) return null;
+  if (!room) return null;
 
   const currentStep = STEP_LABELS.findIndex((item) => item.id === view);
   const subtitle = view === 'building'
@@ -220,12 +228,15 @@ export function BuildingExplorer() {
             ref={stageRef}
             floor={selectedFloor}
             residence={residence}
+            size={size}
+            onSizeChange={setSizeSqFt}
             pricedUnit={pricedUnit}
             timeOfDay={timeOfDay}
             onTimeOfDayChange={setTimeOfDay}
             inert={view === 'room'}
             onResidenceChange={(id) => {
               setResidenceId(id);
+              setSizeSqFt(null);
               setRoomIndex(0);
             }}
             onRoomOpen={(index) => {
@@ -250,7 +261,7 @@ export function BuildingExplorer() {
       {view === 'room' ? (
         <RoomStage
           kicker={`Floor ${selectedFloor} · ${residence.title} · Room`}
-          scenes={residence.rooms}
+          scenes={viewerRooms}
           index={roomIndex}
           reducedMotion={reducedMotion}
           onMove={moveRoom}

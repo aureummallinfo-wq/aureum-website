@@ -2404,3 +2404,148 @@
   object-position: 50% 45%;
   animation: introRise 900ms var(--ease-out) backwards;
 }
+
+/* Sizes within a residence type, terms and the named contact. */
+.sizeChips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.viewSwitch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.sizeChips button,
+.viewSwitch button {
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 4%);
+  color: var(--cream);
+  font: 600 0.72rem/1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.sizeChips button:hover,
+.viewSwitch button:hover {
+  border-color: rgb(255 255 255 / 40%);
+}
+
+.sizeChips button[aria-pressed='true'],
+.viewSwitch button[aria-pressed='true'] {
+  border-color: var(--cream);
+  background: var(--cream);
+  color: #1a1611;
+}
+
+.sizeChips span,
+.unitTerms,
+.contactLine {
+  color: var(--muted);
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+
+.unitPanel {
+  max-height: calc(100% - 206px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.unitPanel .unitFacts {
+  margin: 10px 0;
+}
+
+.unitPanel .unitFacts div {
+  padding: 5px 0;
+}
+
+.unitPanel .unitFacts dt {
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.unitPanel .unitFacts dd {
+  font-size: 0.76rem;
+  text-align: right;
+}
+
+.unitTerms {
+  margin: 0 0 8px;
+}
+
+.contactLine {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  margin: 0 0 12px;
+}
+
+.contactLine a {
+  color: var(--cream);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* A home's own floor plan: a light sheet that fits between the unit panel and the stage edge. */
+.cutawayImage[data-visual='home-plan'] {
+  --plan-height: clamp(340px, calc(var(--explorer-height) - 290px), 620px);
+  width: min(max(300px, calc(100cqi - 700px)), calc(var(--plan-height) * var(--cutaway-ratio)));
+  height: auto;
+}
+
+.cutawayImage[data-visual='home-plan'] > img {
+  border-radius: 14px;
+  filter: brightness(calc(1 - var(--night) * 0.28));
+}
+
+.cutawayImage[data-visual='home-plan'] .cutawayLights {
+  display: none;
+}
+
+.cutawayImage[data-visual='home-plan'] .planBadge {
+  top: -34px;
+}
+
+.zoneFacts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.zoneFacts dd {
+  white-space: normal;
+}
+
+@media (max-width: 760px) {
+  .cutawayImage[data-visual='home-plan'] {
+    width: min(100%, calc(400px * var(--cutaway-ratio)));
+    margin-top: 34px;
+  }
+
+  .unitPanel {
+    max-height: none;
+  }
+}
+
+/* Keep the enquiry and picture buttons in reach while a long card scrolls. */
+.unitPanel,
+.zoneCard {
+  padding-bottom: 0;
+}
+
+.unitPanel .unitActions,
+.zoneCard .zoneActions {
+  position: sticky;
+  bottom: 0;
+  margin: 0 -18px;
+  padding: 10px 18px 16px;
+  background: rgb(26 22 18 / 96%);
+}

@@ -1,6 +1,6 @@
 import { D5_VIRTUAL_TOURS } from '@/features/immersive-media/data';
 import { ACCESS } from '@/lib/project-facts';
-import { UNIT_PLANS, type PropertyCategory } from '@/lib/property-data';
+import { formatLakhCrore, formatPKR, startingPrice, unitsForTables } from '@/features/payment-plans/units';
 
 export type ExplorerFloor = {
   number: number;
@@ -37,8 +37,8 @@ export type ExplorerResidence = {
   label: string;
   title: string;
   detail: string;
-  sizeSqFt: number;
-  priceUnitId: string;
+  /** Size of the home drawn in the cutaway. Every size on offer is in RESIDENCE_SIZES. */
+  layoutSqFt: number;
   /** The 3D cutaway where one exists, otherwise the approved 2D floor plan with room sizes. */
   cutaway: string;
   cutawayAlt: string;
@@ -89,9 +89,8 @@ export const EXPLORER_RESIDENCES: readonly ExplorerResidence[] = [
     typeId: 'studio',
     label: 'Studio',
     title: 'Studio Apartment',
-    detail: 'A compact open-plan home with a private bathroom, built-in storage and balcony.',
-    sizeSqFt: 426,
-    priceUnitId: 'apartments-0',
+    detail: 'An entry lobby with kitchenette, a bathroom, one main room and a balcony facing the open-to-sky central atrium.',
+    layoutSqFt: 426,
     cutaway: '/assets/aureum/approved/residences/aureum-studio-cutaway.webp',
     cutawayAlt: 'Representative isometric cutaway of an Aureum studio apartment',
     cutawayRatio: 1800 / 1815,
@@ -108,8 +107,9 @@ export const EXPLORER_RESIDENCES: readonly ExplorerResidence[] = [
       },
       {
         id: 'sleeping-zone',
-        label: 'Sleeping zone',
-        description: 'Built-in wardrobes and a full bedroom setting make the studio feel composed rather than temporary.',
+        label: 'Main room',
+        description: 'One main room holds the bed, built-in wardrobes and seating, with the balcony beyond.',
+        size: '14′0″ × 12′4″',
         image: '/assets/aureum/approved/residences/aureum-bedroom-1.webp',
         imageAlt: 'Aureum apartment bedroom with built-in wardrobes',
         imagePosition: 'center',
@@ -132,8 +132,7 @@ export const EXPLORER_RESIDENCES: readonly ExplorerResidence[] = [
     label: '1 Bed',
     title: 'One-Bedroom Apartment',
     detail: 'A separate bedroom with balcony and bathroom, and a lounge with an open kitchen.',
-    sizeSqFt: 658,
-    priceUnitId: 'apartments-1',
+    layoutSqFt: 658,
     cutaway: '/assets/aureum/approved/floor-plans/aureum-1-bed-apartment-floor-plan.webp',
     cutawayAlt: 'Approved floor plan of the 658 sq ft Aureum one-bedroom apartment, with room sizes',
     cutawayRatio: 1500 / 2120,
@@ -173,8 +172,7 @@ export const EXPLORER_RESIDENCES: readonly ExplorerResidence[] = [
     label: '2 Bed',
     title: 'Two-Bedroom Apartment',
     detail: 'Two bedrooms frame a generous living and dining area designed for family life.',
-    sizeSqFt: 1103,
-    priceUnitId: 'apartments-5',
+    layoutSqFt: 1103,
     cutaway: '/assets/aureum/approved/residences/aureum-two-bed-cutaway.webp',
     cutawayAlt: 'Representative isometric cutaway of an Aureum two-bedroom apartment',
     cutawayRatio: 1800 / 1647,
@@ -212,11 +210,10 @@ export const EXPLORER_RESIDENCES: readonly ExplorerResidence[] = [
   {
     id: 'two-bedroom-inner',
     typeId: 'two-bedroom',
-    label: '2 Bed',
-    title: 'Two-Bedroom Apartment',
-    detail: 'Two bedrooms with their own bathrooms and balconies, a dining area, lounge, kitchen and an extra room marked SQ on the plan.',
-    sizeSqFt: 1381,
-    priceUnitId: 'apartments-4',
+    label: '2 Bed + servant',
+    title: 'Two-Bedroom + Servant Room',
+    detail: 'Two bedrooms with their own bathrooms, a dining area, lounge, kitchen and an 8′ × 8′ servant room with its own bath.',
+    layoutSqFt: 1381,
     cutaway: '/assets/aureum/approved/floor-plans/aureum-2-bed-apartment-floor-plan.webp',
     cutawayAlt: 'Approved floor plan of the 1,381 sq ft Aureum two-bedroom apartment, with room sizes',
     cutawayRatio: 1500 / 2120,
@@ -272,21 +269,22 @@ export type ExplorerZone = {
   facts?: readonly { value: string; label: string }[];
 };
 
-const fmt = (n: number) => n.toLocaleString('en-PK');
-
-/** Size range, lowest rate and payment plan for one category of the published price list. */
-export function priceFacts(category: PropertyCategory, filter: (floor: string) => boolean = () => true) {
-  const units = UNIT_PLANS.filter((u) => u.category === category && u.active && filter(u.floor ?? ''));
-  if (!units.length) return [];
-  const sizes = units.map((u) => u.sizeSqFt);
-  const rates = units.map((u) => u.ratePerSqFt ?? 0).filter(Boolean);
-  const months = Math.max(...units.map((u) => u.installmentCount ?? 0));
-  return [
-    { value: `${fmt(Math.min(...sizes))}–${fmt(Math.max(...sizes))}`, label: 'sq ft' },
-    { value: `PKR ${fmt(Math.min(...rates))}`, label: 'from, per sq ft' },
-    { value: `${units[0].bookingPercent}% + ${months}`, label: 'booking + monthly plan' },
-  ];
+/** Lowest published price in one payment table, the way buyers say it: "PKR 86.0 lakh". */
+function fromPrice(tableId: string) {
+  const price = startingPrice([tableId]);
+  return price ? `PKR ${formatLakhCrore(price)}` : 'On request';
 }
+
+/** Lowest published rate per sq ft in one payment table. */
+function fromRate(tableId: string) {
+  return formatPKR(Math.min(...unitsForTables([tableId]).map((unit) => unit.row.ratePerSqFt)));
+}
+
+/** The contact shown to customers for calls and WhatsApp. */
+export const SALES_CONTACT = { name: 'Mr. Waqas', role: 'CEO', phone: '+92 322 5551121' } as const;
+
+export const CATEGORY_CHARGE_NOTE = 'A 10% category charge applies in addition.';
+export const APARTMENT_TERMS = '4.5-year plan. Indicative possession about 3.5 years, not guaranteed.';
 
 const A = '/assets/aureum/approved';
 const tour = (id: (typeof D5_VIRTUAL_TOURS)[number]['id']) => D5_VIRTUAL_TOURS.find((item) => item.id === id)?.url;
@@ -298,9 +296,13 @@ export const EXPLORER_ZONES: readonly ExplorerZone[] = [
     label: 'Offices',
     camera: { zoom: 1.55, x: 0.22, y: 0.32 },
     title: 'Corporate offices',
-    summary: 'Offices share the upper tower with the apartments, on the 6th to 12th floors.',
+    summary: 'Full-glass corporate offices on floors 6 to 12, facing Lahore Ring Road.',
     outline: [[21.1, 29.6], [23.8, 29.6], [36, 17.5], [50.3, 19.5], [50.3, 50], [23.8, 58], [21.1, 58]],
-    levels: [{ name: 'Floors 6–12', detail: 'Apartments, Signature Glass Apartments and offices' }],
+    levels: [
+      { name: 'Own entrance', detail: 'Separate office entrance lobby and dedicated lifts' },
+      { name: 'Office sizes', detail: 'Ask us for the latest available sizes' },
+      { name: 'Membership', detail: 'Amenities membership for owners, as set out in the purchase agreement' },
+    ],
     gallery: [
       { id: 'office-workspace', spot: [30, 36], sub: '8K 360° view', label: 'Open workspace', description: 'Open-plan workspace for corporate tenants. Open the 360° view to look around in 8K.', image: `${A}/offices/aureum-office-workspace.webp`, imageAlt: 'Aureum open-plan office workspace', tour: tour('office-360') },
       { id: 'office-reception', spot: [34, 50], sub: 'Tenant arrival', label: 'Office reception', description: 'A bright reception and arrival for corporate tenants.', image: `${A}/offices/aureum-office-reception.webp`, imageAlt: 'Aureum corporate office reception' },
@@ -309,7 +311,12 @@ export const EXPLORER_ZONES: readonly ExplorerZone[] = [
       { id: 'business-lounge', sub: 'Shared reception', label: 'Business lounge', description: 'The Aureum Business Lounge reception for tenants and their guests.', image: `${A}/offices/aureum-business-lounge.webp`, imageAlt: 'Aureum Business Lounge reception' },
     ],
     link: { label: 'Corporate offices', href: '/corporate-offices' },
-    facts: priceFacts('corporate_office'),
+    facts: [
+      { value: fromRate('offices'), label: 'per sq ft' },
+      { value: '10% + 15%', label: 'booking, confirmation' },
+      { value: '55 × 1%', label: 'monthly, 20% at end' },
+    ],
+    note: `${CATEGORY_CHARGE_NOTE} ${APARTMENT_TERMS}`,
   },
   {
     id: 'mall',
@@ -319,10 +326,10 @@ export const EXPLORER_ZONES: readonly ExplorerZone[] = [
     summary: 'Four retail levels around a glass atrium, from large-format shops to the food court, playland and trampoline park.',
     outline: [[20.3, 60], [43.5, 51.5], [58, 47.5], [76.5, 58.5], [76.5, 83], [20.5, 83]],
     levels: [
-      { name: 'Third floor', detail: 'Food court, playland and trampoline park', href: '/food-court' },
-      { name: 'Second floor', detail: 'Shops and kiosks around the atrium', href: '/commercial-shops' },
-      { name: 'First floor', detail: 'Shops, kiosks and a grocery store', href: '/commercial-shops/first-floor' },
-      { name: 'Ground floor', detail: 'Large-format retail and the central atrium', href: '/commercial-shops/ground-floor' },
+      { name: 'Third floor', detail: '28 food-court units, most 301 sq ft, beside the playland and trampoline park. 25 ft high', href: '/food-court' },
+      { name: 'Second floor', detail: '57 numbered shops, including small units. 18 ft high', href: '/commercial-shops' },
+      { name: 'First floor', detail: '42 shops, kiosks and a grocery store. 18 ft high', href: '/commercial-shops/first-floor' },
+      { name: 'Ground floor', detail: 'Large-format retail and the central atrium. 26 ft high, prices on request', href: '/commercial-shops/ground-floor' },
       { name: 'Basements', detail: 'Two levels of car and bike parking' },
     ],
     gallery: [
@@ -337,7 +344,12 @@ export const EXPLORER_ZONES: readonly ExplorerZone[] = [
       { id: 'parking', spot: [24, 79], sub: 'Two basements', label: 'Basement parking', description: 'Two basement levels of car and bike parking.', image: `${A}/parking/aureum-basement-parking.webp`, imageAlt: 'Aureum basement parking' },
     ],
     link: { label: 'Shops', href: '/commercial-shops' },
-    facts: priceFacts('commercial_shop'),
+    facts: [
+      { value: fromPrice('first-floor-shops'), label: '1st-floor shops from' },
+      { value: fromPrice('second-floor-shops'), label: '2nd-floor shops from' },
+      { value: fromPrice('food-court'), label: 'food court from' },
+    ],
+    note: `3.5-year plan: 10% booking, 15% confirmation, 42 monthly instalments of 1%, 13% half-yearly, 20% on completion. ${CATEGORY_CHARGE_NOTE} Indicative possession about 2.5 years, not guaranteed. Permitted use is confirmed by the Aureum team.`,
   },
   {
     id: 'arrival',
@@ -346,7 +358,10 @@ export const EXPLORER_ZONES: readonly ExplorerZone[] = [
     title: 'The arrival',
     summary: 'The glass atrium entrance on the Ring Road Interchange frontage.',
     outline: [[43.5, 51.5], [50.5, 48.2], [58, 47.5], [57.2, 84], [45.3, 84]],
-    levels: ACCESS.map((item) => ({ name: item.title, detail: item.detail })),
+    levels: [
+      { name: 'Address', detail: 'Bahria Town Ring Road Interchange, SL-3, Lahore' },
+      ...ACCESS.map((item) => ({ name: item.title, detail: item.detail })),
+    ],
     gallery: [
       { id: 'atrium-close', spot: [52.5, 79], sub: 'Main entrance', label: 'Glass atrium', description: 'The faceted glass atrium that marks the main entrance.', image: `${A}/renders/aureum-glass-atrium-close.jpg`, imageAlt: 'Close view of the Aureum glass atrium' },
       { id: 'glass-crown', sub: 'Looking up', label: 'Under the glass crown', description: 'The faceted glass crown over the atrium, seen from inside.', image: `${A}/mall/aureum-atrium-glass-crown.webp`, imageAlt: 'Inside the Aureum glass crown' },
