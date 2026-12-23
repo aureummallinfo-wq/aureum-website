@@ -35,8 +35,8 @@
   --error:       #b94a48;
 
   /* ── Typography ──────────────────────────────────────── */
-  --font-serif:    'Playfair Display', 'Georgia', 'Times New Roman', serif;
-  --font-sans:     'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif:    var(--font-playfair), 'Playfair Display', 'Georgia', 'Times New Roman', serif;
+  --font-sans:     var(--font-manrope), 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-display:  var(--font-serif);
 
   /* ── Spacing ─────────────────────────────────────────── */

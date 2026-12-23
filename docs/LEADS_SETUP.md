@@ -51,3 +51,7 @@ approved HTTPS origins. The main Aureum website origin is accepted automatically
 
 Events go to `dataLayer` (Google Tag Manager), `gtag` (GA4) and `fbq` (Meta Pixel) whenever those are installed.
 GA4/GTM and the Pixel themselves are not installed yet (Sprint 3, S3-7).
+
+## Duplicate consultation requests
+
+The consultation popup blocks a second request from the same phone number within one hour. The website checks this in memory, and the Google Sheet script checks it again using Apps Script's cache, so the block still works after the website restarts. After updating `docs/lead-webhook-google-sheet.gs` in Apps Script, publish it with Deploy → Manage deployments → Edit → Version: New version so the same `/exec` URL keeps working. Until then the website's in-memory check still applies.

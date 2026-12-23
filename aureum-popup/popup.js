@@ -85,7 +85,7 @@
     '#aureum-lead-popup *{box-sizing:border-box}',
     '#aureum-lead-popup button,#aureum-lead-popup input,#aureum-lead-popup select,#aureum-lead-popup textarea{font:inherit}',
     '.aureum-lp-overlay{position:absolute;inset:0;background:rgba(7,8,18,.82);backdrop-filter:blur(12px) saturate(.82);-webkit-backdrop-filter:blur(12px) saturate(.82);opacity:0;transition:opacity .32s ease}',
-    '.aureum-lp-dialog{position:relative;z-index:1;display:grid;grid-template-columns:minmax(300px,.84fr) minmax(540px,1.46fr);width:min(100%,1040px);max-height:calc(100dvh - 48px);overflow:hidden;border:1px solid rgba(200,169,81,.62);border-radius:16px;background:#fbfaf7;box-shadow:0 38px 110px rgba(0,0,0,.48),0 0 0 1px rgba(255,255,255,.06);opacity:0;transform:translateY(24px) scale(.985);transition:opacity .32s ease,transform .42s cubic-bezier(.16,1,.3,1)}',
+    '.aureum-lp-dialog{position:relative;z-index:1;display:grid;grid-template-columns:minmax(300px,.84fr) minmax(540px,1.46fr);width:min(100%,1080px);max-height:calc(100dvh - 48px);overflow:hidden;border:1px solid rgba(200,169,81,.72);border-radius:20px;background:#fbfaf7;box-shadow:0 48px 140px rgba(0,0,0,.52),0 0 0 1px rgba(255,255,255,.08),0 0 80px rgba(200,169,81,.08);opacity:0;transform:translateY(24px) scale(.985);transition:opacity .32s ease,transform .42s cubic-bezier(.16,1,.3,1)}',
     '#aureum-lead-popup.aureum-lp-open .aureum-lp-overlay{opacity:1}',
     '#aureum-lead-popup.aureum-lp-open .aureum-lp-dialog{opacity:1;transform:translateY(0) scale(1)}',
     '.aureum-lp-visual{position:relative;display:flex;min-height:100%;flex-direction:column;justify-content:space-between;overflow:hidden;padding:36px 32px;color:#fff;background:radial-gradient(circle at 78% 8%,rgba(200,169,81,.16),transparent 30%),linear-gradient(145deg,#0c1024 0%,#171a34 56%,#232643 100%)}',
@@ -103,7 +103,7 @@
     '.aureum-lp-benefits li{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.84);font-size:.875rem}',
     '.aureum-lp-benefits li:before{width:7px;height:7px;flex:0 0 7px;border:1px solid #c8a951;content:"";transform:rotate(45deg)}',
     '.aureum-lp-location{position:relative;z-index:1;margin:28px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.13);color:rgba(255,255,255,.56);font-size:.75rem;letter-spacing:.04em}',
-    '.aureum-lp-form-panel{position:relative;overflow:auto;padding:36px 40px 30px;background:linear-gradient(180deg,#fff 0%,#fbfaf7 100%);overscroll-behavior:contain;scrollbar-color:rgba(200,169,81,.55) transparent;scrollbar-width:thin}',
+    '.aureum-lp-form-panel{position:relative;overflow:auto;padding:42px 44px 34px;background:linear-gradient(180deg,#fff 0%,#faf9f5 100%);overscroll-behavior:contain;scrollbar-color:rgba(200,169,81,.55) transparent;scrollbar-width:thin}',
     '.aureum-lp-form-panel::-webkit-scrollbar{width:7px}.aureum-lp-form-panel::-webkit-scrollbar-thumb{border-radius:99px;background:rgba(200,169,81,.48)}',
     '.aureum-lp-close{position:absolute;z-index:3;top:18px;right:19px;display:grid;width:42px;height:42px;place-items:center;padding:0;border:1px solid rgba(26,26,46,.14);border-radius:50%;color:#1a1a2e;background:rgba(255,255,255,.9);box-shadow:0 8px 22px rgba(22,23,43,.08);cursor:pointer;transition:border-color .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease}',
     '.aureum-lp-close:hover,.aureum-lp-close:focus-visible{border-color:#c8a951;color:#9b7c25;transform:rotate(6deg);outline:none}',
@@ -119,7 +119,7 @@
     '.aureum-lp-label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 7px;color:#27273b;font-size:.875rem;font-weight:750}',
     '.aureum-lp-label small{color:#858592;font-size:.75rem;font-weight:500}',
     '.aureum-lp-required{color:#a47f18}',
-    '.aureum-lp-input,.aureum-lp-select,.aureum-lp-textarea{display:block;width:100%;border:1px solid #d7d5cf;border-radius:8px;color:#1a1a2e;background:#fff;box-shadow:0 1px 0 rgba(26,26,46,.025);transition:border-color .16s ease,box-shadow .16s ease,background .16s ease}',
+    '.aureum-lp-input,.aureum-lp-select,.aureum-lp-textarea{display:block;width:100%;border:1px solid #e0ded8;border-radius:10px;color:#1a1a2e;background:#fff;box-shadow:0 1px 2px rgba(26,26,46,.03);transition:border-color .16s ease,box-shadow .16s ease,background .16s ease}',
     '.aureum-lp-input:hover,.aureum-lp-select:hover,.aureum-lp-textarea:hover{border-color:#bbb6a7}',
     '.aureum-lp-input,.aureum-lp-select{height:49px;padding:0 14px;font-size:.9rem}',
     '.aureum-lp-select{padding-right:38px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'12\' height=\'8\' viewBox=\'0 0 12 8\'%3E%3Cpath fill=\'none\' stroke=\'%23656576\' stroke-width=\'1.5\' d=\'m1 1 5 5 5-5\'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}',
@@ -133,8 +133,8 @@
     '.aureum-lp-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}',
     '.aureum-lp-form-error{display:none;margin:13px 0 0;padding:11px 13px;border-left:3px solid #b42318;border-radius:4px;color:#8f1d14;background:#fff2f0;font-size:.8125rem}',
     '.aureum-lp-form-error.aureum-lp-visible{display:block}',
-    '.aureum-lp-submit{position:relative;display:flex;width:100%;min-height:54px;align-items:center;justify-content:center;gap:10px;margin-top:16px;overflow:hidden;padding:12px 20px;border:1px solid #c8a951;border-radius:8px;color:#fff;background:linear-gradient(135deg,#17182d 0%,#242640 100%);box-shadow:0 10px 24px rgba(26,26,46,.16);cursor:pointer;font-size:.9rem;font-weight:800;letter-spacing:.025em;transition:background .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease}',
-    '.aureum-lp-submit:hover,.aureum-lp-submit:focus-visible{border-color:#d7ba67;background:linear-gradient(135deg,#23253f 0%,#303353 100%);box-shadow:0 13px 28px rgba(26,26,46,.22);transform:translateY(-1px);outline:none}',
+    '.aureum-lp-submit{position:relative;display:flex;width:100%;min-height:56px;align-items:center;justify-content:center;gap:10px;margin-top:20px;overflow:hidden;padding:14px 20px;border:none;border-radius:10px;color:#fff;background:linear-gradient(135deg,#b8941f 0%,#d4af37 50%,#c9a22e 100%);box-shadow:0 8px 24px rgba(200,169,81,.28),0 2px 6px rgba(0,0,0,.08);cursor:pointer;font-size:.9rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;transition:background .18s ease,transform .18s ease,box-shadow .18s ease}',
+    '.aureum-lp-submit:hover,.aureum-lp-submit:focus-visible{background:linear-gradient(135deg,#a6850e 0%,#c9a22e 50%,#b8941f 100%);box-shadow:0 12px 32px rgba(200,169,81,.36),0 2px 8px rgba(0,0,0,.12);transform:translateY(-1px);outline:none}',
     '.aureum-lp-submit:disabled{cursor:wait;opacity:.82;transform:none}',
     '.aureum-lp-spinner{display:none;width:18px;height:18px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:aureum-lp-spin .7s linear infinite}',
     '.aureum-lp-submit.aureum-lp-loading .aureum-lp-spinner{display:block}',
@@ -193,7 +193,7 @@
           '<span class="aureum-lp-gold-line" aria-hidden="true"></span>' +
           '<div class="aureum-lp-logo-shell"><img class="aureum-lp-logo" src="' + escapeHtml(config.logoUrl) + '" alt="Aureum Mall & Residences" width="158" height="158"></div>' +
           '<div class="aureum-lp-visual-copy"><p class="aureum-lp-eyebrow">' + escapeHtml(text.eyebrow) + '</p><h2>' + escapeHtml(text.visualTitle) + '</h2><p class="aureum-lp-visual-subtitle">' + escapeHtml(text.visualSubtitle) + '</p></div>' +
-          '<div><ul class="aureum-lp-benefits"><li>' + escapeHtml(text.benefitPricing) + '</li><li>' + escapeHtml(text.benefitPlans) + '</li><li>' + escapeHtml(text.benefitAvailability) + '</li></ul><p class="aureum-lp-location">' + escapeHtml(text.location) + '</p></div>' +
+          '<p class="aureum-lp-location">' + escapeHtml(text.location) + '</p>' +
         '</aside>' +
         '<div class="aureum-lp-form-panel">' +
           '<button class="aureum-lp-close" type="button" data-aureum-close="button" aria-label="' + escapeHtml(text.close) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>' +
