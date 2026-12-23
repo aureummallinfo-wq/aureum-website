@@ -2,7 +2,7 @@ import Image from 'next/image';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import styles from './HomeHero.module.css';
 
-const HERO_IMAGE = '/assets/aureum/approved/renders/aureum-exterior-evening.jpg';
+const HERO_IMAGE = '/assets/aureum/approved/renders/aureum-exterior-evening.webp';
 
 export function Hero() {
   return (

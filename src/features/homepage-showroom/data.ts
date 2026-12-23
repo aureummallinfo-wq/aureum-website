@@ -110,7 +110,7 @@ export const JOURNEY_TO_AUREUM = [
     meta: 'Sector C / 40 Feet Road · Bahria Town',
     mapX: 93,
     mapY: 17,
-    image: '/assets/aureum/approved/renders/aureum-exterior-day-wide.jpg',
+    image: '/assets/aureum/approved/renders/aureum-exterior-day-wide.webp',
     alt: 'Aureum Mall & Residences during the day, the complete destination',
   },
 ] as const;

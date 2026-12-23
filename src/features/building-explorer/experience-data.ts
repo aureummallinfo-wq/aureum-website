@@ -54,7 +54,7 @@ export type ExplorerResidence = {
  * top seven of them.
  */
 export const EXPLORER_TOWER = {
-  image: '/assets/aureum/approved/renders/aureum-exterior-evening.jpg',
+  image: '/assets/aureum/approved/renders/aureum-exterior-evening.webp',
   imageAlt: 'Aureum Residences tower above Aureum Mall at dusk, with the hotel to the right',
   /** Intrinsic aspect ratio of the render (4688 × 3125). */
   aspectRatio: 4688 / 3125,
@@ -354,7 +354,7 @@ export const EXPLORER_ZONES: readonly ExplorerZone[] = [
       { id: 'glass-crown', sub: 'Looking up', label: 'Under the glass crown', description: 'The faceted glass crown over the atrium, seen from inside.', image: `${A}/mall/aureum-atrium-glass-crown.webp`, imageAlt: 'Inside the Aureum glass crown' },
       { id: 'crown-aerial', sub: 'At dusk', label: 'The crown at dusk', description: 'The glass crown and Aureum Mall sign at dusk, from above.', image: `${A}/renders/aureum-atrium-crown-aerial.webp`, imageAlt: 'Aureum glass crown at dusk from above' },
       { id: 'main-road', spot: [40, 82.5], sub: 'Ring Road frontage', label: 'From the main road', description: 'Aureum seen from the main road at the Ring Road Interchange.', image: `${A}/renders/aureum-main-road-view.jpg`, imageAlt: 'Aureum from the main road' },
-      { id: 'front-day', sub: 'Full elevation', label: 'The front by day', description: 'The full front of the mall, residences and hotel in daylight.', image: `${A}/renders/aureum-exterior-day-wide.jpg`, imageAlt: 'Aureum front elevation by day' },
+      { id: 'front-day', sub: 'Full elevation', label: 'The front by day', description: 'The full front of the mall, residences and hotel in daylight.', image: `${A}/renders/aureum-exterior-day-wide.webp`, imageAlt: 'Aureum front elevation by day' },
       { id: 'atrium-aerial', spot: [56, 51], sub: 'Atrium and drop-off', label: 'From above', description: 'An aerial view of the atrium and the drop-off.', image: `${A}/renders/aureum-glass-atrium-aerial.jpg`, imageAlt: 'Aerial view of the Aureum atrium and drop-off' },
     ],
     link: { label: 'Location', href: '/location' },
@@ -372,7 +372,7 @@ export const EXPLORER_ZONES: readonly ExplorerZone[] = [
       { id: 'hotel-suite', spot: [68, 44], sub: 'City views', label: 'Suite lounge', description: 'A suite living room with floor-to-ceiling glass over the city.', image: `${A}/hotel/aureum-hotel-suite-lounge.webp`, imageAlt: 'Aureum Hotel suite lounge' },
       { id: 'hotel-corridor', sub: 'Guest floors', label: 'Guest corridor', description: 'Guest-floor corridors in walnut, marble and brass.', image: `${A}/hotel/aureum-hotel-corridor.webp`, imageAlt: 'Aureum Hotel guest corridor' },
       { id: 'hotel-pantry', sub: 'In-suite bar', label: 'Suite pantry', description: 'An in-suite pantry and bar with Aureum Hotel amenities.', image: `${A}/hotel/aureum-hotel-suite-pantry.webp`, imageAlt: 'Aureum Hotel suite pantry' },
-      { id: 'hotel-day', spot: [81, 76], sub: 'Hotel entrance', label: 'The hotel by day', description: 'The full front, with the hotel beside the residential tower and its own entrance.', image: `${A}/renders/aureum-exterior-day-wide.jpg`, imageAlt: 'Aureum front with the hotel block by day' },
+      { id: 'hotel-day', spot: [81, 76], sub: 'Hotel entrance', label: 'The hotel by day', description: 'The full front, with the hotel beside the residential tower and its own entrance.', image: `${A}/renders/aureum-exterior-day-wide.webp`, imageAlt: 'Aureum front with the hotel block by day' },
     ],
     link: { label: 'Ask about the hotel', href: '/contact' },
     note: 'The hotel is planned and subject to developer confirmation.',

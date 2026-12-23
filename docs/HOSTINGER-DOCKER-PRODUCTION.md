@@ -30,7 +30,7 @@ This keeps the application private, gives the VPS a proper reverse-proxy layer, 
    ```bash
    curl -I https://aureummall.info/
    curl -I https://aureummall.info/_next/static/<known-asset>
-   curl -I https://aureummall.info/assets/aureum/approved/renders/aureum-exterior-evening.jpg
+   curl -I https://aureummall.info/assets/aureum/approved/renders/aureum-exterior-evening.webp
    ```
 
 ## Why this is faster
