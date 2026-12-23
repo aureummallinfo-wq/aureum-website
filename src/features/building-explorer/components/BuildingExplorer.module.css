@@ -80,9 +80,25 @@
 }
 
 .explorerBrand {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 10px;
+}
+
+.explorerBrand > div {
   display: grid;
   min-width: 0;
   gap: 4px;
+}
+
+/* The mark sits in the middle of a square canvas with its wordmark below; crop to the mark. */
+.explorerLogo {
+  flex: none;
+  width: 64px;
+  height: 28px;
+  object-fit: cover;
+  object-position: 50% 35%;
 }
 
 .explorerBrand strong {
@@ -636,6 +652,173 @@
   display: none;
 }
 
+/* Building parts other than the residences: outline glow, tabs and an info card. */
+.categoryTabs {
+  z-index: 20;
+}
+
+.explorer[data-view='building'][data-category]:not([data-category='residences']) .floorSelectSlot {
+  display: none;
+}
+
+.zoneOutline {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(160deg, rgb(255 214 150 / 62%), rgb(255 214 150 / 30%));
+  mix-blend-mode: screen;
+  pointer-events: none;
+  transition: opacity 420ms ease;
+}
+
+.zoneOutline[data-active] {
+  opacity: 1;
+}
+
+.zoneCard {
+  position: absolute;
+  z-index: 9;
+  top: 50%;
+  right: clamp(18px, 3.6cqi, 48px);
+  width: clamp(270px, 26cqi, 330px);
+  padding: 20px 20px 16px;
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius);
+  background: var(--glass-strong);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 32%);
+  backdrop-filter: blur(18px) saturate(140%);
+  max-height: calc(100% - 220px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  transform: translateY(-50%);
+  animation: zoneCardIn 520ms var(--ease-out) both;
+}
+
+@keyframes zoneCardIn {
+  from { opacity: 0; transform: translateY(calc(-50% + 12px)); }
+  to { opacity: 1; transform: translateY(-50%); }
+}
+
+.zoneCard h3 {
+  margin: 0;
+  color: var(--cream);
+  font: 700 1.35rem/1.2 var(--font-sans);
+}
+
+.zoneLevels {
+  display: grid;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.zoneLevels li > * {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  border-top: 1px solid rgb(255 255 255 / 9%);
+  color: var(--cream);
+  text-decoration: none;
+}
+
+.zoneLevels strong {
+  font-size: 0.82rem;
+}
+
+.zoneLevels strong {
+  flex: none;
+}
+
+.zoneLevels span {
+  color: var(--muted);
+  font-size: 0.72rem;
+  text-align: right;
+}
+
+.zoneLevels a:hover strong,
+.zoneLevels a:focus-visible strong {
+  color: var(--bronze);
+}
+
+.zoneGallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 0 0 12px;
+}
+
+.zoneGallery button {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 10px;
+  background: #1a1612;
+  cursor: zoom-in;
+}
+
+.zoneGallery img {
+  object-fit: cover;
+  transition: transform 360ms var(--ease-out);
+}
+
+.zoneGallery button:hover img,
+.zoneGallery button:focus-visible img {
+  transform: scale(1.08);
+}
+
+.zoneGallery span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--cream);
+  background: rgb(12 11 10 / 60%);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.zoneGallery em {
+  position: absolute;
+  z-index: 1;
+  right: 4px;
+  bottom: 4px;
+  padding: 2px 5px;
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--cream);
+  font-size: 0.56rem;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.zoneActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.zoneActions .enterPill {
+  justify-self: start;
+}
+
+.zoneNote {
+  margin: 0 0 12px;
+  color: rgb(245 236 220 / 48%);
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+
+.floorZones[hidden],
+.floorCard[hidden],
+.mobileFloorBar[hidden] {
+  display: none;
+}
+
 /* ---------- Step 2: the residence from above ---------- */
 
 .apartmentStage {
@@ -1114,8 +1297,54 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Interactive 360° tour, loaded into the viewer on request. */
+.tourFrame {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #0c0b0a;
+  animation: fadeIn 500ms ease both;
+}
+
+.tourToggle {
+  position: absolute;
+  z-index: 3;
+  top: 14px;
+  right: 60px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--cream);
+  cursor: pointer;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background 200ms ease;
+}
+
+.tourToggle[aria-pressed='true'] {
+  color: var(--cream);
+  background: rgb(12 11 10 / 60%);
+  backdrop-filter: blur(8px);
+}
+
+.tourToggle:hover {
+  background: var(--bronze);
+}
+
+.compass[hidden] {
+  display: none;
+}
+
 .roomClose {
   position: absolute;
+  z-index: 3;
   top: 14px;
   right: 14px;
   display: grid;
@@ -1322,6 +1551,27 @@
     display: none;
   }
 
+  .zoneCard {
+    top: auto;
+    right: 14px;
+    bottom: 16px;
+    left: 14px;
+    width: auto;
+    max-height: calc(100% - 170px);
+    transform: none;
+    animation-name: swapIn;
+  }
+
+  .buildingStage .categoryTabs {
+    position: absolute;
+    top: 106px;
+    left: 14px;
+  }
+
+  .explorer[data-view='building'][data-category]:not([data-category='residences']) .buildingTime {
+    display: none;
+  }
+
   .buildingStage .buildingTime {
     position: absolute;
     right: 14px;
@@ -1457,4 +1707,460 @@
   .roomMarker {
     transition: none;
   }
+}
+
+.zoneFacts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 0 0 12px;
+}
+
+.zoneFacts div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+  padding: 8px 9px;
+  border: 1px solid rgb(255 255 255 / 9%);
+  border-radius: 10px;
+  background: rgb(255 255 255 / 4%);
+}
+
+.zoneFacts dd {
+  margin: 0;
+  color: var(--cream);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.zoneFacts dt {
+  color: var(--muted);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Zone views: camera move, numbered spots and scene strip, as in the reel ---------- */
+
+.towerCanvas {
+  transition:
+    top 1100ms var(--ease-out),
+    left 1100ms var(--ease-out),
+    width 1100ms var(--ease-out),
+    height 1100ms var(--ease-out);
+}
+
+.towerCanvas[data-camera='zone'] {
+  --tower-zoom: var(--zone-zoom);
+  --tower-focus-x: var(--zone-x);
+  --tower-focus-y: var(--zone-y);
+}
+
+.sceneSpots {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sceneSpot {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+  animation: spotIn 520ms var(--ease-out) backwards;
+}
+
+.sceneSpot span {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: 50%;
+  background: rgb(20 18 16 / 62%);
+  box-shadow: 0 0 0 6px rgb(255 255 255 / 10%), 0 8px 20px rgb(0 0 0 / 35%);
+  color: var(--cream);
+  font-size: 0.74rem;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+  transition: transform 220ms var(--ease-out), background 220ms ease;
+}
+
+.sceneSpot em {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgb(20 18 16 / 70%);
+  color: var(--cream);
+  font-size: 0.72rem;
+  font-style: normal;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 200ms ease, transform 200ms var(--ease-out);
+  backdrop-filter: blur(8px);
+}
+
+.sceneSpot:hover span,
+.sceneSpot:focus-visible span {
+  background: var(--cream);
+  color: #1b1712;
+  transform: scale(1.12);
+}
+
+.sceneSpot:hover em,
+.sceneSpot:focus-visible em {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes spotIn {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.6); }
+}
+
+.sceneStrip {
+  position: absolute;
+  z-index: 8;
+  bottom: clamp(18px, 3cqi, 36px);
+  left: clamp(18px, 3.6cqi, 48px);
+  max-width: calc(100% - clamp(270px, 26cqi, 330px) - 3 * clamp(18px, 3.6cqi, 48px));
+}
+
+.sceneStripTitle {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 12px;
+  color: var(--cream);
+  font: 600 clamp(1.6rem, 3cqi, 2.4rem)/1.05 var(--font-sans);
+  text-shadow: 0 2px 18px rgb(0 0 0 / 45%);
+}
+
+.sceneStripTitle span {
+  margin-bottom: 6px;
+  color: rgb(245 236 220 / 66%);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.sceneStrip > div {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+
+.sceneStrip button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  width: 230px;
+  padding: 8px;
+  border: 1px solid var(--glass-line);
+  border-radius: 14px;
+  background: var(--glass-strong);
+  color: var(--cream);
+  text-align: left;
+  cursor: pointer;
+  backdrop-filter: blur(16px) saturate(140%);
+  transition: border-color 200ms ease, transform 220ms var(--ease-out);
+  animation: zoneCardIn2 520ms var(--ease-out) backwards;
+}
+
+.sceneStrip button:hover,
+.sceneStrip button:focus-visible {
+  border-color: rgb(255 255 255 / 55%);
+  transform: translateY(-2px);
+}
+
+@keyframes zoneCardIn2 {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+.sceneStripThumb {
+  position: relative;
+  flex: none;
+  width: 76px;
+  height: 52px;
+  overflow: hidden;
+  border-radius: 9px;
+}
+
+.sceneStripThumb img {
+  object-fit: cover;
+}
+
+.sceneStripThumb b {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  display: grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgb(20 18 16 / 72%);
+  font-size: 0.6rem;
+}
+
+.sceneStripText {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.sceneStripText strong {
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.sceneStripText small {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.68rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.explorer[data-view='building'][data-category]:not([data-category='residences']) .buildingTime {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .towerCanvas { transition: none; }
+}
+
+@media (max-width: 760px) {
+  .sceneStrip {
+    right: 14px;
+    bottom: 14px;
+    left: 14px;
+    max-width: none;
+  }
+
+  .sceneStrip { display: none; }
+
+  .towerCanvas[data-camera='zone'] {
+    --tower-zoom: calc(0.55 + var(--zone-zoom) * 0.4);
+  }
+  .sceneSpot em { display: none; }
+}
+
+/* ---------- Premium pass: depth, light sweep and the opening film ---------- */
+
+/* The render drifts against the cursor, so the tower feels like it has depth. */
+.towerCanvas {
+  translate: calc(var(--px, 0) * -18px) calc(var(--py, 0) * -12px);
+  scale: 1.015;
+  transition:
+    top 1100ms var(--ease-out),
+    left 1100ms var(--ease-out),
+    width 1100ms var(--ease-out),
+    height 1100ms var(--ease-out),
+    translate 900ms var(--ease-out);
+}
+
+.zoneCard,
+.floorCard {
+  translate: calc(var(--px, 0) * 6px) calc(var(--py, 0) * 4px);
+  transition: top 520ms var(--ease-out), translate 900ms var(--ease-out);
+}
+
+/* A band of light runs along the selected floor, like a lift passing the glass. */
+.floorZone[data-selected] {
+  overflow: hidden;
+}
+
+.floorZone[data-selected]::after {
+  background:
+    linear-gradient(100deg, transparent 0 38%, rgb(255 246 225 / 85%) 48%, transparent 58% 100%) no-repeat,
+    linear-gradient(90deg, rgb(255 200 120 / 0%), rgb(255 200 120 / 55%));
+  background-size: 45% 100%, 100% 100%;
+  background-position: -60% 0, 0 0;
+  opacity: max(0.55, calc(var(--night, 0.35) * 0.9));
+  animation: floorSweep 2600ms var(--ease-out) infinite;
+}
+
+@keyframes floorSweep {
+  0% { background-position: -60% 0, 0 0; }
+  55%, 100% { background-position: 160% 0, 0 0; }
+}
+
+.intro {
+  position: absolute;
+  z-index: 80;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  pointer-events: none;
+}
+
+.intro[data-state='playing'] {
+  pointer-events: auto;
+  animation: introFade 3600ms linear both;
+}
+
+.intro[data-state='waiting'] {
+  background: #0c0b0a;
+}
+
+@keyframes introFade {
+  0%, 70% { background: rgb(12 11 10 / 92%); }
+  100% { background: rgb(12 11 10 / 0%); }
+}
+
+.introBar {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 50%;
+  background: #0c0b0a;
+}
+
+.introBar[data-edge='top'] { top: 0; }
+.introBar[data-edge='bottom'] { bottom: 0; }
+
+.intro[data-state='playing'] .introBar[data-edge='top'] { animation: barTop 3600ms var(--ease-out) both; }
+.intro[data-state='playing'] .introBar[data-edge='bottom'] { animation: barBottom 3600ms var(--ease-out) both; }
+
+@keyframes barTop {
+  0% { transform: translateY(0); }
+  12%, 70% { transform: translateY(-80%); }
+  100% { transform: translateY(-100%); }
+}
+
+@keyframes barBottom {
+  0% { transform: translateY(0); }
+  12%, 70% { transform: translateY(80%); }
+  100% { transform: translateY(100%); }
+}
+
+.introTitle {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  color: var(--cream);
+  text-align: center;
+  animation: introTitleOut 3600ms ease both;
+}
+
+@keyframes introTitleOut {
+  0%, 72% { opacity: 1; transform: none; filter: none; }
+  100% { opacity: 0; transform: scale(1.06); filter: blur(6px); }
+}
+
+.introKicker,
+.introSub {
+  margin: 0;
+  color: var(--bronze);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  animation: introRise 900ms var(--ease-out) 150ms backwards;
+}
+
+.introSub {
+  color: var(--muted);
+  animation-delay: 900ms;
+}
+
+.introTitle h2 {
+  display: flex;
+  margin: 18px 0 14px;
+  overflow: hidden;
+  font: 300 clamp(3.2rem, 11cqi, 8.5rem)/1 var(--font-display);
+  letter-spacing: 0.2em;
+  padding-left: 0.2em;
+}
+
+.introTitle h2 span {
+  display: inline-block;
+  background: linear-gradient(180deg, #fff6e4 0%, #d6ad73 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: letterUp 1000ms var(--ease-out) backwards;
+}
+
+@keyframes letterUp {
+  from { opacity: 0; transform: translateY(70%); filter: blur(8px); }
+}
+
+.introRule {
+  display: block;
+  width: min(320px, 50cqi);
+  height: 1px;
+  margin-bottom: 14px;
+  background: linear-gradient(90deg, transparent, var(--bronze), transparent);
+  transform-origin: center;
+  animation: ruleDraw 1100ms var(--ease-out) 700ms backwards;
+}
+
+@keyframes ruleDraw {
+  from { transform: scaleX(0); }
+}
+
+@keyframes introRise {
+  from { opacity: 0; transform: translateY(10px); }
+}
+
+.introStats {
+  display: flex;
+  gap: clamp(22px, 5cqi, 64px);
+  margin: 30px 0 0;
+}
+
+.introStats div {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  animation: introRise 800ms var(--ease-out) backwards;
+}
+
+.introStats dd {
+  margin: 0;
+  font: 300 clamp(1.8rem, 4cqi, 2.8rem)/1 var(--font-display);
+}
+
+.introStats dt {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.introSkip {
+  margin-top: 26px;
+  color: rgb(245 236 220 / 36%);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro { display: none; }
+  .towerCanvas { translate: none; }
+  .floorZone[data-selected]::after { animation: none; }
+}
+
+.introLogo {
+  width: 150px;
+  height: 110px;
+  margin-bottom: 8px;
+  object-fit: cover;
+  object-position: 50% 45%;
+  animation: introRise 900ms var(--ease-out) backwards;
 }

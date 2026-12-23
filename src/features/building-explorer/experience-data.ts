@@ -1,3 +1,6 @@
+import { D5_VIRTUAL_TOURS } from '@/features/immersive-media/data';
+import { UNIT_PLANS, type PropertyCategory } from '@/lib/property-data';
+
 export type ExplorerFloor = {
   number: number;
   /** Top of the floor's slab at the glass corner column, in % of the image height. */
@@ -8,12 +11,18 @@ export type ExplorerFloor = {
   bottomRise: number;
 };
 
-export type ExplorerRoom = {
+/** One picture in the scene viewer: a room, or a space in another part of the building. */
+export type ExplorerScene = {
   id: string;
   label: string;
   description: string;
   image: string;
   imageAlt: string;
+  /** Optional interactive 360° tour (D5 Showreel) that the viewer can load on request. */
+  tour?: string;
+};
+
+export type ExplorerRoom = ExplorerScene & {
   imagePosition?: string;
   hotspot: { x: number; y: number };
 };
@@ -143,5 +152,130 @@ export const EXPLORER_RESIDENCES: readonly ExplorerResidence[] = [
         hotspot: { x: 31, y: 79 },
       },
     ],
+  },
+];
+
+export type ExplorerCategory = 'residences' | 'offices' | 'mall' | 'arrival' | 'hotel';
+
+export type ExplorerZone = {
+  id: Exclude<ExplorerCategory, 'residences'>;
+  label: string;
+  title: string;
+  summary: string;
+  /** Outline of this part of the building on the tower render, as [x, y] image percentages. */
+  outline: readonly (readonly [number, number])[];
+  levels: readonly { name: string; detail: string; href?: string }[];
+  /** Pictures shown in the scene viewer from the card. `spot` pins a numbered marker on the tower render. */
+  gallery: readonly (ExplorerScene & { spot?: readonly [number, number]; sub?: string })[];
+  /** Where the camera moves on the tower render: zoom past cover, and the focus point as 0–1 of the image. */
+  camera: { zoom: number; x: number; y: number };
+  link?: { label: string; href: string };
+  note?: string;
+  /** Headline numbers for buyers, from the published price list. */
+  facts?: readonly { value: string; label: string }[];
+};
+
+const fmt = (n: number) => n.toLocaleString('en-PK');
+
+/** Size range, lowest rate and payment plan for one category of the published price list. */
+export function priceFacts(category: PropertyCategory, filter: (floor: string) => boolean = () => true) {
+  const units = UNIT_PLANS.filter((u) => u.category === category && u.active && filter(u.floor ?? ''));
+  if (!units.length) return [];
+  const sizes = units.map((u) => u.sizeSqFt);
+  const rates = units.map((u) => u.ratePerSqFt ?? 0).filter(Boolean);
+  const months = Math.max(...units.map((u) => u.installmentCount ?? 0));
+  return [
+    { value: `${fmt(Math.min(...sizes))}–${fmt(Math.max(...sizes))}`, label: 'sq ft' },
+    { value: `PKR ${fmt(Math.min(...rates))}`, label: 'from, per sq ft' },
+    { value: `${units[0].bookingPercent}% + ${months}`, label: 'booking + monthly plan' },
+  ];
+}
+
+const A = '/assets/aureum/approved';
+const tour = (id: (typeof D5_VIRTUAL_TOURS)[number]['id']) => D5_VIRTUAL_TOURS.find((item) => item.id === id)?.url;
+
+/** The other parts of the building. Facts come from BUILDING_LEVELS in project-facts. */
+export const EXPLORER_ZONES: readonly ExplorerZone[] = [
+  {
+    id: 'offices',
+    label: 'Offices',
+    camera: { zoom: 1.55, x: 0.22, y: 0.32 },
+    title: 'Corporate offices',
+    summary: 'Offices share the upper tower with the apartments, on the 6th to 12th floors.',
+    outline: [[21.1, 29.6], [23.8, 29.6], [36, 17.5], [50.3, 19.5], [50.3, 50], [23.8, 58], [21.1, 58]],
+    levels: [{ name: 'Floors 6–12', detail: 'Apartments, Signature Glass Apartments and offices' }],
+    gallery: [
+      { id: 'office-workspace', spot: [30, 36], sub: '8K 360° view', label: 'Open workspace', description: 'Open-plan workspace for corporate tenants. Open the 360° view to look around in 8K.', image: `${A}/offices/aureum-office-workspace.webp`, imageAlt: 'Aureum open-plan office workspace', tour: tour('office-360') },
+      { id: 'office-reception', spot: [34, 50], sub: 'Tenant arrival', label: 'Office reception', description: 'A bright reception and arrival for corporate tenants.', image: `${A}/offices/aureum-office-reception.webp`, imageAlt: 'Aureum corporate office reception' },
+      { id: 'office-open-plan', spot: [27, 42], sub: 'Planted open floor', label: 'Open-plan floor', description: 'An open-plan office floor with planters, focus pods and city light.', image: `${A}/offices/aureum-office-open-plan.webp`, imageAlt: 'Aureum open-plan office floor' },
+      { id: 'office-lounge', sub: 'Breakout and focus', label: 'Office lounge', description: 'A breakout lounge beside private desks and shelving.', image: `${A}/offices/aureum-office-lounge.webp`, imageAlt: 'Aureum office lounge' },
+      { id: 'business-lounge', sub: 'Shared reception', label: 'Business lounge', description: 'The Aureum Business Lounge reception for tenants and their guests.', image: `${A}/offices/aureum-business-lounge.webp`, imageAlt: 'Aureum Business Lounge reception' },
+    ],
+    link: { label: 'Corporate offices', href: '/corporate-offices' },
+    facts: priceFacts('corporate_office'),
+  },
+  {
+    id: 'mall',
+    label: 'Mall',
+    camera: { zoom: 1.12, x: 0.45, y: 0.72 },
+    title: 'Aureum Mall',
+    summary: 'Four retail levels around a glass atrium, from large-format shops to the food court, playland and trampoline park.',
+    outline: [[20.3, 60], [43.5, 51.5], [58, 47.5], [76.5, 58.5], [76.5, 83], [20.5, 83]],
+    levels: [
+      { name: 'Third floor', detail: 'Food court, playland and trampoline park', href: '/food-court' },
+      { name: 'Second floor', detail: 'Shops and kiosks around the atrium', href: '/commercial-shops' },
+      { name: 'First floor', detail: 'Shops, kiosks and a grocery store', href: '/commercial-shops/first-floor' },
+      { name: 'Ground floor', detail: 'Large-format retail and the central atrium', href: '/commercial-shops/ground-floor' },
+      { name: 'Basements', detail: 'Two levels of car and bike parking' },
+    ],
+    gallery: [
+      { id: 'mall-atrium', spot: [52, 66], sub: 'Under the glass', label: 'Central atrium', description: 'The glass atrium at the heart of the mall, with escalators to every retail level.', image: `${A}/mall/aureum-mall-atrium.webp`, imageAlt: 'Aureum Mall central atrium' },
+      { id: 'atrium-above', sub: 'Escalators from the top', label: 'Atrium from above', description: 'Looking down the atrium through the crossing escalators to the ground floor.', image: `${A}/mall/aureum-atrium-escalators-above.webp`, imageAlt: 'Aureum atrium escalators seen from above' },
+      { id: 'playland', spot: [44, 60], sub: '11,948 sq ft · 360°', label: 'Playland', description: 'An 11,948 sq ft family playland on the third floor. Open the 360° view to look around in 8K.', image: `${A}/leisure/aureum-playland-1.webp`, imageAlt: 'Aureum indoor playland', tour: tour('playland-360') },
+      { id: 'trampoline', spot: [36, 62], sub: '6,329 sq ft · 360°', label: 'Trampoline park', description: 'A 6,329 sq ft trampoline park beside the playland. Open the 360° view to look around.', image: `${A}/leisure/aureum-trampoline-park.webp`, imageAlt: 'Aureum trampoline park', tour: tour('trampoline-360') },
+      { id: 'fun-world', spot: [60, 62], sub: 'Arcade and games', label: 'Fun World arcade', description: 'An arcade of classic and modern games beside the playland on the third floor.', image: `${A}/leisure/aureum-fun-world-arcade.webp`, imageAlt: 'Aureum Fun World arcade' },
+      { id: 'food-court', spot: [66, 58], sub: 'Third floor dining', label: 'Food court', description: 'The third-floor food court with family dining.', image: `${A}/mall/aureum-food-court.webp`, imageAlt: 'Aureum food court' },
+      { id: 'mall-shopfronts', spot: [27, 74], sub: 'Marble walkways', label: 'Shopfronts', description: 'Branded shopfronts and kiosks along bright marble walkways.', image: `${A}/mall/aureum-mall-shopfronts.webp`, imageAlt: 'Aureum Mall shopfronts' },
+      { id: 'mall-escalators', spot: [57, 74], sub: 'Every retail level', label: 'Escalators', description: 'Escalators and travelators link the retail floors.', image: `${A}/mall/aureum-mall-escalators.webp`, imageAlt: 'Aureum Mall escalators' },
+      { id: 'parking', spot: [24, 79], sub: 'Two basements', label: 'Basement parking', description: 'Two basement levels of car and bike parking.', image: `${A}/parking/aureum-basement-parking.webp`, imageAlt: 'Aureum basement parking' },
+    ],
+    link: { label: 'Shops', href: '/commercial-shops' },
+    facts: priceFacts('commercial_shop'),
+  },
+  {
+    id: 'arrival',
+    label: 'Arrival',
+    camera: { zoom: 1.5, x: 0.5, y: 0.72 },
+    title: 'The arrival',
+    summary: 'The glass atrium entrance on the Ring Road Interchange frontage.',
+    outline: [[43.5, 51.5], [50.5, 48.2], [58, 47.5], [57.2, 84], [45.3, 84]],
+    levels: [],
+    gallery: [
+      { id: 'atrium-close', spot: [52.5, 79], sub: 'Main entrance', label: 'Glass atrium', description: 'The faceted glass atrium that marks the main entrance.', image: `${A}/renders/aureum-glass-atrium-close.jpg`, imageAlt: 'Close view of the Aureum glass atrium' },
+      { id: 'glass-crown', sub: 'Looking up', label: 'Under the glass crown', description: 'The faceted glass crown over the atrium, seen from inside.', image: `${A}/mall/aureum-atrium-glass-crown.webp`, imageAlt: 'Inside the Aureum glass crown' },
+      { id: 'crown-aerial', sub: 'At dusk', label: 'The crown at dusk', description: 'The glass crown and Aureum Mall sign at dusk, from above.', image: `${A}/renders/aureum-atrium-crown-aerial.webp`, imageAlt: 'Aureum glass crown at dusk from above' },
+      { id: 'main-road', spot: [40, 82.5], sub: 'Ring Road frontage', label: 'From the main road', description: 'Aureum seen from the main road at the Ring Road Interchange.', image: `${A}/renders/aureum-main-road-view.jpg`, imageAlt: 'Aureum from the main road' },
+      { id: 'front-day', sub: 'Full elevation', label: 'The front by day', description: 'The full front of the mall, residences and hotel in daylight.', image: `${A}/renders/aureum-exterior-day-wide.jpg`, imageAlt: 'Aureum front elevation by day' },
+      { id: 'atrium-aerial', spot: [56, 51], sub: 'Atrium and drop-off', label: 'From above', description: 'An aerial view of the atrium and the drop-off.', image: `${A}/renders/aureum-glass-atrium-aerial.jpg`, imageAlt: 'Aerial view of the Aureum atrium and drop-off' },
+    ],
+    link: { label: 'Location', href: '/location' },
+  },
+  {
+    id: 'hotel',
+    label: 'Hotel',
+    camera: { zoom: 1.5, x: 0.68, y: 0.4 },
+    title: 'Aureum Hotel',
+    summary: 'A luxury hotel with its own entrance lobby, beside the residential tower.',
+    outline: [[50.8, 24.5], [54.5, 22.3], [73.5, 29.5], [73.5, 51], [58, 47.5], [50.8, 50]],
+    levels: [{ name: 'Entrance', detail: 'Its own lobby, separate from the mall and residences' }],
+    gallery: [
+      { id: 'hotel-lobby', spot: [63, 36], sub: 'Double-height arrival', label: 'Hotel lobby', description: 'The double-height lobby with the Aureum Hotel reception, chandeliers and garden lounge.', image: `${A}/hotel/aureum-hotel-lobby.webp`, imageAlt: 'Aureum Hotel lobby and reception' },
+      { id: 'hotel-suite', spot: [68, 44], sub: 'City views', label: 'Suite lounge', description: 'A suite living room with floor-to-ceiling glass over the city.', image: `${A}/hotel/aureum-hotel-suite-lounge.webp`, imageAlt: 'Aureum Hotel suite lounge' },
+      { id: 'hotel-corridor', sub: 'Guest floors', label: 'Guest corridor', description: 'Guest-floor corridors in walnut, marble and brass.', image: `${A}/hotel/aureum-hotel-corridor.webp`, imageAlt: 'Aureum Hotel guest corridor' },
+      { id: 'hotel-pantry', sub: 'In-suite bar', label: 'Suite pantry', description: 'An in-suite pantry and bar with Aureum Hotel amenities.', image: `${A}/hotel/aureum-hotel-suite-pantry.webp`, imageAlt: 'Aureum Hotel suite pantry' },
+      { id: 'hotel-day', spot: [81, 76], sub: 'Hotel entrance', label: 'The hotel by day', description: 'The full front, with the hotel beside the residential tower and its own entrance.', image: `${A}/renders/aureum-exterior-day-wide.jpg`, imageAlt: 'Aureum front with the hotel block by day' },
+    ],
+    link: { label: 'Ask about the hotel', href: '/contact' },
+    note: 'The hotel is planned and subject to developer confirmation.',
   },
 ];
