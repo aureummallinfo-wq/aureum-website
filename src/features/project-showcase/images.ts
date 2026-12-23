@@ -16,9 +16,10 @@ export const LEISURE_IMAGES: readonly ShowcaseImage[] = [
   { src: `${base}/leisure/aureum-playland-3.webp`, alt: 'Family entertainment rides in the Aureum playland', label: 'Family entertainment' },
 ];
 
-/** Office interiors from the Aureum Catalogue (corporate offices chapter). */
+/** Office interiors: the December 2026 office hall renders, then the catalogue reception. */
 export const OFFICE_IMAGES: readonly ShowcaseImage[] = [
-  { src: `${base}/offices/aureum-office-workspace.webp`, alt: 'Open-plan Aureum corporate office with linear ceiling lighting and workstations', label: 'Open-plan workspace' },
+  { src: `${base}/offices/aureum-office-open-plan.webp`, alt: 'Open-plan Aureum office hall with stone-clad columns, planters and floor-to-ceiling glazing', label: 'Open-plan office hall' },
+  { src: `${base}/offices/aureum-office-workstations.webp`, alt: 'Rows of Aureum office workstations beside full-height windows', label: 'Workstations' },
   { src: `${base}/offices/aureum-office-reception.webp`, alt: 'Aureum corporate office reception with timber seating and wayfinding signage', label: 'Reception & wayfinding' },
 ];
 
@@ -26,7 +27,7 @@ export const RESIDENCE_IMAGES: readonly ShowcaseImage[] = [
   { src: `${base}/residences/aureum-lounge-1.webp`, alt: 'Aureum apartment lounge with open kitchen', label: 'Living & kitchen' },
   { src: `${base}/residences/aureum-bedroom-1.webp`, alt: 'Aureum apartment bedroom with built-in wardrobes', label: 'Bedroom' },
   { src: `${base}/residences/aureum-corridor-1.webp`, alt: 'Hotel-style residential corridor at Aureum', label: 'Residential corridor' },
-  { src: `${base}/residences/aureum-lounge-2.webp`, alt: 'Aureum apartment living area with forest feature wall', label: 'Living area' },
+  { src: `${base}/residences/aureum-lounge-2.webp`, alt: 'Aureum apartment living area with a sectional sofa and abstract wall art', label: 'Living area' },
   { src: `${base}/residences/aureum-bedroom-2.webp`, alt: 'Aureum apartment bedroom with a TV wall', label: 'Bedroom view' },
   { src: `${base}/residences/aureum-corridor-2.webp`, alt: 'Residential corridor with numbered apartment doors', label: 'Arrival corridor' },
 ];
@@ -97,9 +98,9 @@ export const ARCHITECTURE_AERIAL: ShowcaseImage = { src: `${base}/renders/aureum
 export const ARCHITECTURE_DUSK: ShowcaseImage = { src: `${base}/renders/aureum-architecture-dusk.webp`, alt: 'Aureum Mall & Residences at dusk with the glass atrium glowing', label: 'Aureum at dusk' };
 export const ARCHITECTURE_CONTEXT: ShowcaseImage = { src: `${base}/renders/aureum-architecture-context.webp`, alt: 'Aerial context view of Aureum Mall & Residences at the Bahria Town Ring Road Interchange', label: 'The address from above' };
 
-export const EXTERIOR_EVENING: ShowcaseImage = { src: `${base}/renders/aureum-exterior-evening.jpg`, alt: 'Aureum Mall & Residences in the evening with warm lighting', label: 'Aureum in the evening' };
+export const EXTERIOR_EVENING: ShowcaseImage = { src: `${base}/renders/aureum-exterior-evening.webp`, alt: 'Aureum Mall & Residences in the evening with warm lighting', label: 'Aureum in the evening' };
 export const EXTERIOR_NIGHT: ShowcaseImage = EXTERIOR_EVENING;
-export const EXTERIOR_DAY_WIDE: ShowcaseImage = { src: `${base}/renders/aureum-exterior-day-wide.jpg`, alt: 'Aureum Mall & Residences during the day, showing the full building with residences, hotel and mall', label: 'The complete destination' };
+export const EXTERIOR_DAY_WIDE: ShowcaseImage = { src: `${base}/renders/aureum-exterior-day-wide.webp`, alt: 'Aureum Mall & Residences during the day, showing the full building with residences, hotel and mall', label: 'The complete destination' };
 export const EXTERIOR_NIGHT_WIDE: ShowcaseImage = EXTERIOR_DAY_WIDE;
 export const RING_ROAD_SUNSET: ShowcaseImage = { src: `${base}/renders/aureum-ring-road-sunset.jpg`, alt: 'Aureum Mall & Residences at sunset viewed from Ring Road', label: 'From Ring Road' };
 export const MAIN_ROAD_VIEW: ShowcaseImage = { src: `${base}/renders/aureum-main-road-view.jpg`, alt: 'Aureum Mall & Residences viewed from the main road underpass', label: 'From the main road' };
