@@ -13,7 +13,7 @@ import { ScrollAnimations } from '@/lib/scroll-animations';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: 'Aureum Mall & Residences, Bahria Town Lahore', template: '%s | Aureum Mall' },
-  description: 'Aureum Mall & Residences is a 16 kanal mixed-use destination at the Bahria Town Ring Road Interchange, Lahore. Explore apartments from PKR 8.7M, shops, offices, payment plans and project updates.',
+  description: 'A 16 kanal mixed-use destination at Bahria Town Ring Road Interchange, Lahore. Apartments from PKR 8.7M, shops, offices and payment plans.',
   alternates: { canonical: '/' },
   openGraph: {
     title: SITE.name,
