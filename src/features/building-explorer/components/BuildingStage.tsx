@@ -41,43 +41,42 @@ const pct = (value: number) => `${Math.round(value * 100) / 100}%`;
 const T = EXPLORER_TOWER;
 
 /**
- * Each floor is a band that follows its slab on the render: level across the glass corner column,
- * then rising to the right with the facade's perspective. The clip path also limits the hit area,
- * so neighbouring floors never overlap.
+ * Each floor is a button boxed around its outline on the render. The clip path cuts the box to that
+ * outline, which also limits the hit area, so neighbouring floors never overlap.
  */
-function floorStyle(floor: ExplorerFloor) {
-  const minY = floor.top - floor.rise;
-  const maxY = floor.top + T.floorHeight;
-  const width = T.right - T.left;
-  const height = maxY - minY;
-  const x = (value: number) => pct(((value - T.left) / width) * 100);
-  const y = (value: number) => pct(((value - minY) / height) * 100);
+function floorShape(floor: ExplorerFloor) {
+  const xs = floor.outline.map(([x]) => x);
+  const ys = floor.outline.map(([, y]) => y);
+  const left = Math.min(...xs);
+  const top = Math.min(...ys);
+  const width = Math.max(...xs) - left;
+  const height = Math.max(...ys) - top;
+  const points = floor.outline.map(([x, y]) => [((x - left) / width) * 100, ((y - top) / height) * 100] as const);
   return {
-    '--zone-top': `${minY}%`,
-    '--zone-left': `${T.left}%`,
-    '--zone-width': `${width}%`,
-    '--zone-height': `${height}%`,
-    '--zone-shape': `polygon(${[
-      `${x(T.left)} ${y(floor.top)}`,
-      `${x(T.corner)} ${y(floor.top)}`,
-      `${x(T.right)} ${y(floor.top - floor.rise)}`,
-      `${x(T.right)} ${y(maxY - floor.bottomRise)}`,
-      `${x(T.corner)} ${y(maxY)}`,
-      `${x(T.left)} ${y(maxY)}`,
-    ].join(', ')})`,
-  } as CSSProperties;
+    /** The outline inside the button's own 100 × 100 box, for the drawn edge. */
+    points: points.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(' '),
+    style: {
+      '--zone-top': `${top.toFixed(3)}%`,
+      '--zone-left': `${left.toFixed(3)}%`,
+      '--zone-width': `${width.toFixed(3)}%`,
+      '--zone-height': `${height.toFixed(3)}%`,
+      '--zone-shape': `polygon(${points.map(([x, y]) => `${pct(x)} ${pct(y)}`).join(', ')})`,
+    } as CSSProperties,
+  };
 }
 
-/** The floating card sits beside the right end of the selected band, where the facade meets it. */
-function cardTop(floor: ExplorerFloor | undefined) {
-  if (!floor) return '30%';
-  return `${(floor.top - floor.rise + floor.top + T.floorHeight - floor.bottomRise) / 2}%`;
+const FLOORS = EXPLORER_FLOORS.map((floor) => ({ ...floor, shape: floorShape(floor) }));
+
+/** The floating card sits level with the right end of the selected floor, joined to it by a thin line. */
+function cardStyle(number: number) {
+  const [x, y] = (EXPLORER_FLOORS.find((floor) => floor.number === number) ?? EXPLORER_FLOORS[0]).anchor;
+  return { '--card-y': y.toFixed(3), '--card-reach': (T.cardLeft - x).toFixed(3) } as CSSProperties;
 }
 
 const CANVAS_STYLE = {
   '--tower-ratio': T.aspectRatio,
   '--tower-narrow-focus-x': T.narrowFocusX,
-  '--card-left': `${T.right + 2.2}%`,
+  '--card-left': `${T.cardLeft}%`,
 } as CSSProperties;
 
 const CATEGORIES: readonly { id: ExplorerCategory; label: string }[] = [
@@ -160,14 +159,14 @@ export const BuildingStage = forwardRef<HTMLDivElement, BuildingStageProps>(func
             </div>
           ) : null}
           <div className={styles.floorZones} hidden={category !== 'residences'} role="group" aria-label="Residential floors 6 to 12">
-            {EXPLORER_FLOORS.map((floor) => (
+            {FLOORS.map((floor) => (
               <button
                 className={styles.floorZone}
                 data-floor={floor.number}
                 data-selected={floor.number === selectedFloor || undefined}
                 key={floor.number}
                 type="button"
-                style={floorStyle(floor)}
+                style={floor.shape.style}
                 aria-label={`Explore residential floor ${floor.number}`}
                 aria-pressed={floor.number === selectedFloor}
                 onMouseEnter={() => onFloorChange(floor.number)}
@@ -177,6 +176,9 @@ export const BuildingStage = forwardRef<HTMLDivElement, BuildingStageProps>(func
                   onFloorOpen();
                 }}
               >
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                  <polygon points={floor.shape.points} />
+                </svg>
                 <span>Floor {floor.number}</span>
               </button>
             ))}
@@ -185,7 +187,7 @@ export const BuildingStage = forwardRef<HTMLDivElement, BuildingStageProps>(func
           <aside
             hidden={category !== 'residences'}
             className={styles.floorCard}
-            style={{ '--card-top': cardTop(EXPLORER_FLOORS.find((floor) => floor.number === selectedFloor)) } as CSSProperties}
+            style={cardStyle(selectedFloor)}
             aria-live="polite"
           >
             <p className={styles.cardIndex}>Choose your floor</p>

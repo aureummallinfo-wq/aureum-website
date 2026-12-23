@@ -1,15 +1,14 @@
 import { D5_VIRTUAL_TOURS } from '@/features/immersive-media/data';
 import { ACCESS } from '@/lib/project-facts';
 import { UNIT_PLANS, type PropertyCategory } from '@/lib/property-data';
+import { floorAnchor, floorOutline, WING_RIGHT, zoneOutline, type Outline } from './tower-geometry';
 
 export type ExplorerFloor = {
   number: number;
-  /** Top of the floor's slab at the glass corner column, in % of the image height. */
-  top: number;
-  /** How much higher the slab's top edge is at the far right of the facade, from perspective. */
-  rise: number;
-  /** The same for the slab's bottom edge (the next floor down's rise). */
-  bottomRise: number;
+  /** The floor's shape on the tower render, as [x, y] image percentages. */
+  outline: Outline;
+  /** Where the line from the floor to its card starts, in the same units. */
+  anchor: readonly [number, number];
 };
 
 /** One picture in the scene viewer: a room, or a space in another part of the building. */
@@ -49,12 +48,10 @@ export type ExplorerResidence = {
 };
 
 /**
- * The tower render used in step 1 and where its residential storeys sit on it. All positions are
- * percentages of the image itself, measured on the render, so they stay on the facade however the
- * image is cropped. Swap the image and re-measure these numbers to recalibrate.
+ * The tower render used in step 1. Where each storey sits on it is measured in `tower-geometry.ts`.
  *
- * The evening render shows nine storeys above the mall podium; floors 6–12 are mapped to the top
- * seven of them.
+ * The render shows nine storeys above the four-level mall: floors 4 to 12, so floors 6–12 are the
+ * top seven of them.
  */
 export const EXPLORER_TOWER = {
   image: '/assets/aureum/approved/renders/aureum-exterior-evening.jpg',
@@ -63,25 +60,15 @@ export const EXPLORER_TOWER = {
   aspectRatio: 4688 / 3125,
   /** Horizontal focus used when the stage crops the image on narrow screens (0 left, 1 right). */
   narrowFocusX: 0.3,
-  /** Left edge of the glass corner column. */
-  left: 21.1,
-  /** Where the glass column meets the stepped facade. */
-  corner: 23.8,
-  /** Right edge of the residential facade, before the "Aureum Residencies" wall. */
-  right: 35.9,
-  /** Height of one storey at the glass column. */
-  floorHeight: 3.13,
+  /** Left edge of the floor card, just past the residential wing. */
+  cardLeft: WING_RIGHT + 2.2,
 } as const;
 
-export const EXPLORER_FLOORS: readonly ExplorerFloor[] = [
-  { number: 12, top: 29.84, rise: 12.87, bottomRise: 12.07 },
-  { number: 11, top: 32.95, rise: 12.07, bottomRise: 11.27 },
-  { number: 10, top: 36.08, rise: 11.27, bottomRise: 10.39 },
-  { number: 9, top: 39.25, rise: 10.39, bottomRise: 9.63 },
-  { number: 8, top: 42.42, rise: 9.63, bottomRise: 8.79 },
-  { number: 7, top: 45.56, rise: 8.79, bottomRise: 8.03 },
-  { number: 6, top: 48.69, rise: 8.03, bottomRise: 7.31 },
-];
+export const EXPLORER_FLOORS: readonly ExplorerFloor[] = [12, 11, 10, 9, 8, 7, 6].map((number) => ({
+  number,
+  outline: floorOutline(number),
+  anchor: floorAnchor(number),
+}));
 
 export const EXPLORER_RESIDENCES: readonly ExplorerResidence[] = [
   {
@@ -260,7 +247,7 @@ export type ExplorerZone = {
   title: string;
   summary: string;
   /** Outline of this part of the building on the tower render, as [x, y] image percentages. */
-  outline: readonly (readonly [number, number])[];
+  outline: Outline;
   levels: readonly { name: string; detail: string; href?: string }[];
   /** Pictures shown in the scene viewer from the card. `spot` pins a numbered marker on the tower render. */
   gallery: readonly (ExplorerScene & { spot?: readonly [number, number]; sub?: string })[];
@@ -299,7 +286,7 @@ export const EXPLORER_ZONES: readonly ExplorerZone[] = [
     camera: { zoom: 1.55, x: 0.22, y: 0.32 },
     title: 'Corporate offices',
     summary: 'Offices share the upper tower with the apartments, on the 6th to 12th floors.',
-    outline: [[21.1, 29.6], [23.8, 29.6], [36, 17.5], [50.3, 19.5], [50.3, 50], [23.8, 58], [21.1, 58]],
+    outline: zoneOutline('offices'),
     levels: [{ name: 'Floors 6–12', detail: 'Apartments, Signature Glass Apartments and offices' }],
     gallery: [
       { id: 'office-workspace', spot: [30, 36], sub: '8K 360° view', label: 'Open workspace', description: 'Open-plan workspace for corporate tenants. Open the 360° view to look around in 8K.', image: `${A}/offices/aureum-office-workspace.webp`, imageAlt: 'Aureum open-plan office workspace', tour: tour('office-360') },
@@ -317,7 +304,7 @@ export const EXPLORER_ZONES: readonly ExplorerZone[] = [
     camera: { zoom: 1.12, x: 0.45, y: 0.72 },
     title: 'Aureum Mall',
     summary: 'Four retail levels around a glass atrium, from large-format shops to the food court, playland and trampoline park.',
-    outline: [[20.3, 60], [43.5, 51.5], [58, 47.5], [76.5, 58.5], [76.5, 83], [20.5, 83]],
+    outline: zoneOutline('mall'),
     levels: [
       { name: 'Third floor', detail: 'Food court, playland and trampoline park', href: '/food-court' },
       { name: 'Second floor', detail: 'Shops and kiosks around the atrium', href: '/commercial-shops' },
@@ -345,7 +332,7 @@ export const EXPLORER_ZONES: readonly ExplorerZone[] = [
     camera: { zoom: 1.5, x: 0.5, y: 0.72 },
     title: 'The arrival',
     summary: 'The glass atrium entrance on the Ring Road Interchange frontage.',
-    outline: [[43.5, 51.5], [50.5, 48.2], [58, 47.5], [57.2, 84], [45.3, 84]],
+    outline: zoneOutline('arrival'),
     levels: ACCESS.map((item) => ({ name: item.title, detail: item.detail })),
     gallery: [
       { id: 'atrium-close', spot: [52.5, 79], sub: 'Main entrance', label: 'Glass atrium', description: 'The faceted glass atrium that marks the main entrance.', image: `${A}/renders/aureum-glass-atrium-close.jpg`, imageAlt: 'Close view of the Aureum glass atrium' },
@@ -363,7 +350,7 @@ export const EXPLORER_ZONES: readonly ExplorerZone[] = [
     camera: { zoom: 1.5, x: 0.68, y: 0.4 },
     title: 'Aureum Hotel',
     summary: 'A luxury hotel with its own entrance lobby, beside the residential tower.',
-    outline: [[50.8, 24.5], [54.5, 22.3], [73.5, 29.5], [73.5, 51], [58, 47.5], [50.8, 50]],
+    outline: zoneOutline('hotel'),
     levels: [{ name: 'Entrance', detail: 'Its own lobby, separate from the mall and residences' }],
     gallery: [
       { id: 'hotel-lobby', spot: [63, 36], sub: 'Double-height arrival', label: 'Hotel lobby', description: 'The double-height lobby with the Aureum Hotel reception, chandeliers and garden lounge.', image: `${A}/hotel/aureum-hotel-lobby.webp`, imageAlt: 'Aureum Hotel lobby and reception' },
