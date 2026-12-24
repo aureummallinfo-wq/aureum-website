@@ -1,5 +1,5 @@
 /**
- * Where each storey sits on the tower render (`aureum-exterior-evening.jpg`).
+ * Where each storey sits on the tower render (`aureum-exterior-evening.webp`).
  *
  * The residential wing is a zigzag: a glass corner, then six white fins with a recessed, windowed
  * wall and balcony between them. A storey is therefore not one straight band. Its slab line climbs

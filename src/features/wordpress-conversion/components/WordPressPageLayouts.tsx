@@ -126,7 +126,7 @@ const GALLERY_GROUPS = [
   { id: 'exterior', eyebrow: 'The building', title: 'A landmark at the Ring Road Interchange.', images: [EXTERIOR_NIGHT_WIDE, EXTERIOR_NIGHT], branded: false },
   { id: 'mall', eyebrow: 'The mall', title: 'Three retail levels around a central atrium.', images: [...MALL_IMAGES, FOOD_COURT_IMAGE], branded: true },
   { id: 'leisure', eyebrow: 'Dining & leisure', title: 'Where every visit becomes a day out.', images: LEISURE_IMAGES, branded: true },
-  { id: 'residences', eyebrow: 'The residences', title: 'Light, space and calm.', images: [...CUTAWAY_IMAGES, ...RESIDENCE_IMAGES], branded: false },
+  { id: 'residences', eyebrow: 'The residences', title: 'Light, space and calm.', images: [...RESIDENCE_IMAGES, ...CUTAWAY_IMAGES], branded: false },
   { id: 'parking', eyebrow: 'Parking & access', title: 'Two basement parking levels.', images: [PARKING_IMAGE], branded: false },
 ] as const;
 

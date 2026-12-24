@@ -159,6 +159,8 @@ export function BuildingExplorer() {
 
   if (!room) return null;
 
+  // Signature Glass homes have no room pictures yet.
+  const steps = size.glass ? STEP_LABELS.filter((step) => step.id !== 'room') : STEP_LABELS;
   const currentStep = STEP_LABELS.findIndex((item) => item.id === view);
   const subtitle = view === 'building'
     ? 'Ring Road Interchange · Floors 6–12'
@@ -181,7 +183,7 @@ export function BuildingExplorer() {
         </div>
 
         <nav className={styles.stepPills} aria-label="Explorer steps">
-          {STEP_LABELS.map((step, index) => (
+          {steps.map((step, index) => (
             <button
               key={step.id}
               type="button"

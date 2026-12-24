@@ -16,19 +16,60 @@ export const LEISURE_IMAGES: readonly ShowcaseImage[] = [
   { src: `${base}/leisure/aureum-playland-3.webp`, alt: 'Family entertainment rides in the Aureum playland', label: 'Family entertainment' },
 ];
 
-/** Office interiors from the Aureum Catalogue (corporate offices chapter). */
+/** Office interiors: the December 2026 office hall renders. */
 export const OFFICE_IMAGES: readonly ShowcaseImage[] = [
-  { src: `${base}/offices/aureum-office-workspace.webp`, alt: 'Open-plan Aureum corporate office with linear ceiling lighting and workstations', label: 'Open-plan workspace' },
-  { src: `${base}/offices/aureum-office-reception.webp`, alt: 'Aureum corporate office reception with timber seating and wayfinding signage', label: 'Reception & wayfinding' },
+  { src: `${base}/offices/aureum-office-open-plan.webp`, alt: 'Open-plan Aureum office hall with stone-clad columns, planters and floor-to-ceiling glazing', label: 'Open-plan office hall' },
+  { src: `${base}/offices/aureum-office-workstations.webp`, alt: 'Rows of Aureum office workstations beside full-height windows', label: 'Workstations' },
+  { src: `${base}/offices/aureum-office-focus-pods.webp`, alt: 'Upholstered focus pods and planters beside the Aureum office floor', label: 'Focus pods' },
 ];
 
-export const RESIDENCE_IMAGES: readonly ShowcaseImage[] = [
-  { src: `${base}/residences/aureum-lounge-1.webp`, alt: 'Aureum apartment lounge with open kitchen', label: 'Living & kitchen' },
-  { src: `${base}/residences/aureum-bedroom-1.webp`, alt: 'Aureum apartment bedroom with built-in wardrobes', label: 'Bedroom' },
+/*
+ * Every home type has its own pictures. A picture may appear on several pages, but always for the same
+ * home type, so buyers never see one room presented as two different homes.
+ */
+export const STUDIO_IMAGES = {
+  wholeRoom: { src: `${base}/residences/studio/aureum-studio-whole-room.webp`, alt: 'Aureum studio seen from the entrance, with the kitchen, bed and seating in one room', label: 'Studio · the whole room' },
+  bed: { src: `${base}/residences/studio/aureum-studio-bed.webp`, alt: 'Aureum studio bed with a walnut headboard wall beside the kitchen', label: 'Studio · bed & kitchen' },
+  seating: { src: `${base}/residences/studio/aureum-studio-seating.webp`, alt: 'Aureum studio seating corner beside the window and media wall', label: 'Studio · seating corner' },
+} as const satisfies Record<string, ShowcaseImage>;
+
+export const ONE_BED_IMAGES = {
+  lounge: { src: `${base}/residences/one-bed/aureum-one-bed-lounge.webp`, alt: 'Aureum one-bedroom apartment lounge with a corner sofa and warm cove lighting', label: '1 Bed · lounge' },
+  loungeKitchen: { src: `${base}/residences/one-bed/aureum-one-bed-lounge-kitchen.webp`, alt: 'Aureum one-bedroom apartment lounge opening onto the kitchen', label: '1 Bed · lounge & kitchen' },
+  seating: { src: `${base}/residences/one-bed/aureum-one-bed-seating.webp`, alt: 'Aureum one-bedroom apartment seating area with abstract wall art', label: '1 Bed · seating area' },
+  kitchen: { src: `${base}/residences/one-bed/aureum-one-bed-kitchen.webp`, alt: 'Aureum one-bedroom apartment kitchen seen from the sofa', label: '1 Bed · kitchen from the sofa' },
+  bedroom: { src: `${base}/residences/one-bed/aureum-one-bed-bedroom.webp`, alt: 'Aureum one-bedroom apartment bedroom with built-in wardrobes', label: '1 Bed · bedroom' },
+  bedroomWindow: { src: `${base}/residences/one-bed/aureum-one-bed-bedroom-window.webp`, alt: 'Aureum one-bedroom apartment bed and armchair beside the window', label: '1 Bed · bedroom by the window' },
+} as const satisfies Record<string, ShowcaseImage>;
+
+const REPRESENTATIVE_NOTE = 'Representative artist’s impression';
+
+export const TWO_BED_IMAGES = {
+  lounge: { src: `${base}/residences/two-bed/aureum-two-bed-lounge.webp`, alt: 'Two-bedroom apartment lounge with a dark sofa, marble floor and forest mural', label: '2 Bed · lounge', note: REPRESENTATIVE_NOTE },
+  kitchen: { src: `${base}/residences/two-bed/aureum-two-bed-kitchen.webp`, alt: 'Two-bedroom apartment kitchen open to the lounge', label: '2 Bed · open kitchen', note: REPRESENTATIVE_NOTE },
+  seating: { src: `${base}/residences/two-bed/aureum-two-bed-seating.webp`, alt: 'Two-bedroom apartment seating beside the front door', label: '2 Bed · seating', note: REPRESENTATIVE_NOTE },
+  bedroom: { src: `${base}/residences/two-bed/aureum-two-bed-bedroom.webp`, alt: 'Two-bedroom apartment bedroom with built-in wardrobes and dark curtains', label: '2 Bed · bedroom', note: REPRESENTATIVE_NOTE },
+  mediaWall: { src: `${base}/residences/two-bed/aureum-two-bed-media-wall.webp`, alt: 'Two-bedroom apartment bedroom media wall with a misty forest mural', label: '2 Bed · bedroom media wall', note: REPRESENTATIVE_NOTE },
+} as const satisfies Record<string, ShowcaseImage>;
+
+export const TWO_BED_SERVANT_IMAGES = {
+  loungeDining: { src: `${base}/residences/two-bed-servant/aureum-two-bed-servant-lounge.webp`, alt: 'Lounge and six-seat dining table of the two-bedroom home with servant room, seen from above', label: '2 Bed + servant · lounge & dining' },
+  bedrooms: { src: `${base}/residences/two-bed-servant/aureum-two-bed-servant-bedrooms.webp`, alt: 'The two matching bedrooms of the two-bedroom home with servant room, seen from above', label: '2 Bed + servant · both bedrooms' },
+  kitchen: { src: `${base}/residences/two-bed-servant/aureum-two-bed-servant-kitchen.webp`, alt: 'L-shaped kitchen of the two-bedroom home with servant room, seen from above', label: '2 Bed + servant · kitchen' },
+} as const satisfies Record<string, ShowcaseImage>;
+
+export const CORRIDOR_IMAGES: readonly ShowcaseImage[] = [
   { src: `${base}/residences/aureum-corridor-1.webp`, alt: 'Hotel-style residential corridor at Aureum', label: 'Residential corridor' },
-  { src: `${base}/residences/aureum-lounge-2.webp`, alt: 'Aureum apartment living area with forest feature wall', label: 'Living area' },
-  { src: `${base}/residences/aureum-bedroom-2.webp`, alt: 'Aureum apartment bedroom with a TV wall', label: 'Bedroom view' },
   { src: `${base}/residences/aureum-corridor-2.webp`, alt: 'Residential corridor with numbered apartment doors', label: 'Arrival corridor' },
+];
+
+/** Every residential interior, home by home, for the gallery page. */
+export const RESIDENCE_IMAGES: readonly ShowcaseImage[] = [
+  ...Object.values(ONE_BED_IMAGES),
+  ...Object.values(STUDIO_IMAGES),
+  ...Object.values(TWO_BED_IMAGES),
+  ...Object.values(TWO_BED_SERVANT_IMAGES),
+  ...CORRIDOR_IMAGES,
 ];
 
 /** Five-second interior walkthrough clips (silent, 1280 × 960), in the order a resident arrives home. */
@@ -38,12 +79,6 @@ export const RESIDENCE_CLIPS = [
   { src: '/video/aureum-corridor-clip-3.mp4', label: 'Your front door', detail: 'A full-height door opens straight into the living space.' },
   { src: '/video/aureum-lounge-clip.mp4', label: 'Living & dining', detail: 'Open kitchen, dining and lounge with floor-to-ceiling glazing.' },
 ] as const;
-
-export const ONE_BEDROOM_VIRTUAL_TOUR = {
-  src: '/video/aureum-1-bedroom-virtual-tour.mp4',
-  poster: '/video/posters/aureum-1-bedroom-virtual-tour.webp',
-  label: '1-bedroom virtual tour',
-} as const;
 
 export const STUDIO_VIRTUAL_TOUR = {
   src: '/video/aureum-studio-virtual-tour.mp4',
@@ -64,18 +99,13 @@ export const RESIDENCE_FEATURED_VIDEOS = [
     label: 'Studio apartment virtual tour',
     detail: 'A compact studio layout with the living, sleeping and kitchen zones brought together.',
   },
-  {
-    src: ONE_BEDROOM_VIRTUAL_TOUR.src,
-    poster: ONE_BEDROOM_VIRTUAL_TOUR.poster,
-    label: '1-bedroom apartment virtual tour',
-    detail: 'A separate bedroom, living space and kitchen arranged for everyday life.',
-  },
 ] as const;
 
-export const CUTAWAY_IMAGES: readonly ShowcaseImage[] = [
-  { src: `${base}/residences/aureum-studio-cutaway.webp`, alt: 'Representative 3D layout of an Aureum studio apartment', label: 'Studio · representative layout' },
-  { src: `${base}/residences/aureum-two-bed-cutaway.webp`, alt: 'Representative 3D layout of an Aureum two-bedroom apartment', label: 'Two bedrooms · representative layout' },
-];
+export const STUDIO_CUTAWAY: ShowcaseImage = { src: `${base}/residences/aureum-studio-cutaway.webp`, alt: 'Representative 3D layout of an Aureum studio apartment', label: 'Studio · representative layout' };
+export const ONE_BED_CUTAWAY: ShowcaseImage = { src: `${base}/residences/one-bed/aureum-one-bed-cutaway.webp`, alt: 'Representative 3D layout of an Aureum one-bedroom apartment', label: 'One bedroom · representative layout' };
+export const TWO_BED_SERVANT_CUTAWAY: ShowcaseImage = { src: `${base}/residences/two-bed-servant/aureum-two-bed-servant-cutaway.webp`, alt: 'Representative 3D layout of an Aureum two-bedroom apartment with servant room', label: 'Two bedrooms + servant room · representative layout' };
+
+export const CUTAWAY_IMAGES: readonly ShowcaseImage[] = [STUDIO_CUTAWAY, ONE_BED_CUTAWAY, TWO_BED_SERVANT_CUTAWAY];
 
 const PLAN_NOTE = 'Subject to final approved drawings';
 
@@ -97,9 +127,9 @@ export const ARCHITECTURE_AERIAL: ShowcaseImage = { src: `${base}/renders/aureum
 export const ARCHITECTURE_DUSK: ShowcaseImage = { src: `${base}/renders/aureum-architecture-dusk.webp`, alt: 'Aureum Mall & Residences at dusk with the glass atrium glowing', label: 'Aureum at dusk' };
 export const ARCHITECTURE_CONTEXT: ShowcaseImage = { src: `${base}/renders/aureum-architecture-context.webp`, alt: 'Aerial context view of Aureum Mall & Residences at the Bahria Town Ring Road Interchange', label: 'The address from above' };
 
-export const EXTERIOR_EVENING: ShowcaseImage = { src: `${base}/renders/aureum-exterior-evening.jpg`, alt: 'Aureum Mall & Residences in the evening with warm lighting', label: 'Aureum in the evening' };
+export const EXTERIOR_EVENING: ShowcaseImage = { src: `${base}/renders/aureum-exterior-evening.webp`, alt: 'Aureum Mall & Residences in the evening with warm lighting', label: 'Aureum in the evening' };
 export const EXTERIOR_NIGHT: ShowcaseImage = EXTERIOR_EVENING;
-export const EXTERIOR_DAY_WIDE: ShowcaseImage = { src: `${base}/renders/aureum-exterior-day-wide.jpg`, alt: 'Aureum Mall & Residences during the day, showing the full building with residences, hotel and mall', label: 'The complete destination' };
+export const EXTERIOR_DAY_WIDE: ShowcaseImage = { src: `${base}/renders/aureum-exterior-day-wide.webp`, alt: 'Aureum Mall & Residences during the day, showing the full building with residences, hotel and mall', label: 'The complete destination' };
 export const EXTERIOR_NIGHT_WIDE: ShowcaseImage = EXTERIOR_DAY_WIDE;
 export const RING_ROAD_SUNSET: ShowcaseImage = { src: `${base}/renders/aureum-ring-road-sunset.jpg`, alt: 'Aureum Mall & Residences at sunset viewed from Ring Road', label: 'From Ring Road' };
 export const MAIN_ROAD_VIEW: ShowcaseImage = { src: `${base}/renders/aureum-main-road-view.jpg`, alt: 'Aureum Mall & Residences viewed from the main road underpass', label: 'From the main road' };

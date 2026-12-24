@@ -7,7 +7,7 @@ import { PageSchemas } from '@/features/content-seo/components/PageSchemas';
 import { BrochureDownloads } from '@/features/project-showcase/components/BrochureDownloads';
 import { ApartmentTypesSection, ShowcaseFigure } from '@/features/project-showcase/components/ProjectShowcase';
 import { ResidenceWalkthrough } from '@/features/project-showcase/components/ResidenceWalkthrough';
-import { CUTAWAY_IMAGES, EXTERIOR_NIGHT_WIDE, FOOD_COURT_IMAGE, RESIDENCE_IMAGES } from '@/features/project-showcase/images';
+import { CORRIDOR_IMAGES, EXTERIOR_NIGHT_WIDE, FOOD_COURT_IMAGE, ONE_BED_IMAGES, STUDIO_IMAGES, TWO_BED_IMAGES, TWO_BED_SERVANT_IMAGES } from '@/features/project-showcase/images';
 import { PropertyEnquiry } from '@/features/wordpress-conversion/components/WordPressPageLayouts';
 import { ResidenceGallery } from './ResidenceGallery';
 import { ResidenceSequence } from './ResidenceSequence';
@@ -20,25 +20,28 @@ const chapters = [
     label: 'Arrival',
     title: 'A private arrival',
     text: 'A dedicated residential entrance, a 28 × 50 ft lobby and three lifts serve the homes on the sixth through twelfth floors.',
-    image: RESIDENCE_IMAGES[2],
+    image: CORRIDOR_IMAGES[0],
   },
   {
     label: 'Light & space',
     title: 'Life around the courtyard',
     text: 'The apartments are arranged around an open-to-sky courtyard. In the living spaces, the interior renders show how glazing, seating and dining relate to one another.',
-    image: RESIDENCE_IMAGES[3],
+    image: ONE_BED_IMAGES.seating,
   },
   {
     label: 'Interior details',
     title: 'Closer to the details',
     text: 'Look closely at the grain of the wardrobe fronts, the upholstered headboard and the lighting in the bedroom render. These details illustrate the interior concept. Final finishes and fit-out are subject to confirmation.',
-    image: RESIDENCE_IMAGES[1],
+    image: ONE_BED_IMAGES.bedroom,
   },
 ];
 
+// Each picture appears once on this page, labelled with the home it belongs to.
+const pictures = [ONE_BED_IMAGES.bedroomWindow, STUDIO_IMAGES.seating, TWO_BED_IMAGES.mediaWall, TWO_BED_SERVANT_IMAGES.bedrooms];
+
 export default function Page() {
   const exterior = '/assets/aureum/approved/renders/aureum-exterior-day-view.webp';
-  const journal = [RESIDENCE_IMAGES[0], RESIDENCE_IMAGES[4], RESIDENCE_IMAGES[5], EXTERIOR_NIGHT_WIDE];
+  const journal = [ONE_BED_IMAGES.loungeKitchen, TWO_BED_IMAGES.lounge, TWO_BED_SERVANT_IMAGES.loungeDining, EXTERIOR_NIGHT_WIDE];
   return (
     <div className={styles.residences}>
       <PageSchemas route="/apartments" tableIds={['apartments']} />
@@ -73,12 +76,12 @@ export default function Page() {
             <p>Apartments for sale in Bahria Town Lahore at Aureum: studios, one- and two-bedroom homes and Signature Glass Apartments share a private arrival on the residential levels, from 426 to 1,727 sq ft with prices and instalment plans.</p>
           </header>
           <div className={styles.journalLayout}>
-            <ShowcaseFigure image={RESIDENCE_IMAGES[2]} sizes="(max-width: 899px) 45vw, 22vw" />
+            <ShowcaseFigure image={STUDIO_IMAGES.wholeRoom} sizes="(max-width: 899px) 45vw, 22vw" />
             <ResidenceGallery views={journal.map((view) => ({
               label: view.label ?? view.alt,
               figure: <ShowcaseFigure image={view} sizes="(max-width: 899px) 94vw, 56vw" />,
             }))} />
-            <ShowcaseFigure image={RESIDENCE_IMAGES[1]} sizes="(max-width: 899px) 45vw, 22vw" />
+            <ShowcaseFigure image={TWO_BED_IMAGES.bedroom} sizes="(max-width: 899px) 45vw, 22vw" />
           </div>
         </div>
       </section>
@@ -99,7 +102,7 @@ export default function Page() {
       </section>
 
       <section className={styles.tour} aria-labelledby="residence-tour">
-        <Image src={RESIDENCE_IMAGES[3].src} alt="" fill sizes="100vw" />
+        <Image src={ONE_BED_IMAGES.kitchen.src} alt="" fill sizes="100vw" />
         <div className={`container ${styles.tourCopy}`}>
           <Eyebrow>Aureum interiors · Artist’s impression</Eyebrow>
           <h2 id="residence-tour">Take a closer look.</h2>
@@ -127,8 +130,8 @@ export default function Page() {
         id="residence-gallery"
         eyebrow="Aureum Residences"
         heading="The residences in pictures."
-        labels={[...RESIDENCE_IMAGES.slice(4), ...CUTAWAY_IMAGES].map((img) => img.label!)}
-        slides={[...RESIDENCE_IMAGES.slice(4), ...CUTAWAY_IMAGES].map((image) => (
+        labels={pictures.map((img) => img.label!)}
+        slides={pictures.map((image) => (
           <ShowcaseFigure key={image.src} image={image} sizes="(max-width: 760px) 94vw, 88vw" />
         ))}
       />
