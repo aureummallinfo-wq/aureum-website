@@ -499,6 +499,10 @@
   gap: 1px 10px;
 }
 
+.journalLayout > figure figcaption span {
+  white-space: normal;
+}
+
 .journalFrames {
   display: grid;
   overflow: hidden;

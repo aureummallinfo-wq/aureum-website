@@ -39,8 +39,8 @@ export const D5_VIRTUAL_TOURS = [
     title: 'Trampoline Park 360°',
     description: 'Explore the trampoline park experience next to the food court and play land.',
     url: 'https://share.d5render.com/user-hub/showreel/shortLink/4vk6qz',
-    poster: '/assets/aureum/approved/leisure/aureum-playland-2.webp',
-    posterAlt: 'Artist’s impression of Aureum family leisure spaces',
+    poster: '/assets/aureum/approved/leisure/aureum-trampoline-park.webp',
+    posterAlt: 'Artist’s impression of the Aureum trampoline park',
   },
   {
     id: 'office-360',
@@ -48,7 +48,7 @@ export const D5_VIRTUAL_TOURS = [
     title: 'Office 360°',
     description: 'Step into the full-glass office experience with Ring Road views and a focused arrival.',
     url: 'https://showreel.d5render.com/personal-krpano?directory=https://usa.asset.d5cdn.com/tourProject/pano_roam_1793802211775_3314448/&tourId=2117987816020766721',
-    poster: '/assets/aureum/approved/offices/aureum-office-workspace.webp',
+    poster: '/assets/aureum/approved/offices/aureum-office-open-plan.webp',
     posterAlt: 'Artist’s impression of an Aureum office workspace',
   },
 ] as const;
@@ -132,7 +132,7 @@ export const PROJECT_MEDIA: readonly ImmersiveMediaAsset[] = [
     description: 'Open living and dining areas with floor-to-ceiling glazing. Interior impression.',
     alt: 'Aureum apartment lounge with open kitchen',
     caption: 'Studios, one- and two-bedroom apartments on the 6th to 12th floors.',
-    src: '/assets/aureum/approved/residences/aureum-lounge-1.webp',
+    src: '/assets/aureum/approved/residences/one-bed/aureum-one-bed-lounge-kitchen.webp',
   },
   {
     id: 'ground-floor',

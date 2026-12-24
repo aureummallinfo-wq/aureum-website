@@ -5,7 +5,7 @@ export function ResidenceWalkthrough() {
   return (
     <section className="section walkthroughSection" aria-labelledby="walkthrough-heading">
       <div className="container">
-        <SectionHeading id="walkthrough-heading" eyebrow="Step inside" title="Choose your residence walkthrough." description="Select one of the latest residential videos to preview a Studio or 1-bedroom home." />
+        <SectionHeading id="walkthrough-heading" eyebrow="Step inside" title="Walk through a studio." description="A short film of the studio home, from the front door to the window." />
         <ol className="walkthroughGrid">
           {RESIDENCE_FEATURED_VIDEOS.map((clip) => (
             <li key={clip.src} className="walkthroughItem">
