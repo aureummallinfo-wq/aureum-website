@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -23,7 +23,9 @@ export function CinemaRotation({ slides, labels, id, eyebrow, heading }: CinemaR
   const [current, setCurrent] = useState(0);
   const total = slides.length;
 
-  useEffect(() => {
+  // Pinning wraps this element in a spacer that React doesn't know about. A layout effect's cleanup unwraps it
+  // before React removes the page; with useEffect it runs too late and leaving the page crashes (removeChild).
+  useLayoutEffect(() => {
     if (isAnimationsOff() || total < 2) return;
 
     const wrap = wrapRef.current;
