@@ -164,8 +164,9 @@ export function useTextReveal(selector = '.gsap-text-reveal') {
         const text = heading.textContent || '';
         const words = text.split(/\s+/).filter(Boolean);
 
+        // The extra padding keeps the tails of letters such as y and p inside the mask.
         heading.innerHTML = words
-          .map((word) => `<span class="gsap-word-mask" style="display:inline-block;overflow:hidden;vertical-align:top"><span class="gsap-word" style="display:inline-block;transform:translateY(100%)">${word}</span></span>`)
+          .map((word) => `<span class="gsap-word-mask" style="display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:0.25em;margin-bottom:-0.25em"><span class="gsap-word" style="display:inline-block;transform:translateY(130%)">${word}</span></span>`)
           .join(' ');
 
         const wordEls = heading.querySelectorAll('.gsap-word');

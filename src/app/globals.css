@@ -9204,12 +9204,15 @@ video {
   align-items: center;
   background: #0a0a0a;
   overflow: hidden;
-  padding: 0;
+  /* Room for the fixed site header plus the title above the picture, and for the controls below it. */
+  --cinema-top: 184px;
+  --cinema-bottom: 72px;
+  padding: var(--cinema-top) 0 var(--cinema-bottom);
 }
 
 .cinemaHeader {
   position: absolute;
-  top: clamp(24px, 5vh, 56px);
+  top: 100px;
   left: 50%;
   transform: translateX(-50%);
   text-align: center;
@@ -9227,7 +9230,9 @@ video {
   margin-bottom: 10px;
 }
 
-.cinemaHeading {
+.cinemaHeader .cinemaHeading {
+  max-width: none;
+  margin: 0;
   font-size: clamp(24px, 3vw, 42px);
   font-weight: 300;
   color: #fff;
@@ -9236,7 +9241,8 @@ video {
 
 .cinemaViewport {
   position: relative;
-  width: min(88vw, 1100px);
+  /* Never taller than the space left between the title and the controls. */
+  width: min(88vw, 1100px, max(280px, (100vh - var(--cinema-top) - var(--cinema-bottom)) * 1.6));
   aspect-ratio: 16 / 10;
   transform-style: preserve-3d;
   flex-shrink: 0;
@@ -9270,10 +9276,10 @@ video {
 
 .cinemaControls {
   position: absolute;
-  bottom: clamp(16px, 3vh, 40px);
+  bottom: clamp(16px, 3vh, 28px);
   left: 50%;
   transform: translateX(-50%);
-  width: 100%;
+  width: min(88vw, 1100px);
   display: flex;
   align-items: center;
   gap: 20px;
@@ -9318,8 +9324,11 @@ video {
 }
 
 @media (max-width: 760px) {
-  .cinemaViewport { width: 94vw; }
-  .cinemaControls { gap: 12px; }
+  /* The Call / WhatsApp / Book visit bar covers the bottom of the screen on phones. */
+  .cinemaRotation { --cinema-top: 160px; --cinema-bottom: 116px; }
+  .cinemaHeader { top: 92px; }
+  .cinemaViewport { width: min(94vw, max(280px, (100vh - var(--cinema-top) - var(--cinema-bottom)) * 1.6)); }
+  .cinemaControls { gap: 12px; bottom: 80px; }
   .cinemaLabel { display: none; }
 }
 

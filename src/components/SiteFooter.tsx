@@ -27,7 +27,7 @@ export function SiteFooter() {
       <div className="container footerTop">
         <div className="footerIntro">
           <BrandMark tone="light" />
-          <p className="footerStatement">{SITE.tagline}.</p>
+          <p className="footerStatement">{SITE.tagline}</p>
           <p className="footerDeveloper">Developed by {DEVELOPER.name} ({DEVELOPER.shortName}).</p>
           <ButtonLink href="/contact?intent=site_visit#enquiry">Book a visit</ButtonLink>
         </div>
