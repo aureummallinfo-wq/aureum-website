@@ -1,4 +1,4 @@
-// Generated from public/assets/aureum/approved/blog: the cover image available for each migrated article.
+// Generated from public/assets/aureum/approved/news-covers: the cover image available for each migrated article.
 export const BLOG_IMAGE_NAMES: ReadonlySet<string> = new Set([
   'amenities-in-apartments-property-value',
   'apartment-buying-guide-checklist',

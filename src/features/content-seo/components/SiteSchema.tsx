@@ -31,7 +31,7 @@ const SITE_SCHEMA = {
       url: SITE.url,
       telephone: SITE.phoneE164,
       email: SITE.email,
-      image: `${SITE.url}/assets/aureum/approved/og/og-default.jpg`,
+      image: `${SITE.url}/assets/aureum/approved/og/og-default-v2.jpg`,
       logo: `${SITE.url}/assets/aureum/Logo.png`,
       address: POSTAL_ADDRESS,
       openingHoursSpecification: {

@@ -23,10 +23,10 @@ The selected images already exist in the Aureum project and should be copied to 
 
 | Shot | File | Role in film | Motion treatment |
 |---|---|---|---|
-| 01 | `aureum-architecture-context.webp` | Establish Lahore and Aureum’s wider urban setting | Slow 2.5% push-in from the city toward the project |
-| 02 | `aureum-architecture-aerial.webp` | Reveal the complete mall, hotel, residences, atrium, roads, and landscape | Gentle diagonal parallax; keep the atrium near the visual center |
-| 03 | `aureum-exterior-ring-road-interchange.webp` | Show the destination from the approach and make the Ring Road relationship legible | Horizontal camera drift toward the entrance |
-| 04 | `aureum-architecture-dusk.webp` | Introduce the warm architectural mood and the mixed-use identity | Slow vertical lift from mall to hotel and residences |
+| 01 | `aureum-architecture-context-v2.webp` | Establish Lahore and Aureum’s wider urban setting | Slow 2.5% push-in from the city toward the project |
+| 02 | `aureum-architecture-aerial-v2.webp` | Reveal the complete mall, hotel, residences, atrium, roads, and landscape | Gentle diagonal parallax; keep the atrium near the visual center |
+| 03 | `aureum-exterior-ring-road-interchange-v2.webp` | Show the destination from the approach and make the Ring Road relationship legible | Horizontal camera drift toward the entrance |
+| 04 | `aureum-architecture-dusk-v2.webp` | Introduce the warm architectural mood and the mixed-use identity | Slow vertical lift from mall to hotel and residences |
 | 05 | `Glass Atrium View 03.webp` | Detail cut: glass, structure, light, and the central arrival experience | Short crossfade with a subtle scale-down |
 | 06 | `Aureum Mall Exterior Evening View.webp` | Evening arrival and commercial energy | Pan across the facade; preserve the center sky area for copy |
 | 07 | `aureum-exterior-night-wide.webp` | Final hero reveal and title frame | Fade to deep blue, then reveal the Aureum title letter by letter |
@@ -35,19 +35,19 @@ The selected images already exist in the Aureum project and should be copied to 
 
 ### 0.00–1.80 seconds — The city context
 
-Use `aureum-architecture-context.webp`. Begin with a dark charcoal overlay, then reveal the Lahore context. No headline yet. A small kicker may appear: `BAHRIA TOWN · RING ROAD INTERCHANGE · LAHORE`.
+Use `aureum-architecture-context-v2.webp`. Begin with a dark charcoal overlay, then reveal the Lahore context. No headline yet. A small kicker may appear: `BAHRIA TOWN · RING ROAD INTERCHANGE · LAHORE`.
 
 ### 1.80–4.00 seconds — The landmark from above
 
-Transition to `aureum-architecture-aerial.webp`. Use a slow crop movement so the viewer discovers the mall, hotel, residences, water channel, and roads in one continuous moment.
+Transition to `aureum-architecture-aerial-v2.webp`. Use a slow crop movement so the viewer discovers the mall, hotel, residences, water channel, and roads in one continuous moment.
 
 ### 4.00–6.00 seconds — The approach
 
-Use `aureum-exterior-ring-road-interchange.webp`. The movement should imply arrival from the Ring Road without pretending to be turn-by-turn navigation.
+Use `aureum-exterior-ring-road-interchange-v2.webp`. The movement should imply arrival from the Ring Road without pretending to be turn-by-turn navigation.
 
 ### 6.00–8.00 seconds — The architectural identity
 
-Use `aureum-architecture-dusk.webp`. Move from the mall frontage upward to the residences and hotel. This is the emotional midpoint of the film.
+Use `aureum-architecture-dusk-v2.webp`. Move from the mall frontage upward to the residences and hotel. This is the emotional midpoint of the film.
 
 ### 8.00–9.60 seconds — The atrium detail
 
@@ -78,7 +78,7 @@ Reveal the letters in small groups, not with a dramatic bounce. Hold the final f
 
 - Keep the hero title in the upper-left or lower-left safe area on desktop.
 - Use the darker sky/landscape area in the dusk and evening images for readable text.
-- On mobile, use `aureum-architecture-dusk.webp` or a dedicated 9:16 crop; do not simply squeeze the aerial frame.
+- On mobile, use `aureum-architecture-dusk-v2.webp` or a dedicated 9:16 crop; do not simply squeeze the aerial frame.
 - Keep the logo and navigation above the film in a low-contrast floating bar.
 
 ## Implementation mapping

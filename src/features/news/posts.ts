@@ -37,7 +37,7 @@ export function postImage(post: NewsPost) {
   const names = [...BLOG_IMAGE_NAMES];
   const name = [post.slug, post.legacySlug].find((slug) => BLOG_IMAGE_NAMES.has(slug))
     ?? names.find((candidate) => candidate.includes(post.legacySlug) || post.legacySlug.includes(candidate));
-  return name ? `/assets/aureum/approved/blog/${name}.webp` : undefined;
+  return name ? `/assets/aureum/approved/news-covers/${name}.webp` : undefined;
 }
 
 const LEGACY_PROJECT_NAME = 'Aureum Mall & Residency';

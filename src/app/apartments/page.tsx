@@ -37,7 +37,7 @@ const chapters = [
 ];
 
 export default function Page() {
-  const exterior = '/assets/aureum/approved/renders/aureum-exterior-day-view.webp';
+  const exterior = '/assets/aureum/approved/renders/aureum-exterior-day-view-v2.webp';
   const journal = [RESIDENCE_IMAGES[0], RESIDENCE_IMAGES[4], RESIDENCE_IMAGES[5], EXTERIOR_NIGHT_WIDE];
   return (
     <div className={styles.residences}>
