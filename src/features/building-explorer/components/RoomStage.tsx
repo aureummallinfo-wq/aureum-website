@@ -84,6 +84,8 @@ export function RoomStage({ kicker, scenes, index, reducedMotion, onMove, onClos
           }}
           onPointerDown={(event) => {
             if (showTour) return;
+            // Capturing the pointer would send the click to the viewer instead of the 360° and close buttons on it.
+            if ((event.target as Element).closest('button')) return;
             event.currentTarget.setPointerCapture(event.pointerId);
             drag.current = { x: event.clientX, pan, width: event.currentTarget.clientWidth };
           }}

@@ -25,6 +25,15 @@ export const VIRTUAL_TOUR = {
  * heavyweight 8K panorama is never downloaded as part of the Aureum page load. */
 export const D5_VIRTUAL_TOURS = [
   {
+    id: 'second-floor-shopping-360',
+    label: 'The mall',
+    title: 'Second Floor Shopping Area 360°',
+    description: 'Look around the planned second-floor shopping area, with shopfronts on every side.',
+    url: 'https://share.d5render.com/user-hub/showreel/shortLink/9607ip',
+    poster: '/assets/aureum/approved/mall/aureum-mall-shopfronts-v2.webp',
+    posterAlt: 'Artist’s impression of shopfronts at Aureum Mall',
+  },
+  {
     id: 'playland-360',
     label: 'Family leisure',
     title: 'Play Land 360°',
