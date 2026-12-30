@@ -81,6 +81,18 @@
   margin-top: 44px;
 }
 
+.pictures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(22px, 3vw, 40px) clamp(16px, 2.4vw, 32px);
+  margin-top: 44px;
+}
+
+.pictures :global(.showcaseFigureImage) {
+  aspect-ratio: 4 / 3;
+  border-radius: 0;
+}
+
 .themes section {
   padding-top: 18px;
   border-top: 1px solid var(--line-gold);
@@ -116,6 +128,12 @@
 
   .themes {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .pictures {
+    grid-template-columns: 1fr;
   }
 }
 
