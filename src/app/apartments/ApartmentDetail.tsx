@@ -24,7 +24,7 @@ const layouts = {
     intro: 'Inner and outer one-bedroom apartments of 622 and 658 sq ft at Aureum, Bahria Town Lahore, from PKR 13,373,000. A separate bedroom and living area give each layout distinct spaces for resting and entertaining.',
     hero: ONE_BED_IMAGES.lounge,
     plan: {
-      src: '/assets/aureum/approved/floor-plans/aureum-1-bed-apartment-floor-plan.webp',
+      src: '/assets/aureum/approved/floor-plans/homes/aureum-658-sq-ft-plan.webp',
       alt: '658 sq ft one-bedroom plan with lounge, kitchen, bathroom and balcony',
       label: '658 sq ft · one-bedroom floor plan',
       note: 'Subject to final approved drawings',

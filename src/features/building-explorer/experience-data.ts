@@ -2,6 +2,7 @@ import { D5_VIRTUAL_TOURS } from '@/features/immersive-media/data';
 import { ONE_BED_IMAGES, STUDIO_IMAGES, TWO_BED_IMAGES, TWO_BED_SERVANT_IMAGES } from '@/features/project-showcase/images';
 import { ACCESS } from '@/lib/project-facts';
 import { formatLakhCrore, formatPKR, startingPrice, unitsForTables } from '@/features/payment-plans/units';
+import type { HomePlan } from './home-plans';
 import { floorAnchor, floorOutline, WING_RIGHT, zoneOutline, type Outline } from './tower-geometry';
 
 export type ExplorerFloor = {
@@ -44,6 +45,8 @@ export type ExplorerResidence = {
   /** Intrinsic width / height of the cutaway, so hotspots (in % of the image) stay on their rooms. */
   cutawayRatio: number;
   visual: '3d' | 'plan';
+  /** The same home seen straight from above, where that render exists. */
+  fromAbove?: HomePlan;
   rooms: readonly ExplorerRoom[];
 };
 
@@ -72,6 +75,12 @@ export const EXPLORER_FLOORS: readonly ExplorerFloor[] = [12, 11, 10, 9, 8, 7, 6
 
 const picture = ({ src, alt }: { src: string; alt: string }) => ({ image: src, imageAlt: alt });
 
+const fromAbove = (file: string, ratio: number, spots: HomePlan['spots']): HomePlan => ({
+  image: `/assets/aureum/approved/residences/${file}-from-above.webp`,
+  ratio,
+  spots,
+});
+
 /** Each home shows only its own pictures; none is shared with another home (checked in residence-sizes.test.ts). */
 export const EXPLORER_RESIDENCES: readonly ExplorerResidence[] = [
   {
@@ -85,6 +94,7 @@ export const EXPLORER_RESIDENCES: readonly ExplorerResidence[] = [
     cutawayAlt: 'Representative isometric cutaway of an Aureum studio apartment',
     cutawayRatio: 1800 / 1815,
     visual: '3d',
+    fromAbove: fromAbove('studio/aureum-studio', 1296 / 2200, [[33, 72], [67, 44], [30, 30]]),
     rooms: [
       {
         id: 'kitchen',
@@ -117,10 +127,11 @@ export const EXPLORER_RESIDENCES: readonly ExplorerResidence[] = [
     title: 'One-Bedroom Apartment',
     detail: 'A separate bedroom with balcony and bathroom, and a lounge with an open kitchen.',
     layoutSqFt: 658,
-    cutaway: '/assets/aureum/approved/floor-plans/aureum-1-bed-apartment-floor-plan.webp',
-    cutawayAlt: 'Approved floor plan of the 658 sq ft Aureum one-bedroom apartment, with room sizes',
-    cutawayRatio: 1500 / 2120,
-    visual: 'plan',
+    cutaway: '/assets/aureum/approved/residences/one-bed/aureum-one-bed-cutaway.webp',
+    cutawayAlt: 'Representative isometric cutaway of an Aureum one-bedroom apartment',
+    cutawayRatio: 2920 / 2824,
+    visual: '3d',
+    fromAbove: fromAbove('one-bed/aureum-one-bed', 858 / 2200, [[30, 63], [33, 39], [79, 78]]),
     rooms: [
       {
         id: 'lounge',
@@ -128,7 +139,7 @@ export const EXPLORER_RESIDENCES: readonly ExplorerResidence[] = [
         description: 'The lounge opens onto the kitchen, so cooking and living share one space.',
         size: '14′1½″ × 17′6″',
         ...picture(ONE_BED_IMAGES.loungeKitchen),
-        hotspot: { x: 33, y: 55 },
+        hotspot: { x: 37, y: 54 },
       },
       {
         id: 'bedroom',
@@ -136,14 +147,14 @@ export const EXPLORER_RESIDENCES: readonly ExplorerResidence[] = [
         description: 'A separate bedroom with a built-in wardrobe, its own bathroom and the balcony beyond.',
         size: '14′1½″ × 12′0″',
         ...picture(ONE_BED_IMAGES.bedroom),
-        hotspot: { x: 40, y: 38 },
+        hotspot: { x: 56, y: 36 },
       },
       {
         id: 'seating',
         label: 'Seating area',
         description: 'A corner sofa and coffee table sit at the front of the lounge.',
         ...picture(ONE_BED_IMAGES.seating),
-        hotspot: { x: 66, y: 76 },
+        hotspot: { x: 40, y: 79 },
       },
     ],
   },
@@ -195,6 +206,7 @@ export const EXPLORER_RESIDENCES: readonly ExplorerResidence[] = [
     cutawayAlt: 'Representative isometric cutaway of an Aureum two-bedroom apartment with servant room',
     cutawayRatio: 2796 / 2558,
     visual: '3d',
+    fromAbove: fromAbove('two-bed-servant/aureum-two-bed-servant', 1734 / 2200, [[71, 76], [20, 40], [17, 70]]),
     rooms: [
       {
         id: 'living-dining',
