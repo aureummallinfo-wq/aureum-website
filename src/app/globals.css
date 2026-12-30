@@ -4031,8 +4031,7 @@ textarea:focus-visible {
 .wpFloorGrid,
 .wpAmenitiesGrid,
 .wpPlansGrid,
-.wpLocationGrid,
-.wpTourGrid {
+.wpLocationGrid {
   display: grid;
   align-items: center;
   gap: clamp(42px, 7vw, 100px);
@@ -4729,162 +4728,42 @@ textarea:focus-visible {
   background: var(--brown);
 }
 
-/* 360° virtual tour (immersive-media/components/VirtualTourEmbed.tsx) */
-.wpTourSection,
-.tourSection {
-  background: var(--page);
-}
-
-.wpTourGrid {
-  grid-template-columns: minmax(280px, 0.72fr) minmax(0, 1.28fr);
-}
-
 .mediaHeroActions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
 }
 
-.tourSection .sectionHeading {
-  margin-bottom: 32px;
+/* D5 showreels (immersive-media/components/D5VirtualTours.tsx) */
+.d5ToursSection { background: var(--soft); }
+.d5ToursIntro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 0.7fr); gap: 48px; align-items: end; margin-bottom: 30px; }
+.d5ToursIntro h2 { max-width: 620px; margin: 10px 0 0; color: var(--indigo); font-size: clamp(30px, 4vw, 52px); line-height: 1.02; }
+.d5ToursIntro p { max-width: 480px; margin: 0; color: var(--muted); }
+.d5ToursGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
+.d5TourCard { display: flex; min-width: 0; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); box-shadow: var(--shadow-card); }
+.d5TourPoster { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--indigo); }
+.d5TourPoster img { object-fit: cover; transition: transform 500ms ease; }
+.d5TourPoster::after { position: absolute; inset: 0; content: ''; background: linear-gradient(180deg, rgba(28, 25, 120, 0.05) 30%, rgba(28, 25, 120, 0.72) 100%); }
+.d5TourPoster:hover img, .d5TourPoster:focus-visible img { transform: scale(1.04); }
+.d5TourPoster:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: -3px; }
+.d5TourBadge { position: absolute; top: 16px; left: 16px; z-index: 1; padding: 6px 9px; background: var(--mauve); color: var(--surface); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; }
+.d5TourPlay { position: absolute; right: 16px; bottom: 14px; z-index: 1; display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: var(--accent-soft); color: var(--indigo); font-size: 20px; font-weight: 700; }
+.d5TourCopy { display: flex; flex: 1; flex-direction: column; gap: 9px; padding: 20px; }
+.d5TourCopy h3 { margin: 0; color: var(--indigo); font-size: 22px; }
+.d5TourCopy h3 + p { flex: 1; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+.d5TourLink { align-self: flex-start; color: var(--mauve); font-size: 14px; font-weight: 700; }
+
+@media (max-width: 1100px) {
+  .d5ToursIntro { grid-template-columns: 1fr; gap: 16px; }
+  .d5ToursGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-.tourEmbed {
-  margin: 0;
-}
-
-.tourFrame {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  border-radius: var(--radius-sm);
-  background: var(--indigo);
-  box-shadow: var(--shadow-card);
-}
-
-.tourSection .tourFrame {
-  aspect-ratio: 16 / 8;
-}
-
-.tourFrame iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-
-.tourPoster {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--surface);
-  cursor: pointer;
-}
-
-.tourPoster img {
-  object-fit: cover;
-  transition: transform 600ms ease;
-}
-
-.tourPoster::after {
-  position: absolute;
-  inset: 0;
-  content: '';
-  background: linear-gradient(180deg, rgba(28, 25, 120, 0.1) 30%, rgba(28, 25, 120, 0.72) 100%);
-}
-
-.tourPoster:hover img,
-.tourPoster:focus-visible img {
-  transform: scale(1.04);
-}
-
-.tourPoster:focus-visible {
-  outline: 3px solid var(--accent-soft);
-  outline-offset: -3px;
-}
-
-.tourBadge {
-  position: absolute;
-  top: 18px;
-  left: 18px;
-  z-index: 1;
-  padding: 7px 11px;
-  background: var(--mauve);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-}
-
-.tourStart {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 22px;
-  border-radius: 2px;
-  background: var(--accent-soft);
-  color: var(--indigo);
-  font-size: 15px;
-  font-weight: 700;
-  box-shadow: 0 12px 30px rgba(28, 25, 120, 0.35);
-}
-
-.tourStartIcon {
-  font-size: 12px;
-}
-
-.tourMeta {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 18px;
-  margin-top: 14px;
-}
-
-.tourMeta p {
-  max-width: 640px;
-  margin: 0;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.tourMeta a {
-  flex: 0 0 auto;
-  color: var(--mauve);
-  font-size: 14px;
-  font-weight: 700;
-}
-
-@media (max-width: 900px) {
-  .wpTourGrid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 760px) {
-  .tourFrame,
-  .tourSection .tourFrame {
-    aspect-ratio: 4 / 5;
-  }
-
-  .tourMeta {
-    flex-direction: column;
-    gap: 8px;
-  }
+@media (max-width: 600px) {
+  .d5ToursGrid { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tourPoster img {
-    transition: none;
-  }
+  .d5TourPoster img { transition: none; }
 }
 
 /* ===== Project showcase (src/features/project-showcase) ===== */
@@ -5341,10 +5220,6 @@ h2:not(.srOnly) {
   .heroCinemaNote {
     display: none;
   }
-}
-
-.wpTourSection .sectionNote {
-  margin-top: 20px;
 }
 
 /* Footer */
@@ -7492,19 +7367,9 @@ body:has(> #main-content > section:first-of-type:is(.heroCinema, .wpInternalHero
   }
 }
 
-/* Headings inside a narrow column (tour, levels) get a size that fits the column. */
-.wpTourGrid .sectionHeading,
+/* Headings inside a narrow column (levels) get a size that fits the column. */
 .levelsGrid .sectionHeading {
   font-size: clamp(34px, 3.6vw, 52px);
-}
-
-.wpTourGrid .sectionHeading .sectionNote {
-  max-width: 440px;
-}
-
-.wpTourGrid .sectionHeading + .button,
-.wpTourGrid .sectionHeading + a {
-  margin-top: 4px;
 }
 
 /* Building explorer: the level stack stays in view while the long level detail scrolls past it. */

@@ -5,7 +5,7 @@ import { Eyebrow } from '@/components/ui/Eyebrow';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { SITE } from '@/lib/site';
 import { MediaOpening } from '@/features/immersive-media/components/MediaOpening';
-import { VIRTUAL_TOUR } from '@/features/immersive-media/data';
+import { ARCHITECTURE_AERIAL } from '@/features/project-showcase/images';
 import { LOCATION_MAP } from '@/features/project-showcase/images';
 import { AureumRouteAnimation } from './AureumRouteAnimation';
 import styles from './LocationEditorial.module.css';
@@ -47,7 +47,7 @@ export function TrustLocationExperience() {
       <MediaOpening
         eyebrow="Location · Lahore"
         title="Where Aureum meets Ring Road."
-        image={{ src: VIRTUAL_TOUR.poster, alt: VIRTUAL_TOUR.posterAlt }}
+        image={ARCHITECTURE_AERIAL}
         links={[
           { href: '#location-route-animation', label: 'Ring Road route animation' },
           { href: '#trust-location-workspace', label: 'Location and directions' },

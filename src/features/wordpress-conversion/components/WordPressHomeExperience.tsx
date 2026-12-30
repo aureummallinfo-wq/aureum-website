@@ -5,7 +5,6 @@ import { CinemaRotation } from '@/components/ui/CinemaRotation';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { BuildingExplorer } from '@/features/building-explorer/components/BuildingExplorer';
-import { VirtualTourEmbed } from '@/features/immersive-media/components/VirtualTourEmbed';
 import { AMENITIES, DEVELOPER, PROJECT_STATS } from '@/lib/project-facts';
 import { ShowcaseFigure } from '@/features/project-showcase/components/ProjectShowcase';
 import { EXTERIOR_NIGHT_WIDE, GLASS_ATRIUM_AERIAL, LOCATION_MAP, MALL_IMAGES, MAIN_ROAD_VIEW, ONE_BED_IMAGES, RING_ROAD_SUNSET } from '@/features/project-showcase/images';
@@ -110,20 +109,6 @@ export function WordPressHomeExperience() {
         <div className="container">
           <SectionHeading id="wp-explorer-heading" eyebrow="Explore the building" title="Find your place, level by level." description="From the basements to the residences: choose a level to see what is there, its floor plan and the base price of every unit." />
           <BuildingExplorer />
-        </div>
-      </section>
-
-
-      <section className="wpTourSection section" aria-labelledby="wp-tour-heading">
-        <div className="container wpTourGrid">
-          <div>
-            <SectionHeading id="wp-tour-heading" eyebrow="360° virtual tour" title="Walk through Aureum before you visit." description="Step inside an interactive 360° concept tour of the development: look around the arrival, the mall, the residences and lifestyle spaces." />
-            <div className={styles.spaceLinks}>
-              <ButtonLink href="/immersive-media#virtual-tour" variant="dark">See all project media</ButtonLink>
-              <ButtonLink href="/immersive-media#film-heading-immersive_media" variant="dark">Watch the project film</ButtonLink>
-            </div>
-          </div>
-          <VirtualTourEmbed placement="home" />
         </div>
       </section>
 

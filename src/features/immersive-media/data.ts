@@ -13,14 +13,6 @@ export type ImmersiveMediaAsset = {
   height?: number;
 };
 
-/** The 360° concept tour is a separate Vercel project (github.com/aureummallinfo-wq/360-aureum-virtual), embedded on demand. */
-export const VIRTUAL_TOUR = {
-  url: 'https://360-aureum-virtual.vercel.app/',
-  poster: '/assets/aureum/approved/renders/aureum-architecture-aerial-v2.webp',
-  posterAlt: 'Aerial view of Aureum Mall & Residences, the starting point of the 360° tour',
-  note: 'Artist’s impression: 360° concept views based on the architects’ perspective images. Surroundings, furnishings and connections between spaces are illustrative, not an approved floor plan. Confirm current layouts with the sales team.',
-} as const;
-
 /** Approved D5 Showreel experiences supplied by the project team. They open in D5's own viewer so the
  * heavyweight 8K panorama is never downloaded as part of the Aureum page load. */
 export const D5_VIRTUAL_TOURS = [

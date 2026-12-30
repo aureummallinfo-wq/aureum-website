@@ -14,14 +14,14 @@ export default function ExplorePage() {
     <ArchitectureLanding
       eyebrow="Explore / Aureum"
       title="See Aureum before you visit."
-      intro="Renders, a 360° tour, apartment layouts, the interactive building explorer, offices and the latest project news, all in one place."
+      intro="Renders, 360° tours, apartment layouts, the interactive building explorer, offices and the latest project news, all in one place."
       ctaHref="/building-explorer"
       ctaLabel="Open the interactive explorer"
       summaryTitle="Every way to explore Aureum."
-      summaryText="Start with the gallery or the 360° tour, then step inside the residences and offices floor by floor."
+      summaryText="Start with the gallery or the 360° tours, then step inside the residences and offices floor by floor."
       summaryHref="/immersive-media#virtual-tour"
-      summaryLabel="Take the 360° tour"
-      points={['Architectural renders and project gallery', 'A 360° virtual walkthrough', 'Studio, 1 Bed, 2 Bed and Signature Glass layouts', 'Project news and construction updates']}
+      summaryLabel="Take the 360° tours"
+      points={['Architectural renders and project gallery', '360° views of the mall, play areas and offices', 'Studio, 1 Bed, 2 Bed and Signature Glass layouts', 'Project news and construction updates']}
     >
       <section className="section wpPropertySection">
         <div className="container">
