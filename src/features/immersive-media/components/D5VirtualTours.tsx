@@ -8,14 +8,14 @@ import { D5_VIRTUAL_TOURS } from '../data';
 
 export function D5VirtualTours() {
   return (
-    <section className="section d5ToursSection" aria-labelledby="d5-tours-heading">
+    <section className="section d5ToursSection" id="virtual-tour" aria-labelledby="d5-tours-heading">
       <div className="container">
         <div className="d5ToursIntro">
           <div>
-            <Eyebrow>Approved D5 showreels</Eyebrow>
-            <h2 id="d5-tours-heading">Go inside the spaces that bring Aureum to life.</h2>
+            <Eyebrow>360° virtual tours</Eyebrow>
+            <h2 id="d5-tours-heading">Look around before you visit.</h2>
           </div>
-          <p>Open each interactive 360° experience in D5’s viewer. The tours load only after you choose one, keeping the website fast on mobile.</p>
+          <p>Choose a space, then drag or swipe to look in every direction. Each tour opens in a new tab. Artist’s impression; brand signage is illustrative.</p>
         </div>
         <ul className="d5ToursGrid">
           {D5_VIRTUAL_TOURS.map((tour) => (
@@ -28,8 +28,8 @@ export function D5VirtualTours() {
                 onClick={() => track(ANALYTICS_EVENTS.virtualTourOpen, { placement: 'd5_showreel', mode: tour.id })}
                 aria-label={`Open ${tour.title} in a new tab`}
               >
-                <Image src={tour.poster} alt={tour.posterAlt} fill sizes="(max-width: 760px) 92vw, (max-width: 1100px) 45vw, 360px" />
-                <span className="d5TourBadge">360° / D5</span>
+                <Image src={tour.poster} alt={tour.posterAlt} fill sizes="(max-width: 760px) 92vw, (max-width: 1100px) 45vw, 300px" />
+                <span className="d5TourBadge">360°</span>
                 <span className="d5TourPlay" aria-hidden="true">↗</span>
               </a>
               <div className="d5TourCopy">

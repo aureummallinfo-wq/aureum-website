@@ -106,7 +106,7 @@ export default function Page() {
         <div className={`container ${styles.tourCopy}`}>
           <Eyebrow>Aureum interiors · Artist’s impression</Eyebrow>
           <h2 id="residence-tour">Take a closer look.</h2>
-          <Link href="/immersive-media#virtual-tour">Open Aureum’s 360° tour <span aria-hidden="true">↗</span></Link>
+          <Link href="/immersive-media#virtual-tour">Open Aureum’s 360° tours <span aria-hidden="true">↗</span></Link>
           <a href="#walkthrough-heading">Watch the residential walkthrough <span aria-hidden="true">↓</span></a>
         </div>
       </section>

@@ -7,7 +7,7 @@ import { PROJECT_MEDIA, MEDIA_PRINCIPLES, BRAND_FILM, type ImmersiveMediaAsset }
 import { MediaAssetCard } from './MediaAssetCard';
 import { MediaLightbox } from './MediaLightbox';
 import { BrandFilmSection } from './BrandFilm';
-import { VirtualTourEmbed } from './VirtualTourEmbed';
+import { D5VirtualTours } from './D5VirtualTours';
 import { MediaOpening } from './MediaOpening';
 
 function MediaRegister({ assets, onOpen }: { assets: readonly ImmersiveMediaAsset[]; onOpen: (asset: ImmersiveMediaAsset) => void }) {
@@ -28,7 +28,7 @@ export function ImmersiveMediaExperience() {
         title="Walk through Aureum."
         image={{ src: BRAND_FILM.poster, alt: BRAND_FILM.posterAlt }}
         links={[
-          { href: '#virtual-tour', label: '360° tour' },
+          { href: '#virtual-tour', label: '360° tours' },
           { href: '#film-heading-immersive_media', label: 'Project film' },
           { href: '#media-workspace', label: 'Images' },
           { href: '#media-floor-plans', label: 'Floor plans' },
@@ -37,12 +37,7 @@ export function ImmersiveMediaExperience() {
 
       <BrandFilmSection placement="immersive_media" />
 
-      <section className="section tourSection" id="virtual-tour" aria-labelledby="tour-heading">
-        <div className="container">
-          <SectionHeading id="tour-heading" eyebrow="360° virtual tour" title="Look around before you visit." description="Drag or swipe to look in every direction, then follow the markers from the street-level arrival into the mall, residences and lifestyle spaces." />
-          <VirtualTourEmbed placement="immersive_media" />
-        </div>
-      </section>
+      <D5VirtualTours />
 
       <section className="section mediaWorkspace" id="media-workspace">
         <div className="container">

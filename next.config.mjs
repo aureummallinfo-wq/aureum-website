@@ -10,7 +10,7 @@ const contentSecurityPolicy = [
   "font-src 'self' data:",
   "media-src 'self' blob:",
   "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.facebook.com https://connect.facebook.net",
-  "frame-src 'self' https://maps.google.com https://www.google.com https://360-aureum-virtual.vercel.app https://*.d5render.com",
+  "frame-src 'self' https://maps.google.com https://www.google.com https://*.d5render.com",
   "frame-ancestors 'self'",
   "form-action 'self'",
   "base-uri 'self'",

@@ -13,7 +13,7 @@ export const metadata = createRouteMetadata('/overseas-buyers');
 /** How a buyer abroad can get to know the project using what the website already offers. */
 const STEPS = [
   { title: 'Message the team on WhatsApp', text: 'Send a message from wherever you are. The team shares the current price list, floor plans and payment plan for the space you are interested in.', href: whatsappHref('buying from overseas'), label: 'Open WhatsApp', external: true },
-  { title: 'See the project remotely', text: 'Take the 360° tour, browse the gallery and watch dated video from the construction site since the 1 October 2026 groundbreaking.', href: '/immersive-media#virtual-tour', label: 'Start the 360° tour', external: false },
+  { title: 'See the project remotely', text: 'Take the 360° tours, browse the gallery and watch dated video from the construction site since the 1 October 2026 groundbreaking.', href: '/immersive-media#virtual-tour', label: 'Open the 360° tours', external: false },
   { title: 'Plan every instalment', text: 'Use the payment calculator to see what is due each month, with or without category charges, and download the schedule as a PDF.', href: '/payment-plans#price-calculator', label: 'Open the calculator', external: false },
   { title: 'Visit on your next trip', text: 'Book a site visit for your next trip to Lahore, and the team will meet you at the Bahria Town Ring Road Interchange.', href: '/book-site-visit', label: 'Book a visit', external: false },
 ] as const;
