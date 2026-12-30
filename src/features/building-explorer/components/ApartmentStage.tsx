@@ -81,11 +81,12 @@ export const ApartmentStage = forwardRef<HTMLDivElement, ApartmentStageProps>(fu
   const [showPlan, setShowPlan] = useState(false);
   const isDrawnSize = size.sqFt === residence.layoutSqFt;
   const homePlan = HOME_PLANS[size.sqFt];
-  // The drawn size opens on its cutaway and can switch to its plan; every other size shows its own plan.
+  // A home drawn in 3D opens on its cutaway and can switch to its plan; every other size shows its own plan.
   const canSwitch = isDrawnSize && residence.visual === '3d' && Boolean(homePlan);
-  const activePlan = homePlan && (!isDrawnSize || (canSwitch && showPlan)) ? homePlan : undefined;
+  const activePlan = canSwitch && !showPlan ? undefined : homePlan;
   const visual = activePlan ? 'home-plan' : residence.visual;
-  const markers = residence.rooms.map((room, index) => {
+  // Signature Glass homes have no renders of their own yet, so they show their plan without room pictures.
+  const markers = (size.glass ? [] : residence.rooms).map((room, index) => {
     const spot = activePlan?.spots[index];
     return { room, x: spot?.[0] ?? room.hotspot.x, y: spot?.[1] ?? room.hotspot.y };
   });

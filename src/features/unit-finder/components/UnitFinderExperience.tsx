@@ -4,7 +4,7 @@ import { ButtonLink } from '@/components/ui/ButtonLink';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { formatPKR, startingPrice } from '@/features/payment-plans/units';
-import { FOOD_COURT_IMAGE, MALL_IMAGES, OFFICE_IMAGES, RESIDENCE_IMAGES } from '@/features/project-showcase/images';
+import { FOOD_COURT_IMAGE, MALL_IMAGES, OFFICE_IMAGES, ONE_BED_IMAGES } from '@/features/project-showcase/images';
 
 /** Each space links to its page and its payment plan; starting prices come from the price tables. */
 const SPACES = [
@@ -14,7 +14,7 @@ const SPACES = [
     href: '/apartments',
     plan: '/payment-plans/apartments',
     tables: ['apartments'],
-    image: RESIDENCE_IMAGES[0],
+    image: ONE_BED_IMAGES.loungeKitchen,
   },
   {
     title: 'Commercial shops',
