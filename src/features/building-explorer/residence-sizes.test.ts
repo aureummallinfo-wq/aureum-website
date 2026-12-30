@@ -34,12 +34,12 @@ describe('residence sizes', () => {
     for (const residence of EXPLORER_RESIDENCES) {
       for (const size of RESIDENCE_SIZES[residence.id]) {
         const plan = HOME_PLANS[size.sqFt];
-        if (!plan) {
-          expect([residence.layoutSqFt, residence.visual]).toEqual([size.sqFt, 'plan']);
-          continue;
-        }
         expect(existsSync(`public${plan.image}`)).toBe(true);
         expect(plan.spots).toHaveLength(size.glass ? 0 : residence.rooms.length);
+      }
+      if (residence.fromAbove) {
+        expect(existsSync(`public${residence.fromAbove.image}`)).toBe(true);
+        expect(residence.fromAbove.spots).toHaveLength(residence.rooms.length);
       }
     }
   });

@@ -29,6 +29,14 @@ type ApartmentStageProps = {
   onRoomOpen: (roomIndex: number) => void;
 };
 
+type HomeView = '3d' | 'above' | 'plan';
+
+const HOME_VIEWS: readonly { id: HomeView; label: string }[] = [
+  { id: '3d', label: '3D view' },
+  { id: 'above', label: 'From above' },
+  { id: 'plan', label: 'Floor plan' },
+];
+
 /** A WhatsApp enquiry that already names the floor and home, so sales can answer without a back-and-forth. */
 function enquiryHref(floor: number, title: string, size: ResidenceSize, unit?: PricedUnit) {
   const category = unit?.row.unitCategory && !size.glass ? ` (${unit.row.unitCategory.toLowerCase()} category)` : '';
@@ -78,16 +86,19 @@ export const ApartmentStage = forwardRef<HTMLDivElement, ApartmentStageProps>(fu
   const [plateOpen, setPlateOpen] = useState(false);
   const plateButtonRef = useRef<HTMLButtonElement>(null);
   const type = APARTMENT_TYPES.find((item) => item.id === residence.typeId);
-  const [showPlan, setShowPlan] = useState(false);
+  const [homeView, setHomeView] = useState<HomeView>('3d');
   const isDrawnSize = size.sqFt === residence.layoutSqFt;
   const homePlan = HOME_PLANS[size.sqFt];
   // A home drawn in 3D opens on its cutaway and can switch to its plan; every other size shows its own plan.
   const canSwitch = isDrawnSize && residence.visual === '3d' && Boolean(homePlan);
-  const activePlan = canSwitch && !showPlan ? undefined : homePlan;
-  const visual = activePlan ? 'home-plan' : residence.visual;
+  const view: HomeView = canSwitch ? homeView : 'plan';
+  const views = HOME_VIEWS.filter((item) => item.id !== 'above' || residence.fromAbove);
+  // Undefined while the 3D cutaway is showing.
+  const flatView = view === 'above' ? residence.fromAbove : view === 'plan' ? homePlan : undefined;
+  const visual = !flatView ? '3d' : view === 'above' ? 'above' : 'home-plan';
   // Signature Glass homes have no renders of their own yet, so they show their plan without room pictures.
   const markers = (size.glass ? [] : residence.rooms).map((room, index) => {
-    const spot = activePlan?.spots[index];
+    const spot = flatView?.spots[index];
     return { room, x: spot?.[0] ?? room.hotspot.x, y: spot?.[1] ?? room.hotspot.y };
   });
   const sizes = RESIDENCE_SIZES[residence.id];
@@ -130,12 +141,14 @@ export const ApartmentStage = forwardRef<HTMLDivElement, ApartmentStageProps>(fu
         <div
           className={styles.cutawayImage}
           data-visual={visual}
-          key={`${residence.id}-${activePlan?.image ?? 'cutaway'}`}
-          style={{ '--cutaway-ratio': activePlan?.ratio ?? residence.cutawayRatio } as CSSProperties}
+          key={`${residence.id}-${flatView?.image ?? 'cutaway'}`}
+          style={{ '--cutaway-ratio': flatView?.ratio ?? residence.cutawayRatio } as CSSProperties}
         >
           <Image
-            src={activePlan?.image ?? residence.cutaway}
-            alt={activePlan ? `Floor plan of the ${formatSqFt(size.sqFt)} Aureum ${title.toLowerCase()}, with room sizes` : residence.cutawayAlt}
+            src={flatView?.image ?? residence.cutaway}
+            alt={visual === 'home-plan'
+              ? `Floor plan of the ${formatSqFt(size.sqFt)} Aureum ${title.toLowerCase()}, with room sizes`
+              : visual === 'above' ? `Representative ${title.toLowerCase()} seen from above` : residence.cutawayAlt}
             fill
             sizes="(max-width: 760px) 94vw, 62vw"
           />
@@ -169,7 +182,7 @@ export const ApartmentStage = forwardRef<HTMLDivElement, ApartmentStageProps>(fu
               </button>
             );
           })}
-          {visual !== '3d' ? <span className={styles.planBadge}>{formatSqFt(size.sqFt)} plan · room sizes</span> : null}
+          {visual === 'home-plan' ? <span className={styles.planBadge}>{formatSqFt(size.sqFt)} plan · room sizes</span> : null}
         </div>
       </div>
 
@@ -190,8 +203,9 @@ export const ApartmentStage = forwardRef<HTMLDivElement, ApartmentStageProps>(fu
         </div>
         {canSwitch ? (
           <div className={styles.viewSwitch} role="group" aria-label="Choose a view of the home">
-            <button type="button" aria-pressed={!showPlan} onClick={() => setShowPlan(false)}>3D view</button>
-            <button type="button" aria-pressed={showPlan} onClick={() => setShowPlan(true)}>Floor plan</button>
+            {views.map((item) => (
+              <button key={item.id} type="button" aria-pressed={item.id === view} onClick={() => setHomeView(item.id)}>{item.label}</button>
+            ))}
           </div>
         ) : null}
         <dl className={styles.unitFacts}>

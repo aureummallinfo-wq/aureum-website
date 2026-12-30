@@ -1,7 +1,7 @@
 /**
  * Floor plan of each apartment size, cut from the approved apartment floor drawing
- * (docs/Apartment Floor Plan (1).png). The 658 sq ft home has its own detailed approved
- * plan, which is the residence cutaway in experience-data.ts.
+ * (docs/Apartment Floor Plan (1).png). The 658 and 1,381 sq ft plans are cut
+ * from their own detailed approved drawings.
  */
 export type HomePlan = {
   image: string;
@@ -22,6 +22,7 @@ export const HOME_PLANS: Readonly<Record<number, HomePlan>> = {
   421: homePlan('421', 1065 / 1800, [[14, 36], [70, 70], [9, 47]]),
   426: homePlan('426', 1096 / 1800, [[86, 36], [25, 70], [91, 47]]),
   622: homePlan('622', 758 / 1800, [[12, 60], [22, 48], [84, 80]]),
+  658: homePlan('658', 713 / 1631, [[12, 57], [23, 44], [77, 82]]),
   668: homePlan('668', 734 / 1800, [[82, 57], [15, 44], [16, 80]]),
   681.5: homePlan('681-5', 823 / 1800, [[12, 60], [23, 48], [81, 80]]),
   1103: homePlan('1103', 1800 / 1322, [[35, 36], [24, 90], [29, 57]]),
