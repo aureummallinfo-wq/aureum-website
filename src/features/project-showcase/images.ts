@@ -16,6 +16,14 @@ export const LEISURE_IMAGES: readonly ShowcaseImage[] = [
   { src: `${base}/leisure/aureum-playland-3.webp`, alt: 'Family entertainment rides in the Aureum playland', label: 'Family entertainment' },
 ];
 
+/** Planned amenities. Stills from the earlier 360° concept, approved for use as pictures (the tour itself is retired). */
+export const AMENITY_IMAGES: readonly ShowcaseImage[] = [
+  { src: `${base}/amenities/aureum-pool.webp`, alt: 'Indoor swimming pool with planted walls and a wide view over the city', label: 'Swimming pool' },
+  { src: `${base}/amenities/aureum-gym.webp`, alt: 'Double-height gym with timber walls and strength machines', label: 'Gym' },
+  { src: `${base}/amenities/aureum-yoga.webp`, alt: 'Bright yoga and Pilates studio with timber slats and indoor trees', label: 'Yoga centre' },
+  { src: `${base}/amenities/aureum-prayer-hall.webp`, alt: 'Carpeted prayer hall with patterned window screens and an Aureum sign at the entrance', label: 'Masjid' },
+];
+
 /** Office interiors: the December 2026 office hall renders. */
 export const OFFICE_IMAGES: readonly ShowcaseImage[] = [
   { src: `${base}/offices/aureum-office-open-plan-v2.webp`, alt: 'Open-plan Aureum office hall with stone-clad columns, planters and floor-to-ceiling glazing', label: 'Open-plan office hall' },

@@ -4,7 +4,7 @@ import { createRouteMetadata } from '@/features/content-seo/metadata';
 import { BreadcrumbSchema } from '@/features/content-seo/components/BreadcrumbSchema';
 import { MediaOpening } from '@/features/immersive-media/components/MediaOpening';
 import { AccessSection, ShowcaseFigure } from '@/features/project-showcase/components/ProjectShowcase';
-import { AMENITIES_VIDEO, FOOD_COURT_IMAGE, LEISURE_IMAGES } from '@/features/project-showcase/images';
+import { AMENITIES_VIDEO, AMENITY_IMAGES, FOOD_COURT_IMAGE, LEISURE_IMAGES } from '@/features/project-showcase/images';
 import type { AMENITIES } from '@/lib/project-facts';
 import styles from './amenities.module.css';
 
@@ -60,6 +60,9 @@ export default function Page() {
           <Eyebrow>Planned amenities</Eyebrow>
           <h2 id="amenities-heading">Find what fits your day.</h2>
           <p>Aureum plans these facilities for the development. Access and membership terms vary and should be confirmed with the sales team.</p>
+          <div className={styles.pictures}>
+            {AMENITY_IMAGES.map((image) => <ShowcaseFigure key={image.src} image={image} sizes="(max-width: 600px) 94vw, 46vw" />)}
+          </div>
           <div className={styles.themes}>
             {themes.map((theme) => (
               <section key={theme.title} aria-label={theme.title}>
