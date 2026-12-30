@@ -77,7 +77,7 @@ export function ExplorerIntro({ reducedMotion }: { reducedMotion: boolean }) {
               </div>
             ))}
           </dl>
-          <small className={styles.introSkip}>Click to skip</small>
+          <small className={styles.introSkip}>Skip intro</small>
         </div>
       ) : null}
     </div>

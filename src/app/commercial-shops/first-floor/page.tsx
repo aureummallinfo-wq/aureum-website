@@ -17,7 +17,7 @@ export default function Page() {
       intro="Shops from 172 to 707 sq ft around the central atrium, anchored by a 15,224 sq ft supermarket. From PKR 8,600,000 at PKR 50,000 per sq ft."
       image={MALL_IMAGES[1]}
       payment={{ href: "/payment-plans/first-floor-shops", label: "View the first-floor payment plan" }}
-      features={['Shops from 172 to 707 sq ft', 'Anchored by a 15,224 sq ft grocery store', '3.5-year plan: 10% booking, 42 monthly + half-yearly installments', 'Indicative possession in 2.5 years']}
+      features={['Shops from 172 to 707 sq ft', 'Anchored by a 15,224 sq ft grocery store', '3.5-year plan: 10% booking, 42 monthly + half-yearly instalments', 'Indicative possession in 2.5 years']}
       plans={[FLOOR_PLAN_IMAGES[1]]}
       interest="commercial_shop"
       registerLabel="First floor shops"

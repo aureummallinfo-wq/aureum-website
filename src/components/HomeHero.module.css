@@ -56,14 +56,20 @@
   margin-top: clamp(28px, 7svh, 82px);
 }
 
+.editorial :global(.heroCinemaKicker) {
+  color: rgb(255 255 255 / 88%);
+}
+
 .editorial :global(.heroCinemaNote) {
+  /* Clear of the floating WhatsApp button. */
+  margin-right: 150px;
   color: white;
 }
 
 .nextTeaser {
   position: absolute;
-  right: 40px;
-  bottom: 28px;
+  right: max(20px, calc(50% - 620px));
+  bottom: 124px;
   z-index: 10;
   display: flex;
   align-items: center;

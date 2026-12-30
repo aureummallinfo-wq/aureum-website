@@ -13,7 +13,7 @@
   --muted:       #5A6580;
   --brown:       #163473;
   --accent:        #1B63AD;
-  --accent-soft:   #3694CF;
+  --accent-soft:   #5AA9DC;
   --accent-light:  #A8C4E0;
   --accent:      #1B63AD;
   --dark:        #163473;
@@ -26,7 +26,7 @@
 
   /* Legacy aliases so existing rules don't break */
   --indigo:      #163473;
-  --mauve:       #3694CF;
+  --mauve:       #1B63AD;
   --navy-deep:   #163473;
 
   --line:        rgba(22, 52, 115, 0.10);

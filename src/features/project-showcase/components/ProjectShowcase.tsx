@@ -323,7 +323,7 @@ export function ShowcaseFigure({ image, className = '', sizes, zoomable = false 
   return (
     <figure className={`showcaseFigure ${className}`.trim()}>
       {zoomable ? (
-        <a className="showcaseFigureImage" href={image.src} target="_blank" rel="noopener" aria-label={`Open full-size ${image.label ?? image.alt}`}>{picture}<span className="zoomHint" aria-hidden="true">Tap to zoom ↗</span></a>
+        <a className="showcaseFigureImage" href={image.src} target="_blank" rel="noopener" aria-label={`Open full-size ${image.label ?? image.alt}`}>{picture}<span className="zoomHint" aria-hidden="true">View full size ↗</span></a>
       ) : (
         <div className="showcaseFigureImage">{picture}</div>
       )}
@@ -336,10 +336,10 @@ export function FloorPlanGallery({ plans }: { plans: readonly ShowcaseImage[] })
   return <div className="showcaseGallery floorPlanGallery">{plans.map((plan) => <ShowcaseFigure key={plan.src} image={plan} zoomable className="planFigure" sizes="(max-width: 700px) 92vw, 46vw" />)}</div>;
 }
 
-export function ShowcaseGallery({ images, branded = false }: { images: readonly ShowcaseImage[]; branded?: boolean }) {
+export function ShowcaseGallery({ images, branded = false, sizes = '(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 380px' }: { images: readonly ShowcaseImage[]; branded?: boolean; sizes?: string }) {
   return (
     <div className="showcaseGallery">
-      {images.map((image) => <ShowcaseFigure key={image.src} image={image} sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 380px" />)}
+      {images.map((image) => <ShowcaseFigure key={image.src} image={image} sizes={sizes} />)}
       {branded ? <p className="showcaseNote">{IMAGE_DISCLAIMER}</p> : null}
     </div>
   );

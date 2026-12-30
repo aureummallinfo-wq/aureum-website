@@ -23,7 +23,7 @@ export default function Page() {
       summaryLabel="See the current price list"
       points={['Current catalogue, collections and factsheet', 'Published price list and payment plans', 'Apartments, shops, food court and offices', 'Direct contact with the Aureum sales team']}
     >
-      <div className="container"><ButtonLink href="/about#brochures" variant="dark">Find the Aureum Catalogue and factsheet</ButtonLink></div>
+      <div className="container pageEndAction"><ButtonLink href="/about#brochures" variant="dark">Find the Aureum Catalogue and factsheet</ButtonLink></div>
       <section className="section wpInquirySection" id="partner-enquiry">
         <div className="container wpInquiryGrid">
           <div><Eyebrow>Partner enquiry</Eyebrow><h2>Talk to the partner team.</h2><p>Tell us about your agency and the clients you are working with, and the Aureum team will get back to you with current availability and materials.</p></div>

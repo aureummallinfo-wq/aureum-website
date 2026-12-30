@@ -5,6 +5,8 @@ import { formatPKR } from '../plan-pages';
 export function SourcePaymentTableView({ table, headingLevel = 2 }: { table: SourcePaymentTable; headingLevel?: 2 | 3 }) {
   const renderAmount = (value?: number) => value === undefined ? '—' : formatPKR(value);
   const hasUnitCategories = table.rows.some((row) => row.unitCategory);
+  // Apartments and offices have no half-yearly payments; an empty column only pushed the table off screen.
+  const hasHalfYearly = table.rows.some((row) => row.halfYearly !== undefined);
   const Heading = headingLevel === 2 ? 'h2' : 'h3';
 
   return (
@@ -29,8 +31,8 @@ export function SourcePaymentTableView({ table, headingLevel = 2 }: { table: Sou
               <th scope="col">Total price (PKR)</th>
               <th scope="col">Booking 10% (PKR)</th>
               <th scope="col">Confirmation 15% (PKR)</th>
-              <th scope="col">Monthly installment (PKR)</th>
-              <th scope="col">Half-yearly (PKR)</th>
+              <th scope="col">Monthly instalment (PKR)</th>
+              {hasHalfYearly ? <th scope="col">Half-yearly (PKR)</th> : null}
               <th scope="col">Completion 20% (PKR)</th>
             </tr>
           </thead>
@@ -45,7 +47,7 @@ export function SourcePaymentTableView({ table, headingLevel = 2 }: { table: Sou
                 <td>{formatPKR(row.booking)}</td>
                 <td>{formatPKR(row.confirmation)}</td>
                 <td>{formatPKR(row.monthlyInstallment)}</td>
-                <td>{renderAmount(row.halfYearly)}</td>
+                {hasHalfYearly ? <td>{renderAmount(row.halfYearly)}</td> : null}
                 <td>{formatPKR(row.completion)}</td>
               </tr>
             ))}

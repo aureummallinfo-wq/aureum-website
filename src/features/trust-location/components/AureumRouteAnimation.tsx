@@ -137,7 +137,7 @@ export function AureumRouteAnimation() {
         </div>
 
         {/* Skip link */}
-        <a href="#trust-location-workspace" className={styles.skip}>SKIP THE DRIVE</a>
+        <a href="#after-route-animation" className={styles.skip}>Skip the drive</a>
 
         {/* Intro text — only at the very start */}
         <div className={`${styles.intro} ${progress > 0.06 ? styles.introHidden : ''}`}>
@@ -186,6 +186,7 @@ export function AureumRouteAnimation() {
           Route imagery is illustrative and the route line is indicative. Renders are artist&apos;s impressions.
         </p>
       </div>
+      <span id="after-route-animation" className={styles.end} />
     </section>
   );
 }
