@@ -3,12 +3,12 @@ import type { ShowcaseImage } from './components/ProjectShowcase';
 const base = '/assets/aureum/approved';
 
 export const MALL_IMAGES: readonly ShowcaseImage[] = [
-  { src: `${base}/mall/aureum-mall-atrium.webp`, alt: 'Aureum Mall central atrium with shoppers and escalators', label: 'The central atrium' },
-  { src: `${base}/mall/aureum-mall-escalators.webp`, alt: 'Escalators linking the Aureum Mall retail levels', label: 'Three retail levels' },
-  { src: `${base}/mall/aureum-mall-shopfronts.webp`, alt: 'Shopfronts along a wide Aureum Mall passage', label: 'Shopfronts & passages' },
+  { src: `${base}/mall/aureum-mall-atrium-v2.webp`, alt: 'Aureum Mall central atrium with shoppers and escalators', label: 'The central atrium' },
+  { src: `${base}/mall/aureum-mall-escalators-v2.webp`, alt: 'Escalators linking the Aureum Mall retail levels', label: 'Three retail levels' },
+  { src: `${base}/mall/aureum-mall-shopfronts-v2.webp`, alt: 'Shopfronts along a wide Aureum Mall passage', label: 'Shopfronts & passages' },
 ];
 
-export const FOOD_COURT_IMAGE: ShowcaseImage = { src: `${base}/mall/aureum-food-court.webp`, alt: 'Aureum food court with families dining', label: 'The food court' };
+export const FOOD_COURT_IMAGE: ShowcaseImage = { src: `${base}/mall/aureum-food-court-v2.webp`, alt: 'Aureum food court with families dining', label: 'The food court' };
 
 export const LEISURE_IMAGES: readonly ShowcaseImage[] = [
   { src: `${base}/leisure/aureum-playland-1.webp`, alt: 'Colourful Aureum playland with rides for children', label: 'Playland · 11,948 sq ft' },
@@ -93,15 +93,15 @@ export const LOCATION_MAP: ShowcaseImage = { src: `${base}/location/aureum-locat
 
 export const PARKING_IMAGE: ShowcaseImage = { src: `${base}/parking/aureum-basement-parking.webp`, alt: 'Aureum basement parking level with marked bays', label: 'Basement parking' };
 
-export const ARCHITECTURE_AERIAL: ShowcaseImage = { src: `${base}/renders/aureum-architecture-aerial.webp`, alt: 'Aerial view of Aureum Mall & Residences showing the mall entrance, residences and hotel', label: 'The Aureum destination' };
-export const ARCHITECTURE_DUSK: ShowcaseImage = { src: `${base}/renders/aureum-architecture-dusk.webp`, alt: 'Aureum Mall & Residences at dusk with the glass atrium glowing', label: 'Aureum at dusk' };
-export const ARCHITECTURE_CONTEXT: ShowcaseImage = { src: `${base}/renders/aureum-architecture-context.webp`, alt: 'Aerial context view of Aureum Mall & Residences at the Bahria Town Ring Road Interchange', label: 'The address from above' };
+export const ARCHITECTURE_AERIAL: ShowcaseImage = { src: `${base}/renders/aureum-architecture-aerial-v2.webp`, alt: 'Aerial view of Aureum Mall & Residences showing the mall entrance, residences and hotel', label: 'The Aureum destination' };
+export const ARCHITECTURE_DUSK: ShowcaseImage = { src: `${base}/renders/aureum-architecture-dusk-v2.webp`, alt: 'Aureum Mall & Residences at dusk with the glass atrium glowing', label: 'Aureum at dusk' };
+export const ARCHITECTURE_CONTEXT: ShowcaseImage = { src: `${base}/renders/aureum-architecture-context-v2.webp`, alt: 'Aerial context view of Aureum Mall & Residences at the Bahria Town Ring Road Interchange', label: 'The address from above' };
 
-export const EXTERIOR_EVENING: ShowcaseImage = { src: `${base}/renders/aureum-exterior-evening.jpg`, alt: 'Aureum Mall & Residences in the evening with warm lighting', label: 'Aureum in the evening' };
+export const EXTERIOR_EVENING: ShowcaseImage = { src: `${base}/renders/aureum-exterior-evening-v2.jpg`, alt: 'Aureum Mall & Residences in the evening with warm lighting', label: 'Aureum in the evening' };
 export const EXTERIOR_NIGHT: ShowcaseImage = EXTERIOR_EVENING;
-export const EXTERIOR_DAY_WIDE: ShowcaseImage = { src: `${base}/renders/aureum-exterior-day-wide.jpg`, alt: 'Aureum Mall & Residences during the day, showing the full building with residences, hotel and mall', label: 'The complete destination' };
+export const EXTERIOR_DAY_WIDE: ShowcaseImage = { src: `${base}/renders/aureum-exterior-day-wide-v2.jpg`, alt: 'Aureum Mall & Residences during the day, showing the full building with residences, hotel and mall', label: 'The complete destination' };
 export const EXTERIOR_NIGHT_WIDE: ShowcaseImage = EXTERIOR_DAY_WIDE;
-export const RING_ROAD_SUNSET: ShowcaseImage = { src: `${base}/renders/aureum-ring-road-sunset.jpg`, alt: 'Aureum Mall & Residences at sunset viewed from Ring Road', label: 'From Ring Road' };
-export const MAIN_ROAD_VIEW: ShowcaseImage = { src: `${base}/renders/aureum-main-road-view.jpg`, alt: 'Aureum Mall & Residences viewed from the main road underpass', label: 'From the main road' };
-export const GLASS_ATRIUM_AERIAL: ShowcaseImage = { src: `${base}/renders/aureum-glass-atrium-aerial.jpg`, alt: 'Aerial view of the Aureum Mall glass atrium entrance with fountain', label: 'The glass atrium' };
+export const RING_ROAD_SUNSET: ShowcaseImage = { src: `${base}/renders/aureum-ring-road-sunset-v2.jpg`, alt: 'Aureum Mall & Residences at sunset viewed from Ring Road', label: 'From Ring Road' };
+export const MAIN_ROAD_VIEW: ShowcaseImage = { src: `${base}/renders/aureum-main-road-view-v2.jpg`, alt: 'Aureum Mall & Residences viewed from the main road underpass', label: 'From the main road' };
+export const GLASS_ATRIUM_AERIAL: ShowcaseImage = { src: `${base}/renders/aureum-glass-atrium-aerial-v2.jpg`, alt: 'Aerial view of the Aureum Mall glass atrium entrance with fountain', label: 'The glass atrium' };
 export const GLASS_ATRIUM_CLOSE: ShowcaseImage = { src: `${base}/renders/aureum-glass-atrium-close.jpg`, alt: 'Close-up of the Aureum Mall geometric glass atrium structure', label: 'Atrium detail' };

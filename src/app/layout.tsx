@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     description: SITE.tagline,
     url: SITE.url,
     type: 'website',
-    images: [{ url: '/assets/aureum/approved/og/og-default.jpg', width: 1200, height: 630, alt: 'Aureum Mall & Residences' }],
+    images: [{ url: '/assets/aureum/approved/og/og-default-v2.jpg', width: 1200, height: 630, alt: 'Aureum Mall & Residences' }],
   },
-  twitter: { card: 'summary_large_image', images: ['/assets/aureum/approved/og/og-default.jpg'] },
+  twitter: { card: 'summary_large_image', images: ['/assets/aureum/approved/og/og-default-v2.jpg'] },
 };
 
 // Self-hosted from the Fontsource packages, so builds need no network and pages make no request to Google Fonts.

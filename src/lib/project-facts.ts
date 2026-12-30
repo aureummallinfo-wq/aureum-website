@@ -82,17 +82,17 @@ export type TeamMember = {
 
 const TEAM_PHOTOS = '/assets/aureum/approved/team/2026';
 
-/** Display order follows the hierarchy: Sr Sale Consultants, Sales Consultants, then Affiliate Marketing. */
+/** Display order follows the hierarchy: Senior Sales Consultants, Sales Consultants, then Affiliate Marketing. */
 export const TEAM: readonly TeamMember[] = [
   { id: 'arslan-ayub', name: 'Arslan Ayub', role: 'Marketing Head', department: 'Marketing', image: `${TEAM_PHOTOS}/Marketing Head (Arslan Ayub).webp`, quote: 'A strong brand gives every visit, every message and every detail a clear sense of place.' },
   { id: 'hamzah-mughal', name: 'Hamzah Mughal', role: 'Creative Manager', department: 'Creative', image: `${TEAM_PHOTOS}/Senior Graphic Designer (Hamzah Mughal).webp`, quote: 'Good design makes the value of a place visible before a client ever steps inside.' },
   { id: 'muhammad-husnain', name: 'Muhammad Husnain', role: 'Video Editor & Videography Specialist', department: 'Creative', image: `${TEAM_PHOTOS}/Senior Videographer and Designer (Muhammad Husnain).webp`, position: '50% 30%', quote: 'A great frame lets people feel a place long before they walk through its doors.' },
   { id: 'muhammad-irfan', name: 'Muhammad Irfan', role: 'Photographer', department: 'Creative', image: `${TEAM_PHOTOS}/Senior Photographer (Muhammad Irfan).webp`, position: '52% 12%', quote: 'The right light shows a space exactly as it will feel to live and work in.' },
   { id: 'syed-daniyal-haider', name: 'Syed Daniyal Haider', role: 'AI Automation Specialist', department: 'Marketing', quote: 'Smart automation gives our team more time for what matters most: every buyer, every conversation.' },
-  { id: 'saqib-ali-rao', name: 'Saqib Ali Rao', role: 'Sr Sale Consultant', image: `${TEAM_PHOTOS}/Senior Sales Executive (Saqib Ali Rao).webp`, position: '50% 15%', quote: 'I look at investment through two lenses: what it is worth today and what it can become tomorrow.' },
-  { id: 'umaima-ahsan', name: 'Umaima Ahsan', role: 'Sr Sale Consultant', image: `${TEAM_PHOTOS}/Investment Advisory Specialist (Umaima Ahsan).webp`, position: '50% 15%', quote: 'The best conversation starts with understanding what a buyer wants to build, not just what they want to buy.' },
-  { id: 'tayyab-rabbani', name: 'Tayyab Rabbani', role: 'Sr Sale Consultant', image: `${TEAM_PHOTOS}/Tayyab-Rabbani(Senior Sales Associate ).webp`, quote: 'Every detail matters when a future home or business begins with a conversation.' },
-  { id: 'haris-ali', name: 'Haris Ali', role: 'Sr Sale Consultant', image: `${TEAM_PHOTOS}/Sales Associate Haris Ali).webp`, quote: 'A thoughtful introduction can turn a property search into a clear next step.' },
+  { id: 'saqib-ali-rao', name: 'Saqib Ali Rao', role: 'Senior Sales Consultant', image: `${TEAM_PHOTOS}/Senior Sales Executive (Saqib Ali Rao).webp`, position: '50% 15%', quote: 'I look at investment through two lenses: what it is worth today and what it can become tomorrow.' },
+  { id: 'umaima-ahsan', name: 'Umaima Ahsan', role: 'Senior Sales Consultant', image: `${TEAM_PHOTOS}/Investment Advisory Specialist (Umaima Ahsan).webp`, position: '50% 15%', quote: 'The best conversation starts with understanding what a buyer wants to build, not just what they want to buy.' },
+  { id: 'tayyab-rabbani', name: 'Tayyab Rabbani', role: 'Senior Sales Consultant', image: `${TEAM_PHOTOS}/Tayyab-Rabbani(Senior Sales Associate ).webp`, quote: 'Every detail matters when a future home or business begins with a conversation.' },
+  { id: 'haris-ali', name: 'Haris Ali', role: 'Senior Sales Consultant', image: `${TEAM_PHOTOS}/Sales Associate Haris Ali).webp`, quote: 'A thoughtful introduction can turn a property search into a clear next step.' },
   { id: 'rana-areeb-ali', name: 'Rana Areeb Ali', callName: 'Areeb', role: 'Sales Consultant', image: `${TEAM_PHOTOS}/Sales Executive (Rana Areeb Ali).webp`, position: '48% 22%', quote: 'Trust is built one honest answer at a time.' },
   { id: 'adan-shykh', name: 'Adan Shykh', role: 'Sales Consultant', image: `${TEAM_PHOTOS}/Sales Associate (Adan-Shykh).webp`, quote: 'The right space starts with asking the right questions.' },
   { id: 'ghulam-ahmad', name: 'Ghulam Ahmad', role: 'Sales Consultant', image: `${TEAM_PHOTOS}/Sales Executive (Ghulam Ahmad) portrait.webp`, position: '50% 20%', quote: 'Great service isn’t about rushing a buyer to a decision; it’s about building a process so clear that the right choice makes itself.' },

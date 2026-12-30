@@ -16,7 +16,7 @@ export type ImmersiveMediaAsset = {
 /** The 360° concept tour is a separate Vercel project (github.com/aureummallinfo-wq/360-aureum-virtual), embedded on demand. */
 export const VIRTUAL_TOUR = {
   url: 'https://360-aureum-virtual.vercel.app/',
-  poster: '/assets/aureum/approved/renders/aureum-architecture-aerial.webp',
+  poster: '/assets/aureum/approved/renders/aureum-architecture-aerial-v2.webp',
   posterAlt: 'Aerial view of Aureum Mall & Residences, the starting point of the 360° tour',
   note: 'Artist’s impression: 360° concept views based on the architects’ perspective images. Surroundings, furnishings and connections between spaces are illustrative, not an approved floor plan. Confirm current layouts with the sales team.',
 } as const;
@@ -63,7 +63,7 @@ export const BRAND_FILM = {
     { src: '/video/aureum-tvc-1080.mp4' },
   ],
   title: 'Aureum Mall & Residences | Official TVC',
-  poster: '/assets/aureum/approved/renders/aureum-exterior-ring-road-interchange.webp',
+  poster: '/assets/aureum/approved/renders/aureum-exterior-ring-road-interchange-v2.webp',
   posterAlt: 'Aureum Mall & Residences at the Bahria Town Ring Road Interchange',
 } as const;
 
@@ -82,7 +82,7 @@ export const PROJECT_MEDIA: readonly ImmersiveMediaAsset[] = [
     description: 'An aerial view of the mall, residences and hotel arranged around Aureum’s central arrival. Artist’s impression.',
     alt: 'Aerial view of Aureum Mall & Residences showing the mall entrance, residences and hotel',
     caption: 'Aureum Mall & Residences at the Bahria Town Ring Road Interchange.',
-    src: '/assets/aureum/approved/renders/aureum-architecture-aerial.webp',
+    src: '/assets/aureum/approved/renders/aureum-architecture-aerial-v2.webp',
   },
   {
     id: 'architecture-context',
@@ -92,7 +92,7 @@ export const PROJECT_MEDIA: readonly ImmersiveMediaAsset[] = [
     description: 'A context view of Aureum and the roads around the Bahria Town Ring Road Interchange. Artist’s impression.',
     alt: 'Aerial context view of Aureum Mall & Residences at the Bahria Town Ring Road Interchange',
     caption: 'The address from above. Surroundings are illustrative.',
-    src: '/assets/aureum/approved/renders/aureum-architecture-context.webp',
+    src: '/assets/aureum/approved/renders/aureum-architecture-context-v2.webp',
   },
   {
     id: 'architecture-dusk',
@@ -102,7 +102,7 @@ export const PROJECT_MEDIA: readonly ImmersiveMediaAsset[] = [
     description: 'The glass atrium and hotel frontage glowing as the destination moves into the evening. Artist’s impression.',
     alt: 'Aureum Mall & Residences at dusk with the glass atrium glowing',
     caption: 'Aureum at dusk. Facade details and signage are illustrative.',
-    src: '/assets/aureum/approved/renders/aureum-architecture-dusk.webp',
+    src: '/assets/aureum/approved/renders/aureum-architecture-dusk-v2.webp',
   },
   {
     id: 'mall-atrium',
@@ -112,7 +112,7 @@ export const PROJECT_MEDIA: readonly ImmersiveMediaAsset[] = [
     description: 'Shopfronts, kiosks and escalators around the central atrium. Artist’s impression; brand signage is illustrative.',
     alt: 'Aureum Mall central atrium with shoppers and escalators',
     caption: 'Ground floor 26 ft; first and second floors 18 ft.',
-    src: '/assets/aureum/approved/mall/aureum-mall-atrium.webp',
+    src: '/assets/aureum/approved/mall/aureum-mall-atrium-v2.webp',
   },
   {
     id: 'food-court',
@@ -122,7 +122,7 @@ export const PROJECT_MEDIA: readonly ImmersiveMediaAsset[] = [
     description: 'The third-floor food court sits beside an 11,948 sq ft playland and a 6,329 sq ft trampoline park. Artist’s impression.',
     alt: 'Aureum food court with families dining',
     caption: 'Food court units of around 301 sq ft.',
-    src: '/assets/aureum/approved/mall/aureum-food-court.webp',
+    src: '/assets/aureum/approved/mall/aureum-food-court-v2.webp',
   },
   {
     id: 'residence-lounge',
