@@ -3,7 +3,7 @@ import { createRouteMetadata } from '@/features/content-seo/metadata';
 import { BreadcrumbSchema } from '@/features/content-seo/components/BreadcrumbSchema';
 import { ArchitectureLanding } from '@/features/site-architecture/components/ArchitectureLanding';
 import { FloorPlanGallery, ShowcaseGallery } from '@/features/project-showcase/components/ProjectShowcase';
-import { CUTAWAY_IMAGES, FLOOR_PLAN_IMAGES } from '@/features/project-showcase/images';
+import { CUTAWAY_IMAGES, FLOOR_PLAN_IMAGES, TWO_BED_SERVANT_CUTAWAY } from '@/features/project-showcase/images';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 
 export const metadata = createRouteMetadata('/floor-plans');
@@ -15,7 +15,7 @@ export default function Page() {
       eyebrow="Floor plans / Aureum"
       title="Understand the spaces before you visit."
       intro="Review every level of Aureum, from the two basement parking levels and three retail floors to the food court and the typical residential floor. Tap any plan to open it at full size."
-      image={CUTAWAY_IMAGES[1]}
+      image={TWO_BED_SERVANT_CUTAWAY}
       summaryTitle="Every level, on one page."
       summaryText="Retail, food court, residential and parking plans, plus representative apartment layouts. For prices level by level, open the building explorer."
       summaryHref="/building-explorer"

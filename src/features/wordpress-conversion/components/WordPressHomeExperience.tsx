@@ -8,7 +8,7 @@ import { BuildingExplorer } from '@/features/building-explorer/components/Buildi
 import { VirtualTourEmbed } from '@/features/immersive-media/components/VirtualTourEmbed';
 import { AMENITIES, DEVELOPER, PROJECT_STATS } from '@/lib/project-facts';
 import { ShowcaseFigure } from '@/features/project-showcase/components/ProjectShowcase';
-import { EXTERIOR_NIGHT_WIDE, GLASS_ATRIUM_AERIAL, LOCATION_MAP, MALL_IMAGES, MAIN_ROAD_VIEW, RESIDENCE_IMAGES, RING_ROAD_SUNSET } from '@/features/project-showcase/images';
+import { EXTERIOR_NIGHT_WIDE, GLASS_ATRIUM_AERIAL, LOCATION_MAP, MALL_IMAGES, MAIN_ROAD_VIEW, ONE_BED_IMAGES, RING_ROAD_SUNSET } from '@/features/project-showcase/images';
 import { AnimatedCounter } from '@/components/ui/AnimatedCounter';
 import { ResidenceSequence } from '@/app/apartments/ResidenceSequence';
 import styles from './WordPressHomeExperience.module.css';
@@ -16,7 +16,7 @@ import styles from './WordPressHomeExperience.module.css';
 const architecture = [
   { label: 'The exterior', title: 'A landmark on Ring Road.', copy: 'Aureum brings shopping, dining, work and residences to the Bahria Town Ring Road Interchange.', image: EXTERIOR_NIGHT_WIDE },
   { label: 'The atrium', title: 'Three levels around one atrium.', copy: 'Escalators connect the retail levels around a central space for arrival and circulation.', image: MALL_IMAGES[0] },
-  { label: 'The residences', title: 'Living spaces above the mall.', copy: 'A separate residential entrance and dedicated lifts lead to the apartment levels.', image: RESIDENCE_IMAGES[0] },
+  { label: 'The residences', title: 'Living spaces above the mall.', copy: 'A separate residential entrance and dedicated lifts lead to the apartment levels.', image: ONE_BED_IMAGES.loungeKitchen },
 ];
 
 // The homepage tells the project in order: what it is, what is inside, where you fit, what it costs, then how to visit.
@@ -82,7 +82,7 @@ export function WordPressHomeExperience() {
 
       <section className={styles.residences} aria-labelledby="home-residences-heading">
         <div className={`container ${styles.residencesGrid}`}>
-          <div className="gsap-parallax"><ShowcaseFigure image={RESIDENCE_IMAGES[0]} sizes="(max-width: 760px) 94vw, (max-width: 1280px) 58vw, 760px" /></div>
+          <div className="gsap-parallax"><ShowcaseFigure image={ONE_BED_IMAGES.loungeKitchen} sizes="(max-width: 760px) 94vw, (max-width: 1280px) 58vw, 760px" /></div>
           <div className="gsap-reveal">
             <Eyebrow>Aureum Residences</Eyebrow>
             <h2 id="home-residences-heading" className="gsap-text-reveal">A home above the city.</h2>

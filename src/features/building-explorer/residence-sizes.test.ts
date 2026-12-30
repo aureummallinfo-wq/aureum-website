@@ -39,9 +39,15 @@ describe('residence sizes', () => {
           continue;
         }
         expect(existsSync(`public${plan.image}`)).toBe(true);
-        expect(plan.spots).toHaveLength(residence.rooms.length);
+        expect(plan.spots).toHaveLength(size.glass ? 0 : residence.rooms.length);
       }
     }
+  });
+
+  it('never shows the same picture for two homes', () => {
+    const images = EXPLORER_RESIDENCES.flatMap((residence) => [residence.cutaway, ...residence.rooms.map((room) => room.image)]);
+    expect(new Set(images).size).toBe(images.length);
+    for (const image of images) expect(existsSync(`public${image}`)).toBe(true);
   });
 
   it('shortens runs of unit numbers', () => {

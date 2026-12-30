@@ -6,7 +6,7 @@ import { Eyebrow } from '@/components/ui/Eyebrow';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { ACCESS, AMENITIES, APARTMENT_TYPES, BUILDING_LEVELS, DEVELOPER, IMAGE_DISCLAIMER, LEADERSHIP, PROJECT_DISCLAIMERS, visibleTeam, type TeamMember } from '@/lib/project-facts';
 import { ButtonLink } from '@/components/ui/ButtonLink';
-import { CUTAWAY_IMAGES } from '../images';
+import { ONE_BED_CUTAWAY, STUDIO_CUTAWAY, TWO_BED_SERVANT_CUTAWAY } from '../images';
 import { personWhatsappHref } from '@/lib/whatsapp';
 
 /** `note` replaces the default "Artist’s impression" caption (e.g. for drawings and maps). */
@@ -227,9 +227,9 @@ export function AmenitiesSection({ images = [] }: { images?: readonly ShowcaseIm
 
 /** Every apartment type from the catalogue, with its sizes, category, rate, prices, layout and a link to the calculator. */
 const residencePreviews = {
-  studio: { href: '/apartments/studio', label: 'Studio', image: CUTAWAY_IMAGES[0] },
-  'one-bedroom': { href: '/apartments/1-bed', label: '1 Bed', image: { src: '/assets/aureum/approved/floor-plans/aureum-1-bed-apartment-render.webp', alt: 'Representative render of an Aureum one-bedroom apartment', label: 'One bedroom · representative render' } },
-  'two-bedroom': { href: '/apartments/2-bed', label: '2 Bed', image: CUTAWAY_IMAGES[1] },
+  studio: { href: '/apartments/studio', label: 'Studio', image: STUDIO_CUTAWAY },
+  'one-bedroom': { href: '/apartments/1-bed', label: '1 Bed', image: ONE_BED_CUTAWAY },
+  'two-bedroom': { href: '/apartments/2-bed', label: '2 Bed', image: TWO_BED_SERVANT_CUTAWAY },
 } as const;
 
 export function ApartmentTypesSection({ editorial = false }: { editorial?: boolean }) {

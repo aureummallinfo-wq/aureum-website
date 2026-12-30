@@ -3,7 +3,7 @@ import { createRouteMetadata } from '@/features/content-seo/metadata';
 import { PageSchemas } from '@/features/content-seo/components/PageSchemas';
 import { AccessSection, AmenitiesSection, ShowcaseGallery } from '@/features/project-showcase/components/ProjectShowcase';
 import { BrochureDownloads } from '@/features/project-showcase/components/BrochureDownloads';
-import { EXTERIOR_NIGHT, OFFICE_IMAGES } from '@/features/project-showcase/images';
+import { OFFICE_IMAGES } from '@/features/project-showcase/images';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 
 export const metadata = createRouteMetadata('/corporate-offices');
@@ -25,7 +25,7 @@ export default function Page() {
       <section className="section showcaseSection">
         <div className="container">
           <SectionHeading eyebrow="Inside the offices" title="A premium place to work." description="Natural light from the full-height glass curtain wall, a separate office arrival and lobby, and basement parking for owners, staff and visitors." />
-          <ShowcaseGallery images={[...OFFICE_IMAGES, EXTERIOR_NIGHT]} />
+          <ShowcaseGallery images={OFFICE_IMAGES} />
         </div>
       </section>
       <AccessSection />
