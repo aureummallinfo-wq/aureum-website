@@ -227,13 +227,17 @@
   color: var(--indigo);
 }
 
-.residences :global(.aptType.isPremium) :is(p, dt, dd, small, li, a) {
+.residences :global(.aptType.isPremium) :is(h3, p, dt, dd, small, li, a) {
   color: var(--indigo);
 }
 
 .residences :global(.aptType.isPremium .aptSpecs),
 .residences :global(.aptType.isPremium .aptUnitLinks) a {
   background: var(--soft);
+}
+
+.residences :global(.aptType.isPremium .aptSpecs) div {
+  background: var(--surface);
 }
 
 .residences :global(.residenceSpecs) summary {
@@ -294,7 +298,8 @@
   .sequence[data-enhanced] {
     --room-height: calc(100svh - 180px);
     position: relative;
-    padding-bottom: 22svh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     view-timeline-name: --residential-rooms;
   }
 
@@ -302,7 +307,19 @@
     position: sticky;
     z-index: 1;
     top: 92px;
-    margin-bottom: calc(-1 * var(--room-height));
+    align-self: start;
+  }
+
+  /* The stage and the scroll distance share one grid cell, so the pinned stage always stops inside its own
+     section instead of running over the heading of the next one. */
+  .sequence[data-enhanced] > .stage,
+  .sequence[data-enhanced] > .sequenceChapters {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+
+  .sequence[data-enhanced] > .sequenceChapters {
+    padding-bottom: 22svh;
   }
 
   .stageImages {

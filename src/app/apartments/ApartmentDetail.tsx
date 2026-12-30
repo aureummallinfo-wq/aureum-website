@@ -135,7 +135,7 @@ export function ApartmentDetail({ type }: { type: keyof typeof layouts }) {
 
       <section className={`container ${styles.interiors}`} aria-labelledby="unit-interiors">
         <h2 id="unit-interiors">Aureum interiors.</h2>
-        <ShowcaseGallery images={layout.images} />
+        <ShowcaseGallery images={layout.images} sizes="(max-width: 700px) 92vw, 50vw" />
       </section>
 
       <section className={styles.enquiry} id="enquiry" aria-labelledby="unit-enquiry">

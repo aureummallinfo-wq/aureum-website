@@ -15,7 +15,6 @@ export function Hero() {
         loop
         playsInline
         preload="metadata"
-        poster={HERO_IMAGE}
         aria-label="Hand-drawn architectural reveal of Aureum Mall and Residences"
       >
         <source media="(min-width: 761px)" src="/assets/aureum/approved/video/hand-made-sketch-final-2.mp4" type="video/mp4" />

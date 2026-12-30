@@ -248,7 +248,7 @@
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.5px;
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.66);
   white-space: nowrap;
   transition: color 0.3s;
 }
@@ -271,8 +271,8 @@
   right: 0;
   z-index: 10;
   text-align: center;
-  font-size: 9px;
-  color: rgba(255, 255, 255, 0.25);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.62);
   margin: 0;
   letter-spacing: 0.3px;
 }
@@ -312,6 +312,30 @@
   }
 
   .navLabel {
-    font-size: 9px;
+    font-size: 11px;
   }
+}
+
+/* The Call / WhatsApp / Book visit bar covers the bottom 58px on phones; lift the route rail above it. */
+@media (max-width: 767px) {
+  .intro,
+  .waypointText {
+    bottom: 186px;
+  }
+
+  .bottomNav {
+    bottom: 112px;
+  }
+
+  .attribution {
+    right: 20px;
+    bottom: 68px;
+    left: 20px;
+  }
+}
+
+/* Target of "Skip the drive": the bottom edge of the section, wherever the animation is placed. */
+.end {
+  position: absolute;
+  bottom: 0;
 }

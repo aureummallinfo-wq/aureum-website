@@ -1818,11 +1818,13 @@ textarea:focus-visible {
 .mediaPrinciples li::before {
   display: inline-block;
   width: 24px;
+  margin-right: 12px;
   margin-left: -36px;
   color: var(--accent-soft);
-  content: '0';
-  font-family: var(--font-display);
-  font-size: 18px;
+  content: '';
+  height: 1px;
+  background: currentColor;
+  vertical-align: 0.32em;
 }
 
 .mediaGallery {
@@ -4343,7 +4345,7 @@ textarea:focus-visible {
   min-height: 52px;
   padding: 0 20px 0 16px;
   border-radius: 999px;
-  background: #1f8f4e;
+  background: #1a7f44;
   color: #fff;
   font-weight: 700;
   box-shadow: 0 12px 30px rgba(10, 40, 25, 0.28);
@@ -4395,7 +4397,7 @@ textarea:focus-visible {
   }
 
   .mobileCtaBar .mobileCtaWhatsapp {
-    background: #1f8f4e;
+    background: #1a7f44;
     color: #fff;
   }
 
@@ -5102,8 +5104,8 @@ h2:not(.srOnly) {
 }
 
 .button.primary:hover {
-  border-color: #e6d2aa;
-  background: #e6d2aa;
+  border-color: #7fc0e8;
+  background: #7fc0e8;
 }
 
 .button.secondary {
@@ -5425,7 +5427,7 @@ h2:not(.srOnly) {
   margin-top: 64px;
   padding-top: 20px;
   border-top: 1px solid rgba(255, 255, 255, 0.14);
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.68);
   font-size: 12px;
 }
 
@@ -6464,7 +6466,7 @@ h2:not(.srOnly) {
 }
 
 .planPickerGroup {
-  color: #b8941f;
+  color: var(--accent);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -7734,7 +7736,8 @@ body:has(> #main-content > section:first-of-type:is(.heroCinema, .wpInternalHero
   position: relative;
   display: block;
   overflow: hidden;
-  aspect-ratio: 16 / 10;
+  /* The covers are 1200 x 630 with lettering up to the edge; any other ratio cuts words in half. */
+  aspect-ratio: 1200 / 630;
   background: var(--soft);
 }
 
@@ -7863,7 +7866,7 @@ body:has(> #main-content > section:first-of-type:is(.heroCinema, .wpInternalHero
 
   .newsCard.isFeatured .newsCardImage {
     min-height: 0;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 1200 / 630;
   }
 
   .newsGrid {
@@ -8806,8 +8809,6 @@ video {
 .brandMark {
   width: 38px;
   height: 38px;
-  border-width: 1.5px;
-  box-shadow: inset 0 0 0 4px rgba(54, 148, 207, 0.08);
 }
 
 .navLinks {
@@ -9346,5 +9347,105 @@ video {
   .button:hover,
   :is(.propertyCard, .paymentPlanCard, .spaceCard, .wpGalleryCard, .wpNewsCard, .wpFeatureCard, .teamCard, .contactCard, .brochureCard, .factGrid li, .stepsGrid li, .nearbyLandmarks li):hover {
     transform: none;
+  }
+}
+
+/* ---------- Premium polish pass ---------- */
+
+/* One label style above every heading. Parent rules such as ".sectionHeading p" and ".wpIntroCopy p" were giving the
+   same label four sizes, two typefaces and three colours. */
+main p.eyebrow.eyebrow.eyebrow {
+  max-width: none;
+  color: var(--accent);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  line-height: 1.5;
+  text-align: inherit;
+}
+
+main :is(.heroCinema, .wpInternalHero, .wpAboutStats, .wpAmenitiesSection, .paymentHero, .trustHero, .mediaHero, .finderPageHero, .explorerHero, .filmSection, .mediaPrinciples, .planSummary, .teamCta, .thankYou, .onDark) p.eyebrow.eyebrow.eyebrow {
+  color: var(--accent-soft);
+}
+
+/* Header call to action: the label sat above the middle of the button. */
+.navCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Flex drops the space before a trailing arrow, so the arrow touched the last letter. */
+.button {
+  gap: 0.6em;
+}
+
+.footerIntro .brandMark {
+  overflow: hidden;
+}
+
+.footerIntro .brandMark img {
+  transform: scale(1.6);
+  transform-origin: center;
+}
+
+/* The closing brochure link was flush against the footer. */
+.pageEndAction {
+  padding-bottom: clamp(72px, 9vw, 132px);
+}
+
+.calcScheduleTable thead th:nth-child(2) {
+  text-align: left;
+}
+
+/* Five figures in a two-column grid left an empty tile. */
+.calcFigures > div:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+/* Keep the legal line clear of the floating WhatsApp button. */
+@media (min-width: 768px) {
+  .siteFooter .footerBottom {
+    padding-right: 200px;
+  }
+
+  body:has(.residenceContact) .siteFooter .footerBottom {
+    padding-right: 0;
+    padding-bottom: 64px;
+  }
+}
+
+/* Labels on photographs and navy panels outside the shared hero classes. */
+main :is([data-blended-navigation], [class*='gatewayCaption'], [class*='storyLead'], [class*='tourCopy']) p.eyebrow.eyebrow.eyebrow {
+  color: var(--accent-soft);
+}
+
+/* The still render sits underneath and shows until the film's first frame arrives. */
+.heroCinemaVideo {
+  background: transparent;
+}
+
+/* The lighter accent is for navy; on white these need the darker one to be readable. */
+.leaderRole {
+  color: var(--accent);
+}
+
+.skipLink {
+  color: var(--surface);
+}
+
+.contactMethodLabel.contactMethodLabel {
+  color: var(--accent-soft);
+}
+
+/* Two-line column names let all eight price columns fit the desktop card. */
+@media (min-width: 1241px) {
+  .sourcePaymentTableCard table {
+    min-width: 1080px;
+  }
+
+  .sourcePaymentTableCard thead th {
+    white-space: normal;
   }
 }

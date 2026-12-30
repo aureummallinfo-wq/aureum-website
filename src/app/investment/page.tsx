@@ -49,7 +49,7 @@ export default function Page() {
           </ul>
         </div>
       </section>
-      <div className="container"><ButtonLink href="/about#brochures" variant="dark">Find the Aureum Catalogue and factsheet</ButtonLink></div>
+      <div className="container pageEndAction"><ButtonLink href="/about#brochures" variant="dark">Find the Aureum Catalogue and factsheet</ButtonLink></div>
     </ArchitectureLanding>
     </>
   );

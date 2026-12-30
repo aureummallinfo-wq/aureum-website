@@ -52,7 +52,7 @@ export default function Page() {
         </div>
       </section>
       <PlanPickerSection eyebrow="Prices & plans" title="Starting prices for every category." description="Starting base prices in PKR from the current price list; applicable 10% category charges are additional." id="overseas-plans-heading" />
-      <div className="container"><ButtonLink href="/about#brochures" variant="dark">Find the Aureum Catalogue and factsheet</ButtonLink></div>
+      <div className="container pageEndAction"><ButtonLink href="/about#brochures" variant="dark">Find the Aureum Catalogue and factsheet</ButtonLink></div>
     </ArchitectureLanding>
     </>
   );
